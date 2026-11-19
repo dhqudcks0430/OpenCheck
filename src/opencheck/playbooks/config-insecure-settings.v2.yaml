@@ -1,0 +1,68 @@
+schema_version: opencheck.threat-model.v2
+# DRAFT 방법론 초안 — infra/config 담당 대표 클래스(insecure framework/deploy settings). insecure_config, presence 기반.
+meta:
+  id: config.insecure_settings
+  name: Insecure Application / Deploy Configuration
+  cwe_ids: [CWE-16, CWE-319, CWE-489, CWE-614, CWE-295]
+  domain: config
+  severity: medium
+inert_legacy: {}
+languages:
+  python:
+    discovery:
+      config_weakness:
+        files: ['settings.py', '**/settings/*.py', 'config.py', '*.cfg', '*.ini', '*.toml', '*.yaml', '*.yml']
+        settings:
+          - '\bDEBUG\b'
+          - '\bSECURE_SSL_REDIRECT\b'
+          - '\bSESSION_COOKIE_SECURE\b|\bCSRF_COOKIE_SECURE\b'
+          - '\bSECURE_HSTS_SECONDS\b'
+          - '\bALLOWED_HOSTS\b'
+          - '\bCORS_ORIGIN_ALLOW_ALL\b|\bCORS_ALLOW_ALL_ORIGINS\b'
+          - '\bverify\b'                 # requests(..., verify=False)
+          - '\bcheck_hostname\b'         # ssl context
+          - '\bcert_reqs\b|\bCERT_NONE\b'
+          - '\bssl_version\b|\bssl\.PROTOCOL_|minimum_version\b'
+        insecure_values:
+          - 'DEBUG\s*=\s*True'
+          - 'SECURE_SSL_REDIRECT\s*=\s*False'
+          - '(SESSION_COOKIE_SECURE|CSRF_COOKIE_SECURE)\s*=\s*False'
+          - 'SECURE_HSTS_SECONDS\s*=\s*0'
+          - "ALLOWED_HOSTS\\s*=\\s*\\[\\s*['\"]\\*['\"]"
+          - '(CORS_ORIGIN_ALLOW_ALL|CORS_ALLOW_ALL_ORIGINS)\s*=\s*True'
+          - 'verify\s*=\s*False'
+          - 'check_hostname\s*=\s*False'
+          - '\bCERT_NONE\b'
+          - 'ssl\.PROTOCOL_(SSLv3|TLSv1)\b'          # 명시적 구버전 고정만(SSLv23/PROTOCOL_TLS는 최선 협상 → 제외)
+          - 'PROTOCOL_TLSv1_1\b'
+        safe_values:                     # 양성 안전값(단순히 insecure 밖이 아님)
+          - 'DEBUG\s*=\s*False'
+          - '(SESSION_COOKIE_SECURE|CSRF_COOKIE_SECURE)\s*=\s*True'
+          - 'verify\s*=\s*True'
+          - 'check_hostname\s*=\s*True'
+          - 'minimum_version\s*=\s*ssl\.TLSVersion\.TLSv1_(2|3)'
+          - 'TLSv1_2|TLSv1_3'
+    reasoning_playbook: |
+      목표: 배포/프레임워크 설정의 **유효 값**이 위험 리터럴(insecure_values)인지 AST/그래프 사실로 확인한다. presence 기반.
+      찾는 법:
+        1) files glob 안에서 settings locus를 잡고, 그 설정의 **유효 리터럴**(마지막 할당/오버라이드)을 정한다.
+        2) insecure_values 매칭 → 후보. 설정 적용 경로가 G_det에만 의존해야 OBSERVED(적용이 llm_inferred에 의존하면 최대 INFERRED).
+      무엇을 인용(must_cite): setting_locus(설정 이름 위치), value_locus(유효 값 위치).
+      등급: OBSERVED(최대 HIGH) ⇔ 유효 리터럴이 insecure_values 매칭 **+ 그 값의 적용 조건(아래 TLS 역할 주의 등)이 결정론으로 충족**. 조건·역할 불명이면 AGENT_PROPOSED.
+        REJECT ⇔ 유효 값이 **safe_values 양성 매칭**(미등록·불명 값은 안전 아님 → AGENT_PROPOSED).
+      TLS 주의(거짓 HIGH 방지): **PROTOCOL 상수 철자만으로 유효 정책을 단정하지 않는다** — `PROTOCOL_SSLv23`/`PROTOCOL_TLS`는 "최선 버전 협상"이라 그 자체로 취약 아님.
+        위험 신호는 **명시적 구버전 고정**(SSLv3/TLSv1/TLSv1_1)과 **검증 비활성**이다. 단 `CERT_NONE`/`check_hostname=False`/`verify=False`는 **클라이언트 역할**
+        (아웃바운드로 서버를 검증하는 맥락)에서만 취약 → OBSERVED. **서버 소켓**은 보통 클라이언트 인증서를 요구하지 않으므로(= 평범한 서버 인증 TLS) 위반 아님.
+        역할(클라이언트/서버·mTLS 요구)이 정적으로 불명이면 OBSERVED로 올리지 말고 **AGENT_PROPOSED**. 구버전 고정은 역할 무관하게 OBSERVED.
+      흔한 오탐(배제):
+        - 런타임 env 오버라이드(`DEBUG = os.environ.get(...)`): 정적으로 유효 값 미확정 → AGENT_PROPOSED.
+        - dev/test 전용 설정 파일(prod 아님): 파일 맥락으로 심각도·적용성 조정.
+        - 주석/비활성 코드.
+      entry는 module_level 허용. 코어 오라클 없음(confirmation: null).
+    claim_contract:
+      claim_kind: insecure_config
+      must_cite: { insecure_config: [setting_locus, value_locus] }
+      entry: module_level
+    grade_ceiling_by_claim:
+      insecure_config: OBSERVED
+    confirmation: null

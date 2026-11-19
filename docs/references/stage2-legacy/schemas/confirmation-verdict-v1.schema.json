@@ -1,0 +1,166 @@
+{
+  "$defs": {
+    "IastEventV1": {
+      "additionalProperties": false,
+      "properties": {
+        "arg_excerpt": {
+          "maxLength": 160,
+          "title": "Arg Excerpt",
+          "type": "string"
+        },
+        "has_marker": {
+          "title": "Has Marker",
+          "type": "boolean"
+        },
+        "marker_sanitized": {
+          "title": "Marker Sanitized",
+          "type": "boolean"
+        },
+        "reached": {
+          "title": "Reached",
+          "type": "boolean"
+        },
+        "seq": {
+          "maximum": 256,
+          "minimum": 1,
+          "title": "Seq",
+          "type": "integer"
+        },
+        "sink": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z_][A-Za-z0-9_.]*$",
+          "title": "Sink",
+          "type": "string"
+        },
+        "sink_suppressed": {
+          "title": "Sink Suppressed",
+          "type": "boolean"
+        },
+        "ts": {
+          "minimum": 0,
+          "title": "Ts",
+          "type": "integer"
+        },
+        "version": {
+          "const": "iast-event-v1",
+          "default": "iast-event-v1",
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "sink",
+        "reached",
+        "has_marker",
+        "marker_sanitized",
+        "sink_suppressed",
+        "arg_excerpt",
+        "seq",
+        "ts"
+      ],
+      "title": "IastEventV1",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "candidate_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+      "title": "Candidate Id",
+      "type": "string"
+    },
+    "input_hash": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "title": "Input Hash",
+      "type": "string"
+    },
+    "issued_by": {
+      "const": "confirmation_oracle",
+      "title": "Issued By",
+      "type": "string"
+    },
+    "matched_event": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/IastEventV1"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "mechanism": {
+      "anyOf": [
+        {
+          "enum": [
+            "CONFIRMED_BY_INSTRUMENTATION",
+            "CONFIRMED_BY_REFLECTION",
+            "CONFIRMED_BY_MARKER_FILE",
+            "CONFIRMED_BY_OOB"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Mechanism"
+    },
+    "reason_code": {
+      "enum": [
+        "SINK_REACHED_WITH_MARKER",
+        "REFLECTED_ACTIVE_MARKUP",
+        "MARKER_NEUTRALIZED",
+        "MARKER_ABSENT_AT_SINK",
+        "REFLECTION_ESCAPED",
+        "SINK_NOT_REACHED_EXHAUSTIVE",
+        "SINK_NOT_REACHED",
+        "TRACE_INCOMPLETE",
+        "BASELINE_CONTAMINATED",
+        "NO_INSTRUMENTATION_FOR_CLASS",
+        "MODE_NOT_IMPLEMENTED"
+      ],
+      "title": "Reason Code",
+      "type": "string"
+    },
+    "sensor_trust": {
+      "enum": [
+        "IN_PROCESS_UNATTESTED",
+        "ATTESTED"
+      ],
+      "title": "Sensor Trust",
+      "type": "string"
+    },
+    "verdict": {
+      "enum": [
+        "CONFIRMED",
+        "REFUTED",
+        "INCONCLUSIVE",
+        "UNOBSERVABLE"
+      ],
+      "title": "Verdict",
+      "type": "string"
+    },
+    "version": {
+      "const": "confirmation-verdict-v1",
+      "default": "confirmation-verdict-v1",
+      "title": "Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "candidate_id",
+    "verdict",
+    "mechanism",
+    "matched_event",
+    "reason_code",
+    "input_hash",
+    "issued_by",
+    "sensor_trust"
+  ],
+  "title": "ConfirmationVerdictV1",
+  "type": "object"
+}

@@ -1,0 +1,121 @@
+<figure class="diagram">
+  <svg class="flow" viewBox="0 0 1160 350" role="img" aria-label="실험을 사전등록하고 파이프라인을 돌린 뒤 런 기록의 후보 버전을 라벨과 1대1 매칭해 Critique 전후 precision recall을 내고 결과를 실험 유닛에 한 번 기록하는 흐름">
+    <rect class="zone" x="8" y="16" width="1144" height="132" rx="12" />
+    <text class="zone-label" x="24" y="40">실험 규율 (사람·코디네이터 + 레지스트리 도구)</text>
+    <rect class="node is-implemented" x="24" y="58" width="250" height="74" rx="10" />
+    <text class="t" x="40" y="86">사전등록</text>
+    <text class="t-sub" x="40" y="110">유닛 PLANNED · 가설·라벨·중지 조건</text>
+    <rect class="node is-implemented" x="886" y="58" width="250" height="74" rx="10" />
+    <text class="t" x="902" y="86">terminal 기록 1회</text>
+    <text class="t-sub" x="902" y="110">미측정은 NOT_MEASURED</text>
+
+    <rect class="zone" x="8" y="168" width="1144" height="166" rx="12" />
+    <text class="zone-label" x="24" y="192">호스트 (측정만, 보안 판단 없음)</text>
+    <rect class="node is-partial" x="24" y="212" width="250" height="100" rx="10" />
+    <text class="t" x="40" y="242">dev E2E 실행</text>
+    <text class="t-sub" x="40" y="266">파이프라인 + 클린룸 LLM</text>
+    <text class="t-sub" x="40" y="288">라벨은 아직 안 봄</text>
+    <rect class="node is-implemented" x="310" y="212" width="250" height="100" rx="10" />
+    <text class="t" x="326" y="242">런 기록 → 투영</text>
+    <text class="t-code" x="326" y="266">run_to_ablation</text>
+    <text class="t-sub" x="326" y="288">pre = 버전 1 · post = 처분 버전</text>
+    <rect class="node is-implemented" x="596" y="212" width="250" height="100" rx="10" />
+    <text class="t" x="612" y="242">1:1 매칭</text>
+    <text class="t-sub" x="612" y="266">최대 카디널리티 · CWE 호환</text>
+    <text class="t-code" x="612" y="288">ScoringV1</text>
+    <rect class="node is-implemented" x="882" y="212" width="254" height="100" rx="10" />
+    <text class="t" x="898" y="242">pre / post 비교</text>
+    <text class="t-sub" x="898" y="266">Critique 전후 P/R</text>
+    <text class="t-sub" x="898" y="288">kill한 TP 수 · 기권 수 별도</text>
+
+    <path class="edge" d="M149 132 V208" />
+    <path class="edge" d="M274 262 H306" />
+    <path class="edge" d="M560 262 H592" />
+    <path class="edge" d="M846 262 H878" />
+    <path class="edge" d="M1010 212 V136" />
+    <text class="t-note" x="620" y="160">라벨은 런이 끝난 뒤에만 읽는다</text>
+  </svg>
+  <figcaption>채점은 파이프라인 밖에서 결정론으로 잰다. 결과는 파이프라인 동작에 되돌아가지 않는다.</figcaption>
+</figure>
+
+<h3>이 모듈이 하는 일</h3>
+<div class="card-grid">
+  <article class="card">
+    <h4>클래스 호환 위치 맞추기</h4>
+    <p>후보가 라벨과 같은 파일·진입점에 있고, focus 줄이 라벨 범위 안이며, CWE가 같은 계열이면 맞은 것이다. 결함 메커니즘까지 맞췄다는 뜻은 아니다. <a href="repo:docs/design/09-scoring-experiments.md#42-매칭-규칙">매칭 규칙</a></p>
+  </article>
+  <article class="card">
+    <h4>Critique 전후 비교</h4>
+    <p>같은 후보 신원으로 Critique 전(pre)과 후(post)를 따로 채점한다. Critique가 진짜를 몇 개 죽였는지 센다. <a href="repo:docs/design/09-scoring-experiments.md#43-critique-ablation-score_ablation">ablation</a></p>
+  </article>
+  <article class="card">
+    <h4>실험 규율</h4>
+    <p>돌리기 전에 등록하고, 끝나면 한 번만 기록한다. 안 잰 값은 0이 아니라 <code>NOT_MEASURED</code>다. <a href="repo:docs/design/09-scoring-experiments.md#46-실험-규율-채점-쪽-계약">규율</a>, <a href="repo:docs/design/infra/experiment-registry.md">레지스트리</a></p>
+  </article>
+  <article class="card">
+    <h4>dev 실행기</h4>
+    <p>파이프라인을 실제 클린룸 LLM으로 돌리고 호출·토큰·기록·점수를 <code>report.json</code>에 봉인한다. <a href="repo:docs/design/09-scoring-experiments.md#45-보고-reportjson--두-계약">보고 형식</a></p>
+  </article>
+</div>
+
+<h3>알고리즘</h3>
+<ol>
+  <li><strong>사람</strong> — 선례를 조회하고 유닛을 <code>PLANNED</code>로 등록한다. 가설, 대상, 라벨, 한계, 중지 조건을 고정한다.</li>
+  <li><strong>호스트</strong> — 파이프라인을 돈다(recon → Analysis·Critique·REFINE → Orchestration의 처분). 판단은 그 안의 에이전트가 한다. 라벨은 이 단계에 들어가지 않는다. 런이 끝까지 돌지 못했으면(예산·클린룸 경계·recon 실패 등) 채점하지 않고 그 상태와 그때까지의 기록만 보고한다.</li>
+  <li><strong>호스트</strong> — 후보마다 채점용으로 투영한다. Critique 전(pre)은 Analysis가 처음 낸 버전 1과 그 등급이다. Critique 후(post)는 Orchestration이 처분한 버전과 그 버전의 등급이다 — 등급은 신원이 아니고 REFINE 답이 지금 증거에 맞게 바꿀 수 있다. 그 버전에 대한 Critique 판정이 "약화"면 한 단계 내리고, 역추적이 "안전"이면 순위만 낮춘다.</li>
+  <li><strong>호스트</strong> — 라벨을 처음 읽는다. 최대 개수 1:1 매칭을 구하고, 같은 크기 중 정해진 순서로 가장 앞선 매칭을 고른다.</li>
+  <li><strong>호스트</strong> — 전체·밴드 임계별·도메인별 precision·recall과 Wilson 95% 구간을 낸다. 분모가 0이면 값은 없음(None)이다.</li>
+  <li><strong>사람</strong> — 유닛을 terminal로 한 번 갱신하고, 교훈은 PITFALLS에 적는다.</li>
+</ol>
+
+<h3>왜 이 구조인가</h3>
+<div class="table-scroll">
+  <table class="matrix">
+    <thead><tr><th>선택</th><th>근거</th><th>보인 것</th></tr></thead>
+    <tbody>
+      <tr><td>새 매처, 옛 채점기 매칭 안 씀</td><td><a href="repo:PITFALLS.md#측정-measurement">PITFALLS 측정-1</a></td><td>옛 채점이 반례 id를 문자열로 쪼개 함수명과 맞춰, SSRF 반례 8개를 진짜 취약점으로 셌다.</td></tr>
+      <tr><td>응답 실패는 기각이 아님</td><td><a href="repo:docs/development/experiments/units/EXP-0011-vulnpy-cpg-llm-traversal.md">EXP-0011</a></td><td>VulnPy NEG 24개 중 8개가 무응답이었다. 이를 기각에 섞으면 precision이 부푼다.</td></tr>
+      <tr><td>precision은 기저율과 함께</td><td><a href="repo:PITFALLS.md#측정-measurement">PITFALLS 측정-3</a> (옛 witness 파이프라인 r1)</td><td>경로 존재만으로 낸 precision 0.579가 POS 기저율 0.593과 비슷했다. 경로 존재는 판별력이 아니다.</td></tr>
+      <tr><td>같은 크기 묶음의 대조군</td><td><a href="repo:docs/development/experiments/units/EXP-0015-benchmarkpython-egv-discovery-supplement.md">EXP-0015</a></td><td>BenchmarkPython에서 묶음 크기만 줄여도 recall 0.474 → 0.719. 그래프의 추가 이득은 구간이 0을 포함했다. 한 번에 한 변수만 바꾼다.</td></tr>
+      <tr><td>준비 결함은 <code>NOT_MEASURED</code></td><td><a href="repo:docs/development/experiments/units/EXP-0019-rpb-dev-v8-baseline-preflight.md">EXP-0019</a></td><td>얕은 checkout이 19쌍 모두 intake 검사에 걸려 가설을 전혀 재지 못했다. FAIL이 아니라 미측정이다.</td></tr>
+      <tr><td>큰 실험 전에 LLM 없는 kill-test</td><td><a href="repo:docs/development/experiments/units/EXP-0017-rpb-dev-graph-coverage-killtest.md">EXP-0017</a>, <a href="repo:docs/development/experiments/units/EXP-0020-rpb-dev-v8-baseline-preflight-r2.md">EXP-0020</a></td><td>그래프가 실제 CVE에서 교차파일 흐름을 이은 것은 9쌍 중 2쌍, 기준 파이프라인 preflight는 11쌍 중 0쌍. 비싼 비교 전에 전제부터 쟀다.</td></tr>
+      <tr><td>pre = 버전 1, post = 처분한 버전</td><td>설계 결정, 소유자 확인 사항 27</td><td>나중 일이 pre 예측을 지우면 Critique가 진짜를 죽인 회귀가 "1→0"이 아니라 "0→0"으로 숨는다. post를 버전 1 등급으로 재면 Analysis가 고친 등급을 무시한다.</td></tr>
+      <tr><td>dev는 탐색적</td><td><a href="repo:docs/development/experiments/units/EXP-0021-rpb-dev-detect-given-read.md">EXP-0021</a></td><td>라벨 파일을 읽혀도 정적 발굴은 수정 전후를 9쌍 중 3쌍만 구분했다. 판별 개선은 Stage 2에서 잰다.</td></tr>
+    </tbody>
+  </table>
+</div>
+<p class="note">첫 dev E2E(VulnPy <code>sqli.py</code> 한 파일, gpt-5.6-luna, 2회)는 두 번 모두 pre = post = 2 TP / 0 FP / 1 FN이었다. 놓친 1개는 인용 줄 불일치로 기권된 후보다. 이는 dev 한 파일 결과이며 일반 성능이 아니다. 두 런은 <a href="repo:docs/development/experiments/units/EXP-0022-vulnpy-sqli-pipeline-v1-e2e.md">EXP-0022</a>와 <a href="repo:docs/development/experiments/units/EXP-0023-vulnpy-sqli-pipeline-v1-md-knowledge.md">EXP-0023</a>(프롬프트 원천을 MD 지식 베이스로 바꾼 재측정)으로 따로 기록돼 있다. 두 유닛은 런 뒤에 등록됐고, 런 전 사전등록 원문은 실행기 소스의 docstring에 있다.</p>
+
+<h3>버린 대안</h3>
+<div class="card-grid">
+  <article class="card">
+    <h4>정렬 후 탐욕 매칭</h4>
+    <p>우선순위 높은 간선이 라벨을 먼저 차지해 전체 매칭 수가 줄 수 있다. 최대 개수를 먼저 보장한다.</p>
+  </article>
+  <article class="card">
+    <h4>최종 처분으로 두 arm을 함께 거르기</h4>
+    <p>Critique 회귀를 숨긴다. pre는 Analysis 직후 동결값만, post는 살아남은 후보만 본다.</p>
+  </article>
+  <article class="card">
+    <h4>정확한 CWE 일치만</h4>
+    <p>상위 CWE로 적은 맞는 탐지를 놓친다. View-1003 계열 호환을 쓰되, 분류표 밖 id는 같은 id끼리만 맞춘다.</p>
+  </article>
+  <article class="card">
+    <h4>옛 3-arm ablation</h4>
+    <p>결정론 바닥과 그래프 traversal을 전제했다. 둘이 설계에서 빠졌다. 첫 측정은 새 경로 대 레지스트리의 기준 런이고, 그 뒤 한 변수씩 따로 잰다.</p>
+  </article>
+  <article class="card">
+    <h4>보고에 호스트 기계장치의 값 싣기</h4>
+    <p>후보당 라운드 상한, 라운드 집계, 의무 대조표 요약 같은 칸. 그 기계장치가 결정사항 §2.4의 최소 호스트 결정으로 사라져 칸도 뺐다. 예산 값은 장부 모듈의 보고를 그대로 싣고 다시 계산하지 않는다. 세션별 거부 수도 장부 모듈이 세션 호출마다 남긴 행에서만 센다 — 역할 반환값에서 다시 세면 러너가 거부한 응답과 여러 번 이어 부른 세션이 빠졌다(gate 1 r2 리뷰 M4).</p>
+  </article>
+</div>
+
+<h3>현재 상태와 다음</h3>
+<ul>
+  <li><span class="status is-implemented">IMPLEMENTED</span> <code>ScoringV1</code> 매칭·지표·Critique ablation, 채점 다리, dev 실행기, Stage 1 실행기.</li>
+  <li><span class="status is-implemented">IMPLEMENTED</span> 단계 ①에서 닫힌 것: 후보 분류 상수가 한 곳으로 합쳐졌고(남는 후보 = <code>stands</code>·<code>stands_conservative</code>·<code>forwarded_refine_exhausted</code>), 밴드 표에서 "관측됨 → HIGH"가 빠졌으며, 순위 키 하나와 순위 tier별 분할 지표가 공개됐다. witness-free에서는 HIGH가 나올 수 없다. 이 사실은 지표를 바꾸지 않고 보고에 따로 밝힌다: HIGH 임계에 예측이 없으면 precision은 "없음"이고, 라벨이 있으면 recall은 0이다. 옛 기록을 다시 채점하는 경로는 두지 않았다.</li>
+  <li><span class="status is-implemented">IMPLEMENTED</span> 두 실행기가 보고하는 모양: 호출 역할은 프롬프트 추측이 아니라 호출자가 붙인 단계 표시로 센다. 사용량을 모르는 호출이 섞이면 토큰 합은 0이 아니라 "측정 안 됨"이다. 벤치마크 실행기는 사전등록한 라운드 수와 실험 유닛을 명령행 입력으로 받는다. 클린룸 경계가 깨진 런은 "완료" 대신 멈춘 이유를 보고하고 채점하지 않으며 0이 아닌 종료 코드로 끝난다. 출력 디렉터리는 런마다 새것이어야 한다.</li>
+  <li><span class="status is-partial">PARTIAL</span> 순위 tier와 확신 밴드는 dev 채점에만 쓴다: 같은 위치의 중복 예측 중 무엇을 남길지와 분할 지표다. Stage 2 인계에는 싣지 않는다 — weaken이면 한 단계 내리고 SAFE면 tier 1이라는 채점 규칙이 제품의 확신도·우선순위가 되면 호스트가 보안 판단을 하는 셈이라고 독립 리뷰(gate 1, H8)가 짚었다. 인계는 에이전트가 쓴 등급과 기록된 판정을 그대로 옮긴다. 단계 ③에서는 Analysis 루프 안의 역추적에서 값이 나왔고, S1부터는 처분한 버전에 대한 Critique의 역추적에서 나온다.</li>
+  <li><span class="status is-specified">SPECIFIED</span> 구현 단위 S1의 Task S1-09: 새 런 기록에 맞춘 채점 다리, 런 상태 다섯·커버리지 목록·처분 이유·phase별 예산·세션 끝 집계를 싣는 두 보고, 런 토큰 상한을 받는 두 명령행, 새 경로로 다시 쓴 진입점 회귀 테스트. 코퍼스 라벨 어댑터는 S1 밖이다.</li>
+</ul>
+<p>순서는 <a href="repo:docs/design/09-scoring-experiments.md#10-구현-단계">구현 단계</a>에 있다. S1 뒤의 첫 측정은 설계 문서 10절에 사전등록 초안으로 있다: VulnPy 한 파일(dev)에서 새 경로를 레지스트리의 기준 런과 비교한다. 소유자 확인 뒤에만 돌린다.</p>

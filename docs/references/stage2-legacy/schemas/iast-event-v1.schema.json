@@ -1,0 +1,62 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "arg_excerpt": {
+      "maxLength": 160,
+      "title": "Arg Excerpt",
+      "type": "string"
+    },
+    "has_marker": {
+      "title": "Has Marker",
+      "type": "boolean"
+    },
+    "marker_sanitized": {
+      "title": "Marker Sanitized",
+      "type": "boolean"
+    },
+    "reached": {
+      "title": "Reached",
+      "type": "boolean"
+    },
+    "seq": {
+      "maximum": 256,
+      "minimum": 1,
+      "title": "Seq",
+      "type": "integer"
+    },
+    "sink": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z_][A-Za-z0-9_.]*$",
+      "title": "Sink",
+      "type": "string"
+    },
+    "sink_suppressed": {
+      "title": "Sink Suppressed",
+      "type": "boolean"
+    },
+    "ts": {
+      "minimum": 0,
+      "title": "Ts",
+      "type": "integer"
+    },
+    "version": {
+      "const": "iast-event-v1",
+      "default": "iast-event-v1",
+      "title": "Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "sink",
+    "reached",
+    "has_marker",
+    "marker_sanitized",
+    "sink_suppressed",
+    "arg_excerpt",
+    "seq",
+    "ts"
+  ],
+  "title": "IastEventV1",
+  "type": "object"
+}

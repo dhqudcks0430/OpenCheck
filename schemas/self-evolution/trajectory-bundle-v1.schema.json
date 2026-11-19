@@ -1,0 +1,330 @@
+{
+  "$defs": {
+    "LineageEntryV1": {
+      "additionalProperties": false,
+      "properties": {
+        "digest": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "title": "Digest",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "run",
+            "label_manifest",
+            "derived_dataset"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "partition": {
+          "const": "dev",
+          "title": "Partition",
+          "type": "string"
+        },
+        "ref": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@+-]*$",
+          "title": "Ref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "ref",
+        "digest",
+        "partition"
+      ],
+      "title": "LineageEntryV1",
+      "type": "object"
+    },
+    "ScoredCaseV1": {
+      "additionalProperties": false,
+      "properties": {
+        "candidate_id": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@+-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Candidate Id"
+        },
+        "case_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@+-]*$",
+          "title": "Case Id",
+          "type": "string"
+        },
+        "gt_id": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@+-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Gt Id"
+        },
+        "label": {
+          "enum": [
+            "TP",
+            "FP",
+            "FN"
+          ],
+          "title": "Label",
+          "type": "string"
+        }
+      },
+      "required": [
+        "case_id",
+        "label"
+      ],
+      "title": "ScoredCaseV1",
+      "type": "object"
+    },
+    "ScoringV1": {
+      "additionalProperties": false,
+      "properties": {
+        "cases": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ScoredCaseV1"
+          },
+          "maxItems": 4096,
+          "title": "Cases",
+          "type": "array"
+        },
+        "status": {
+          "enum": [
+            "MEASURED",
+            "NOT_MEASURED"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "ScoringV1",
+      "type": "object"
+    },
+    "TargetRefV1": {
+      "additionalProperties": false,
+      "properties": {
+        "display_slug": {
+          "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$",
+          "title": "Display Slug",
+          "type": "string"
+        },
+        "key": {
+          "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$",
+          "title": "Key",
+          "type": "string"
+        },
+        "partition": {
+          "const": "dev",
+          "title": "Partition",
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "display_slug",
+        "partition"
+      ],
+      "title": "TargetRefV1",
+      "type": "object"
+    },
+    "TrajectoryStepV1": {
+      "additionalProperties": false,
+      "properties": {
+        "attempt_no": {
+          "maximum": 64,
+          "minimum": 0,
+          "title": "Attempt No",
+          "type": "integer"
+        },
+        "boundary_code": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@+-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Boundary Code"
+        },
+        "candidate_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@+-]*$",
+          "title": "Candidate Id",
+          "type": "string"
+        },
+        "final_verdict": {
+          "anyOf": [
+            {
+              "enum": [
+                "CONFIRMED",
+                "REFUTED",
+                "INCONCLUSIVE",
+                "UNOBSERVABLE"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Final Verdict"
+        },
+        "phase": {
+          "enum": [
+            "plan",
+            "validation",
+            "execution",
+            "observation",
+            "judge_assessment",
+            "critique",
+            "final"
+          ],
+          "title": "Phase",
+          "type": "string"
+        },
+        "reason_code": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@+-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason Code"
+        },
+        "ref_digest": {
+          "anyOf": [
+            {
+              "pattern": "^sha256:[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ref Digest"
+        },
+        "summary": {
+          "default": "",
+          "maxLength": 1024,
+          "title": "Summary",
+          "type": "string"
+        }
+      },
+      "required": [
+        "attempt_no",
+        "candidate_id",
+        "phase"
+      ],
+      "title": "TrajectoryStepV1",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "dev_view_digest": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "title": "Dev View Digest",
+      "type": "string"
+    },
+    "experiment_unit_id": {
+      "pattern": "^EXP-[0-9]{4}$",
+      "title": "Experiment Unit Id",
+      "type": "string"
+    },
+    "lineage": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/LineageEntryV1"
+      },
+      "maxItems": 64,
+      "title": "Lineage",
+      "type": "array"
+    },
+    "redaction": {
+      "const": "hash_length_reason_only",
+      "default": "hash_length_reason_only",
+      "title": "Redaction",
+      "type": "string"
+    },
+    "run_id": {
+      "maxLength": 256,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@+-]*$",
+      "title": "Run Id",
+      "type": "string"
+    },
+    "run_manifest_digest": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "title": "Run Manifest Digest",
+      "type": "string"
+    },
+    "scoring": {
+      "$ref": "#/$defs/ScoringV1"
+    },
+    "steps": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/TrajectoryStepV1"
+      },
+      "maxItems": 512,
+      "title": "Steps",
+      "type": "array"
+    },
+    "target_ref": {
+      "$ref": "#/$defs/TargetRefV1"
+    },
+    "version": {
+      "const": "trajectory-bundle-v1",
+      "default": "trajectory-bundle-v1",
+      "title": "Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "run_id",
+    "experiment_unit_id",
+    "run_manifest_digest",
+    "target_ref",
+    "scoring",
+    "dev_view_digest"
+  ],
+  "title": "TrajectoryBundleV1",
+  "type": "object"
+}

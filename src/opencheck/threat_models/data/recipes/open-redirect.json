@@ -1,0 +1,12 @@
+{
+  "schema_version": "opencheck.threat-recipe.v1",
+  "kind": "sink",
+  "class": "open-redirect",
+  "cwe": "CWE-601",
+  "languages": {
+    "javascript": {"source_idioms": ["req\\.body", "req\\.query", "req\\.params"], "sink_idioms": ["redirect"], "sanitizers": [], "expected_sink": null}
+  },
+  "confirmed_meaning": "unobservable",
+  "oracle_mode": "reflection",
+  "poc_template_ref": null
+}

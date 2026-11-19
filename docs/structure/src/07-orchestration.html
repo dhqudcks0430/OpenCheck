@@ -1,0 +1,119 @@
+<figure class="diagram">
+  <svg class="flow" viewBox="0 0 1160 380" role="img" aria-label="Orchestration 에이전트가 매 턴 새로 렌더된 런 보기를 받아 결정을 내고, 호스트가 형식과 참조만 검사한 뒤 Analysis·Critique 세션을 순서대로 집행하고 기록을 갱신해 다시 보기를 주는 순환">
+    <rect class="zone" x="8" y="16" width="1144" height="150" rx="12" />
+    <text class="zone-label" x="24" y="40">에이전트 (판단)</text>
+    <rect class="node is-specified" x="24" y="58" width="360" height="92" rx="10" />
+    <text class="t" x="40" y="86">Orchestration 에이전트</text>
+    <text class="t-sub" x="40" y="110">순서·Critique/REFINE 요청·처분·런 닫기</text>
+    <text class="t-sub" x="40" y="132">코드를 읽지 않고 기록을 본다 · SPECIFIED</text>
+    <rect class="node is-partial" x="440" y="58" width="320" height="92" rx="10" />
+    <text class="t" x="456" y="86">Analysis 세션 (04)</text>
+    <text class="t-sub" x="456" y="110">탐색 · 후보 emit</text>
+    <text class="t-sub" x="456" y="132">REFINE: 답 · 미해결 · 철회</text>
+    <rect class="node is-partial" x="816" y="58" width="320" height="92" rx="10" />
+    <text class="t" x="832" y="86">Critique 세션 (06)</text>
+    <text class="t-sub" x="832" y="110">sink→source 역추적 · 반박</text>
+    <text class="t-sub" x="832" y="132">판정: stand · weaken · unresolved · suppress</text>
+
+    <rect class="zone" x="8" y="196" width="1144" height="168" rx="12" />
+    <text class="zone-label" x="24" y="220">호스트 (집행·기록, 판단 없음)</text>
+    <rect class="node is-specified" x="24" y="238" width="260" height="104" rx="10" />
+    <text class="t" x="40" y="266">형식·참조 검사</text>
+    <text class="t-sub" x="40" y="290">id·버전이 있는가</text>
+    <text class="t-sub" x="40" y="312">처분 안 된 후보는 닫기 거절</text>
+    <text class="t-sub" x="40" y="334">한 턴 통째로 받거나 거절</text>
+    <rect class="node is-specified" x="314" y="238" width="260" height="104" rx="10" />
+    <text class="t" x="330" y="266">결정 집행</text>
+    <text class="t-sub" x="330" y="290">세션을 순서대로 연다</text>
+    <text class="t-sub" x="330" y="312">받아들인 후보는 즉시 기록</text>
+    <rect class="node is-implemented" x="604" y="238" width="260" height="104" rx="10" />
+    <text class="t" x="620" y="266">Evidence Verifier</text>
+    <text class="t-sub" x="620" y="290">04·06의 턴 검사가 호출</text>
+    <text class="t-sub" x="620" y="312">인용 참조 일치만</text>
+    <rect class="node is-specified" x="894" y="238" width="242" height="104" rx="10" />
+    <text class="t" x="910" y="266">런 기록</text>
+    <text class="t-sub" x="910" y="290">버전 · 라운드 · 처분</text>
+    <text class="t-sub" x="910" y="312">런 상태 · 정지 처리기 하나</text>
+
+    <path class="edge" d="M150 150 V234" />
+    <text class="t-note" x="160" y="186">결정 턴</text>
+    <path class="edge" d="M284 290 H310" />
+    <path class="edge" d="M444 238 V154" />
+    <path class="edge" d="M720 154 V234" />
+    <path class="edge" d="M760 104 H812" />
+    <path class="edge" d="M864 290 H890" />
+    <path class="edge edge-dashed" d="M1015 238 V180 H300 V154" />
+    <text class="t-note" x="560" y="176">다음 턴의 새 런 보기</text>
+  </svg>
+  <figcaption>Orchestration이 무엇을 할지 정하고, 호스트는 결정이 가리키는 것이 실제로 있는지만 본다. 처분이 맞는지는 호스트가 검사하지 않는다 — 그 규칙은 하네스에 있다. 점선 테두리는 아직 명세만 있는 부분이고, 지금 코드는 결정론 전이표로 돈다.</figcaption>
+</figure>
+
+<h3>이 모듈이 하는 일</h3>
+<div class="card-grid">
+  <article class="card">
+    <h4>Orchestration = 배분과 처분</h4>
+    <p>어느 단위를 먼저 열지, 어느 후보의 어느 버전을 Critique에 보낼지, 반박을 Analysis에 돌려 무엇에 답하게 할지, 또 한 번이 결과를 바꿀 수 있는지, 그리고 후보마다 최종 처분과 넘길 버전을 이유와 함께 고른다. <a href="repo:docs/design/07-orchestration.md#46-하네스--orchestration">하네스</a></p>
+  </article>
+  <article class="card">
+    <h4>호스트 = 형식과 참조만</h4>
+    <p>없는 단위·후보·버전, 이미 연 단위, 이미 처분한 후보, 판정 없는 라운드에 대한 REFINE, 한 턴에서 같은 후보를 두 번 가리키는 결정, 처분 안 된 후보가 남은 런 닫기를 거절해 같은 세션으로 돌려보낸다. 턴 하나는 통째로 받거나 통째로 거절한다. 후보당 결정 하나는 검사한 기록이 집행 때에도 맞게 한다: 같은 턴의 Critique가 최신 라운드를 바꾼 뒤 REFINE이 다른 라운드에 답하는 일이 없다(gate 1 r2 리뷰 H3). 그 밖에는 고르지도 막지도 않는다. <a href="repo:docs/design/07-orchestration.md#44-결정-턴과-형식참조-검사">결정 턴 검사</a></p>
+  </article>
+  <article class="card">
+    <h4>인용이 진짜인가만</h4>
+    <p>Evidence Verifier는 인용한 파일·hash·줄·코드 조각이 스냅샷과 같은지만 본다. Analysis·Critique의 응답 검사가 이것을 부르고, 틀리면 그 응답이 거절되어 에이전트가 고친다. 기록되는 버전은 이미 검사를 통과한 것이다.</p>
+  </article>
+  <article class="card">
+    <h4>전부 기록, 정직하게 닫기</h4>
+    <p>받아들인 후보 버전은 받아들이는 순간 기록된다. 버전 1이 기준선이고 등급은 버전마다다. 런이 예산·경계 사건·실패로 멈춰도 기록과 처분은 남고, 아무것도 Stage 2로 넘기지 않는다. <a href="repo:docs/design/07-orchestration.md#42-신원동결측정-기록-agentsorchestratorpy">런 기록</a></p>
+  </article>
+</div>
+
+<h3>알고리즘</h3>
+<ol>
+  <li><strong>호스트</strong> — 스냅샷을 고정하고 recon(<a href="module:03-recon-coverage">03</a>)이 낸 계획을 단위로 배치한다. recon이 계획을 내지 못하면 런은 거기서 끝난다.</li>
+  <li><strong>에이전트</strong> — Orchestration이 매 턴 새로 렌더된 런 보기를 받는다: 단위마다 표면·recon의 이유·Analysis 세션 상태, 후보마다 버전별 등급·주장·미해결 수, Critique 라운드의 판정·메커니즘·반증 좌표·의존, REFINE 라운드의 상태·이유·남은 의존, 남은 예산(계획용 추정치). 보기는 다음 행동의 투영이다: 처분되지 않은 후보와 그 모든 버전, 버전마다 마지막 Critique 라운드와 그에 답한 REFINE만 싣고, 처분된 후보와 지난 라운드는 개수로 싣는다. 모든 이력을 싣던 보기는 처분이 끝난 뒤에도 커져 닫기 전에 맥락을 넘길 수 있었다(gate 1 r2 리뷰 H4). 크기 상한이나 조회 턴은 없고 긴 문장만 잘림 표시와 함께 잘린다. 그래도 넘치면 런은 Orchestration 실패로 멈추고, 하네스가 그 경로를 알려 근거가 선 처분을 미루지 않게 한다. 코드는 읽지 않는다. 영향·신뢰 우선순위는 출발점이고 이유를 적어 뒤집을 수 있다. 개수는 시도한 일의 기록일 뿐 멈춤 규칙이 아니다: 또 한 번이 결과를 바꿀 수 있는지를 지금의 검토 질문과 남은 예산으로 판단한다(결정사항 §2.4, 게이트 0 r2 리뷰 R2-H07).</li>
+  <li><strong>호스트</strong> — 결정 턴의 형식과 참조를 검사한다. 하나라도 틀리면 아무것도 하지 않고 결함 목록을 돌려준다. 맞으면 순서대로 집행한다: Analysis 세션을 끝까지 돌리고, 지정한 버전을 Critique에 보내고, 최신 반박을 Analysis에 돌려 답을 받고, 처분을 기록한다.</li>
+  <li><strong>에이전트</strong> — Orchestration이 처분을 고른다. 하네스가 규칙을 준다: kill(<code>suppressed</code>)은 Analysis가 <em>그 반박에 대해</em> 주장을 철회했을 때만, 넘기는 버전은 Critique를 받은 버전만(새 버전이 아직 Critique 전이면 먼저 Critique하거나 앞 버전을 넘기고 이유를 적는다), Critique가 판정 없이 끝났는데 넘기면 <code>stands_conservative</code>, Analysis가 미해결로 남긴 의존은 Stage 2가 관측할 재료. 예산·무응답·시도하지 않은 라운드는 철회가 아니다. 끝 기록의 등급과 Critique 판정은 넘긴 그 버전의 것이다. <a href="repo:docs/design/07-orchestration.md#46-하네스--orchestration">처분 규칙</a></li>
+  <li><strong>에이전트</strong> — 모든 후보를 처분하면 Orchestration이 런을 닫는다. 못 본 단위는 호스트가 커버리지 목록에 스스로 적고, Orchestration은 기록이 말하지 못하는 설명만 덧붙인다.</li>
+  <li><strong>호스트</strong> — 커버리지 목록을 만들고(<a href="module:03-recon-coverage">03</a>), 끝까지 닫힌 런에서만 Stage 2 인계를 쓴다.</li>
+</ol>
+<p>호스트는 "이제 멈춰라"를 정하지 않는다. 런이 끝나는 이유는 Orchestration의 런 닫기, 세션 실패, 런 토큰 상한, 클린룸 경계 사건뿐이다. 세션별 턴 수나 왕복 라운드 상한은 없다. 예산 상한에 닿거나 경계 사건(모델이 도구를 쓰려 함, 금지된 맥락 주입)이 오면 한 곳의 처리기가 런을 멈추고 이후 모델 호출을 하지 않는다. 그때까지 받아들인 후보와 처분은 남지만 아무것도 넘기지 않는다. 비용·격리 안전장치이지 후보에 대한 판단이 아니다. <a href="repo:docs/design/07-orchestration.md#48-정지--클린룸-경계-사건과-예산">정지</a></p>
+
+<h3>왜 이 구조인가</h3>
+<div class="table-scroll">
+  <table class="matrix">
+    <thead><tr><th>선택</th><th>근거</th><th>보인 것</th></tr></thead>
+    <tbody>
+      <tr><th>순서와 처분은 에이전트가</th><td><a href="repo:docs/OpenCheck_OSS_분석_파이프라인_결정사항.md#24-에이전트가-탐색판단처분을-정하고-코드는-형식만-본다-소유자-결정-2026-11-19">결정사항 §2.4</a> (소유자 결정)</td><td>처리 순서·우선순위와 최종 처분은 Orchestration 에이전트가 정하고, 코드는 결과의 형식만 판정한다. 결정론 전이표는 판정을 처분으로 매핑하는 결정자였다.</td></tr>
+      <tr><th>호스트는 최소, 처분 규칙은 하네스에</th><td>결정사항 §2.4 "호스트는 최소로 둔다", AGENTS.md 리뷰 초점(신뢰도는 하네스로)</td><td>앞선 설계는 합법성 표·처분 전제 표·세션 턴 허용치·라운드 상한·보기 크기 상한과 조회 턴을 호스트에 두었다. kill은 그 반박의 철회 뒤에만, 넘기는 버전은 Critique를 받은 것만이라는 보호는 그대로 하네스 문장으로 옮겼고, 기록에 판단 재료가 다 있어 위반은 감사와 실험에서 보인다.</td></tr>
+      <tr><th>Verifier는 참조 일치만</th><td><a href="repo:docs/OpenCheck_OSS_분석_파이프라인_결정사항.md#35-evidence-verifier와-state-policy">결정사항 §3.5</a>, <a href="repo:docs/development/experiments/units/EXP-0014-benchmarkpython-egv-dev.md">EXP-0014</a></td><td>그래프 witness로 판정을 거들어도 BenchmarkPython dev에서 precision 변화는 +0.010 [−0.073, 0.091]였다. 의미 판단을 Verifier에 넣으면 지운 결정론 등급기를 다시 만드는 것이다.</td></tr>
+      <tr><th>기준선은 버전 1, 실패도 기록</th><td><a href="repo:PITFALLS.md#측정-measurement">PITFALLS 측정-2</a></td><td>실패를 빼거나 기각에 섞으면 지표가 부풀었다. Critique 전 원본(버전 1)이 남아야 Critique가 recall을 깎았는지 보인다. 등급은 버전마다라서 REFINE이 근거를 더하거나 미해결을 찾으면 Analysis가 등급을 정직하게 바꿀 수 있다.</td></tr>
+      <tr><th>의심이 남으면 넘긴다</th><td><a href="repo:docs/development/experiments/units/EXP-0021-rpb-dev-detect-given-read.md">EXP-0021</a></td><td>정적 단계는 수정본도 짚을 만큼 판별력이 약하다. 판별은 Stage 2 동적 확정이 맡으므로 하네스는 애매한 후보를 넘기라고 지시한다.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h3>버린 대안</h3>
+<div class="card-grid">
+  <article class="card">
+    <h4>결정론 전이표가 결정자</h4>
+    <p>지금 코드의 <code>decide_next</code>다. 판정과 남은 라운드로 다음 액션과 처분을 정했다. 결정사항 §2.4가 그 결정을 에이전트에 줬으므로 전이표는 지운다.</p>
+  </article>
+  <article class="card">
+    <h4>무거운 호스트 설계</h4>
+    <p>합법성 표와 성립 선택지 목록, 처분 전제 표, 세션 턴 허용치와 연장·닫기, 후보당 라운드 상한, 크기 상한이 있는 보기와 조회 턴, 공개 seam 타입. 결정사항 §2.4의 최소 호스트 결정으로 버렸다. 남은 것은 형식·참조 검사와 런 토큰 상한 하나다.</p>
+  </article>
+  <article class="card">
+    <h4>호스트의 "커버리지 먼저" 규칙과 판정 고쳐 쓰기</h4>
+    <p>모든 단위가 첫 분석을 받기 전에는 보강을 못 하게 했고, 반증 인용이 틀린 판정을 호스트가 다른 판정으로 바꿨다(<code>normalize_critique</code>). 순서는 이제 Orchestration의 판단이고, 틀린 판정은 Critique 세션에 돌아가 Critique가 고친다. 하네스 안의 "커버리지 먼저, 단 후보마다 Critique 한 번은 남겨라"도 세션 비용을 미리 알 수 없어 함께 지킬 수 없었다(gate 1 리뷰 H6). 그래서 예산은 결정 절차로 가르친다: 여유가 좁아지면 결정 하나씩 집행해 결과를 보고, 살아 있는 후보의 첫 Critique를 먼저 하고, 새 보기·처분·런 닫기 응답의 몫을 남긴다. 런 닫기 전에 예산이 끝나면 이미 처분한 후보도 넘어가지 않기 때문이다. 호스트 예약은 두지 않았다.</p>
+  </article>
+  <article class="card">
+    <h4>Orchestration이 코드도 읽기</h4>
+    <p>처분 근거가 기록 밖의 독해가 되고 Critique와 겹쳐 비용이 든다. 독립 반박의 주체는 Critique 하나로 둔다.</p>
+  </article>
+</div>
+
+<h3>현재 상태와 다음</h3>
+<p><span class="status is-implemented">IMPLEMENTED</span> 지금 코드(단계 ③)는 결정론 전이표 <code>decide_next</code>로 돈다. 호스트가 단위마다 첫 Analysis를 부르고, 후보마다 전이표가 대조·Critique·보강·끝 상태를 정한다. Critique 판정 정규화, 마지막 접지 버전으로 되돌림, 루프 결속 REFINE, 클린룸 경계 사건 정지, 인용 대조가 구현·오프라인 검증돼 있다. 예산은 Analysis 호출 수다.</p>
+<p><span class="status is-specified">SPECIFIED</span> 목표는 <a href="repo:docs/OpenCheck_OSS_분석_파이프라인_결정사항.md#24-에이전트가-탐색판단처분을-정하고-코드는-형식만-본다-소유자-결정-2026-11-19">결정사항 §2.4</a>를 따른 Orchestration 에이전트와 최소 호스트다: 런 구동 함수 하나, 매 턴 새 런 보기, 형식·참조 검사, 순차 집행, 런 기록, 정지 처리기 하나. 전이표를 지우고 새 경로를 켜는 일은 recon·Analysis·Critique 세션과 보고·인계 변경까지 묶은 구현 단위 S1 한 번에 한다. 처분 값은 그대로라 채점과 인계가 쓰는 분류는 바뀌지 않는다. <a href="repo:docs/design/07-orchestration.md#10-구현-단계">구현 단계</a></p>
+<p class="note">Orchestration의 우선순위·처분이 recall·precision·비용을 어떻게 바꾸는지, 세션별 턴 상한 없이 한 세션이 예산을 얼마나 쓰는지는 아직 측정하지 않았다. S1 뒤 사전등록 dev 실험으로만 잰다.</p>

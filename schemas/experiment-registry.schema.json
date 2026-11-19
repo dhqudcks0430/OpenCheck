@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://opencheck.local/schemas/experiment-registry.schema.json",
+  "title": "OpenCheck experiment registry v1",
+  "description": "Root: the generated docs/development/experiments/registry.json. $defs/unit_frontmatter: the frontmatter of docs/development/experiments/units/EXP-<id>-<slug>.md. Loaded and enforced by scripts/build_experiment_registry.py, which supports only the keywords used here.",
+  "type": "object",
+  "required": ["_generated", "schema", "units"],
+  "additionalProperties": false,
+  "properties": {
+    "_generated": {"type": "string", "minLength": 1},
+    "schema": {"const": "experiment-registry-v1"},
+    "units": {"type": "array", "items": {"$ref": "#/$defs/registry_entry"}}
+  },
+  "$defs": {
+    "unit_id": {"type": "string", "pattern": "^EXP-[0-9]{4}$"},
+    "unit_ref": {"type": ["string", "null"], "pattern": "^EXP-[0-9]{4}$"},
+    "slug": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$"},
+    "target": {
+      "type": ["string", "array"],
+      "pattern": "^[a-z0-9][a-z0-9-]*$",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"$ref": "#/$defs/slug"}
+    },
+    "date": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+    "revision": {"type": "string", "pattern": "^[0-9a-f]{7,40}$"},
+    "status": {"enum": ["PLANNED", "RUNNING", "TERMINAL"]},
+    "verdict": {"enum": ["PASS", "FAIL", "INCONCLUSIVE", "NOT_MEASURED", "PLANNED"]},
+    "generalization": {"enum": ["exploratory", "held-out"]},
+    "raw_path": {"type": "string", "pattern": "^results/[A-Za-z0-9._/-]+$"},
+    "repo_path": {"type": ["string", "null"], "pattern": "^[A-Za-z0-9._/-]+$"},
+    "run_ids": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$"}
+    },
+    "changed_vars": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_.-]*$"}
+    },
+    "lessons": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+    "unit_frontmatter": {
+      "type": "object",
+      "required": [
+        "id", "title", "status", "date", "target", "run_ids", "impl_revision", "baseline",
+        "changed_vars", "unchanged", "model_roles", "raw_path", "spec", "generalization",
+        "verdict", "supersedes", "lessons"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"$ref": "#/$defs/unit_id"},
+        "title": {"type": "string", "minLength": 1},
+        "status": {"$ref": "#/$defs/status"},
+        "date": {"$ref": "#/$defs/date"},
+        "target": {"$ref": "#/$defs/target"},
+        "run_ids": {"$ref": "#/$defs/run_ids"},
+        "impl_revision": {"$ref": "#/$defs/revision"},
+        "baseline": {"$ref": "#/$defs/unit_ref"},
+        "changed_vars": {"$ref": "#/$defs/changed_vars"},
+        "unchanged": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+        "model_roles": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {"pattern": "^[a-z][a-z0-9_]*$"},
+          "additionalProperties": {"type": "string", "pattern": "^[A-Za-z0-9._-]+@[a-z]+$"}
+        },
+        "raw_path": {"$ref": "#/$defs/raw_path"},
+        "spec": {"$ref": "#/$defs/repo_path"},
+        "generalization": {"$ref": "#/$defs/generalization"},
+        "verdict": {"$ref": "#/$defs/verdict"},
+        "supersedes": {"$ref": "#/$defs/unit_ref"},
+        "lessons": {"$ref": "#/$defs/lessons"}
+      }
+    },
+    "registry_entry": {
+      "type": "object",
+      "required": [
+        "id", "title", "status", "date", "target", "run_ids", "impl_revision", "verdict",
+        "generalization", "changed_vars", "baseline", "supersedes", "superseded_by", "raw_path",
+        "lessons", "unit"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"$ref": "#/$defs/unit_id"},
+        "title": {"type": "string", "minLength": 1},
+        "status": {"$ref": "#/$defs/status"},
+        "date": {"$ref": "#/$defs/date"},
+        "target": {"$ref": "#/$defs/target"},
+        "run_ids": {"$ref": "#/$defs/run_ids"},
+        "impl_revision": {"$ref": "#/$defs/revision"},
+        "verdict": {"$ref": "#/$defs/verdict"},
+        "generalization": {"$ref": "#/$defs/generalization"},
+        "changed_vars": {"$ref": "#/$defs/changed_vars"},
+        "baseline": {"$ref": "#/$defs/unit_ref"},
+        "supersedes": {"$ref": "#/$defs/unit_ref"},
+        "superseded_by": {"$ref": "#/$defs/unit_ref"},
+        "raw_path": {"$ref": "#/$defs/raw_path"},
+        "lessons": {"$ref": "#/$defs/lessons"},
+        "unit": {"type": "string", "pattern": "^docs/development/experiments/units/EXP-[0-9]{4}-[a-z0-9]+(?:-[a-z0-9]+)*\\.md$"}
+      }
+    }
+  }
+}

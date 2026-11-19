@@ -1,0 +1,270 @@
+{
+  "$defs": {
+    "ArmV1": {
+      "additionalProperties": false,
+      "properties": {
+        "impl_revision": {
+          "pattern": "^[0-9a-f]{7,64}$",
+          "title": "Impl Revision",
+          "type": "string"
+        },
+        "model_roles": {
+          "items": {
+            "maxLength": 512,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 16,
+          "minItems": 1,
+          "title": "Model Roles",
+          "type": "array"
+        },
+        "name": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@+-]*$",
+          "title": "Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "impl_revision",
+        "model_roles"
+      ],
+      "title": "ArmV1",
+      "type": "object"
+    },
+    "DigestRefV1": {
+      "additionalProperties": false,
+      "properties": {
+        "digest": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "title": "Digest",
+          "type": "string"
+        },
+        "ref": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@+-]*$",
+          "title": "Ref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "ref",
+        "digest"
+      ],
+      "title": "DigestRefV1",
+      "type": "object"
+    },
+    "EvaluatorRefV1": {
+      "additionalProperties": false,
+      "properties": {
+        "commit": {
+          "pattern": "^[0-9a-f]{7,64}$",
+          "title": "Commit",
+          "type": "string"
+        },
+        "digest": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "title": "Digest",
+          "type": "string"
+        },
+        "path": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@+-]*$",
+          "title": "Path",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "commit",
+        "digest"
+      ],
+      "title": "EvaluatorRefV1",
+      "type": "object"
+    },
+    "HeldoutTargetV1": {
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$",
+          "title": "Key",
+          "type": "string"
+        },
+        "repo_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@+-]*$",
+          "title": "Repo Id",
+          "type": "string"
+        },
+        "revision": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@+-]*$",
+          "title": "Revision",
+          "type": "string"
+        },
+        "tree_digest": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "title": "Tree Digest",
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "repo_id",
+        "revision",
+        "tree_digest"
+      ],
+      "title": "HeldoutTargetV1",
+      "type": "object"
+    },
+    "MetricDefV1": {
+      "additionalProperties": false,
+      "properties": {
+        "definition": {
+          "maxLength": 512,
+          "minLength": 1,
+          "title": "Definition",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@+-]*$",
+          "title": "Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "definition"
+      ],
+      "title": "MetricDefV1",
+      "type": "object"
+    },
+    "MetricsV1": {
+      "additionalProperties": false,
+      "properties": {
+        "definitions": {
+          "items": {
+            "$ref": "#/$defs/MetricDefV1"
+          },
+          "maxItems": 16,
+          "minItems": 1,
+          "title": "Definitions",
+          "type": "array"
+        },
+        "primary": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@+-]*$",
+          "title": "Primary",
+          "type": "string"
+        }
+      },
+      "required": [
+        "definitions",
+        "primary"
+      ],
+      "title": "MetricsV1",
+      "type": "object"
+    },
+    "SelectionV1": {
+      "additionalProperties": false,
+      "properties": {
+        "arms": {
+          "items": {
+            "$ref": "#/$defs/ArmV1"
+          },
+          "maxItems": 8,
+          "minItems": 1,
+          "title": "Arms",
+          "type": "array"
+        },
+        "run_rule": {
+          "maxLength": 512,
+          "minLength": 1,
+          "title": "Run Rule",
+          "type": "string"
+        },
+        "thresholds": {
+          "maxLength": 512,
+          "minLength": 1,
+          "title": "Thresholds",
+          "type": "string"
+        },
+        "verdict_mapping": {
+          "maxLength": 512,
+          "minLength": 1,
+          "title": "Verdict Mapping",
+          "type": "string"
+        }
+      },
+      "required": [
+        "arms",
+        "run_rule",
+        "thresholds",
+        "verdict_mapping"
+      ],
+      "title": "SelectionV1",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "evaluator": {
+      "$ref": "#/$defs/EvaluatorRefV1"
+    },
+    "experiment_unit_id": {
+      "pattern": "^EXP-[0-9]{4}$",
+      "title": "Experiment Unit Id",
+      "type": "string"
+    },
+    "labels": {
+      "$ref": "#/$defs/DigestRefV1"
+    },
+    "manifest_id": {
+      "pattern": "^HM-[0-9]{4}$",
+      "title": "Manifest Id",
+      "type": "string"
+    },
+    "metrics": {
+      "$ref": "#/$defs/MetricsV1"
+    },
+    "reuse_policy": {
+      "const": "SINGLE_USE",
+      "title": "Reuse Policy",
+      "type": "string"
+    },
+    "schema": {
+      "const": "heldout-eval-manifest-v1",
+      "title": "Schema",
+      "type": "string"
+    },
+    "selection": {
+      "$ref": "#/$defs/SelectionV1"
+    },
+    "target": {
+      "$ref": "#/$defs/HeldoutTargetV1"
+    }
+  },
+  "required": [
+    "schema",
+    "manifest_id",
+    "target",
+    "labels",
+    "evaluator",
+    "metrics",
+    "selection",
+    "experiment_unit_id",
+    "reuse_policy"
+  ],
+  "title": "HeldoutEvalManifestV1",
+  "type": "object"
+}

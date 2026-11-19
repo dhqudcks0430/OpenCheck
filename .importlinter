@@ -1,0 +1,41 @@
+; Import contracts kept machine-readable for `lint-imports` (import-linter is not a project dependency).
+; The executable enforcement is the stdlib-ast test suite under tests/ (e.g. tests/policy/test_architecture.py,
+; tests/arch/). The pre-reset stage_ii confirmation-oracle and agent-judgment contracts were removed with
+; that package (2026-11-17 repository cleanup).
+
+[importlinter]
+root_packages =
+    opencheck
+include_external_packages = True
+
+[importlinter:contract:src-never-imports-evaluation]
+name = src never imports evaluation, results, tests or scripts
+type = forbidden
+source_modules =
+    opencheck
+forbidden_modules =
+    evaluation
+    results
+    tests
+    scripts
+
+[importlinter:contract:self-evolution-forbidden]
+name = self_evolution (Part B Consolidator harness) never imports a provider, model boundary, prompting, runtime loop or evaluation module
+type = forbidden
+source_modules =
+    opencheck.memory
+forbidden_modules =
+    opencheck.stage_ii.openai_provider
+    opencheck.stage_ii.codex_subscription_provider
+    opencheck.stage_ii.opencode_subscription_provider
+    opencheck.stage_ii.model_boundary
+    opencheck.stage_ii.prompting
+    opencheck.stage_ii.runtime_loop
+    opencheck.stage_ii.evaluation
+    opencheck.stage_i.model.factory
+    opencheck.stage_i.model.openai_adapter
+    openai
+    httpx
+; Enforced by tests/memory/test_static_boundary.py (T-B12). The authority-write boundary
+; (only self_evolution.applier writes authority paths; no other module imports it) is AST-checked there.
+allow_indirect_imports = True

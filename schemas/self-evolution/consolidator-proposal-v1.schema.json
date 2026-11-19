@@ -1,0 +1,319 @@
+{
+  "$defs": {
+    "EvidenceCaseV1": {
+      "additionalProperties": false,
+      "properties": {
+        "case_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@+-]*$",
+          "title": "Case Id",
+          "type": "string"
+        },
+        "fact_ref": {
+          "$ref": "#/$defs/FactRefV1"
+        },
+        "label": {
+          "enum": [
+            "TP",
+            "FP",
+            "FN"
+          ],
+          "title": "Label",
+          "type": "string"
+        },
+        "run_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@+-]*$",
+          "title": "Run Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "run_id",
+        "case_id",
+        "label",
+        "fact_ref"
+      ],
+      "title": "EvidenceCaseV1",
+      "type": "object"
+    },
+    "FactRefV1": {
+      "additionalProperties": false,
+      "properties": {
+        "content_hash": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "title": "Content Hash",
+          "type": "string"
+        },
+        "fact_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@+-]*$",
+          "title": "Fact Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "fact_id",
+        "content_hash"
+      ],
+      "title": "FactRefV1",
+      "type": "object"
+    },
+    "NewRecipeValueV1": {
+      "additionalProperties": false,
+      "description": "Only the proposer-settable part of a NEW_RECIPE; every class-authority field is fixed (§5.6).",
+      "properties": {
+        "cwe": {
+          "pattern": "^CWE-[1-9][0-9]{0,5}$",
+          "title": "Cwe",
+          "type": "string"
+        },
+        "sink_idioms": {
+          "items": {
+            "maxLength": 256,
+            "type": "string"
+          },
+          "maxItems": 32,
+          "minItems": 1,
+          "title": "Sink Idioms",
+          "type": "array"
+        },
+        "source_idioms": {
+          "items": {
+            "maxLength": 256,
+            "type": "string"
+          },
+          "maxItems": 32,
+          "minItems": 1,
+          "title": "Source Idioms",
+          "type": "array"
+        }
+      },
+      "required": [
+        "cwe",
+        "source_idioms",
+        "sink_idioms"
+      ],
+      "title": "NewRecipeValueV1",
+      "type": "object"
+    },
+    "PitfallAddPayloadV1": {
+      "additionalProperties": false,
+      "properties": {
+        "section": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Section",
+          "type": "string"
+        },
+        "sources": {
+          "items": {
+            "pattern": "^(EXP-[0-9]{4}|PITFALLS#[^\\s#()]{1,64})$",
+            "type": "string"
+          },
+          "maxItems": 8,
+          "minItems": 1,
+          "title": "Sources",
+          "type": "array"
+        },
+        "text": {
+          "maxLength": 600,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "section",
+        "text",
+        "sources"
+      ],
+      "title": "PitfallAddPayloadV1",
+      "type": "object"
+    },
+    "RecipeEvidenceV1": {
+      "additionalProperties": false,
+      "properties": {
+        "cases": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/EvidenceCaseV1"
+          },
+          "maxItems": 32,
+          "title": "Cases",
+          "type": "array"
+        },
+        "counterexamples": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/EvidenceCaseV1"
+          },
+          "maxItems": 64,
+          "title": "Counterexamples",
+          "type": "array"
+        }
+      },
+      "title": "RecipeEvidenceV1",
+      "type": "object"
+    },
+    "RecipePatchPayloadV1": {
+      "additionalProperties": false,
+      "properties": {
+        "class": {
+          "pattern": "^[a-z][a-z0-9-]{1,47}$",
+          "title": "Class",
+          "type": "string"
+        },
+        "language": {
+          "pattern": "^[a-z][a-z0-9_]{0,31}$",
+          "title": "Language",
+          "type": "string"
+        },
+        "op": {
+          "enum": [
+            "ADD_SOURCE_IDIOM",
+            "ADD_SINK_IDIOM",
+            "ADD_SANITIZER",
+            "REMOVE_IDIOM",
+            "NEW_RECIPE"
+          ],
+          "title": "Op",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "$ref": "#/$defs/NewRecipeValueV1"
+            }
+          ],
+          "title": "Value"
+        }
+      },
+      "required": [
+        "class",
+        "language",
+        "op",
+        "value"
+      ],
+      "title": "RecipePatchPayloadV1",
+      "type": "object"
+    },
+    "RegistryLessonLinkPayloadV1": {
+      "additionalProperties": false,
+      "properties": {
+        "lesson": {
+          "pattern": "^PITFALLS#[^\\s#()]{1,64}$",
+          "title": "Lesson",
+          "type": "string"
+        },
+        "unit_id": {
+          "pattern": "^EXP-[0-9]{4}$",
+          "title": "Unit Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "unit_id",
+        "lesson"
+      ],
+      "title": "RegistryLessonLinkPayloadV1",
+      "type": "object"
+    },
+    "SourceRunV1": {
+      "additionalProperties": false,
+      "properties": {
+        "run_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@+-]*$",
+          "title": "Run Id",
+          "type": "string"
+        },
+        "unit_id": {
+          "pattern": "^EXP-[0-9]{4}$",
+          "title": "Unit Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "run_id",
+        "unit_id"
+      ],
+      "title": "SourceRunV1",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "The untrusted, model-authored part of one proposal (S-B7). No host field is authorable.",
+  "properties": {
+    "evidence": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/RecipeEvidenceV1"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "kind": {
+      "enum": [
+        "PITFALL_ADD",
+        "RECIPE_PATCH",
+        "REGISTRY_LESSON_LINK"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "payload": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PitfallAddPayloadV1"
+        },
+        {
+          "$ref": "#/$defs/RecipePatchPayloadV1"
+        },
+        {
+          "$ref": "#/$defs/RegistryLessonLinkPayloadV1"
+        }
+      ],
+      "title": "Payload"
+    },
+    "provenance": {
+      "default": "agent_proposed",
+      "title": "Provenance",
+      "type": "string"
+    },
+    "rationale": {
+      "default": "",
+      "maxLength": 1024,
+      "title": "Rationale",
+      "type": "string"
+    },
+    "source_runs": {
+      "items": {
+        "$ref": "#/$defs/SourceRunV1"
+      },
+      "maxItems": 16,
+      "minItems": 1,
+      "title": "Source Runs",
+      "type": "array"
+    }
+  },
+  "required": [
+    "kind",
+    "payload",
+    "source_runs"
+  ],
+  "title": "ConsolidatorProposalV1",
+  "type": "object"
+}

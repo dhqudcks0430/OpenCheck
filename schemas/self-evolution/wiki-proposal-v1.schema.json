@@ -1,0 +1,606 @@
+{
+  "$defs": {
+    "EvidenceCaseV1": {
+      "additionalProperties": false,
+      "properties": {
+        "case_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@+-]*$",
+          "title": "Case Id",
+          "type": "string"
+        },
+        "fact_ref": {
+          "$ref": "#/$defs/FactRefV1"
+        },
+        "label": {
+          "enum": [
+            "TP",
+            "FP",
+            "FN"
+          ],
+          "title": "Label",
+          "type": "string"
+        },
+        "run_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@+-]*$",
+          "title": "Run Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "run_id",
+        "case_id",
+        "label",
+        "fact_ref"
+      ],
+      "title": "EvidenceCaseV1",
+      "type": "object"
+    },
+    "FactRefV1": {
+      "additionalProperties": false,
+      "properties": {
+        "content_hash": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "title": "Content Hash",
+          "type": "string"
+        },
+        "fact_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@+-]*$",
+          "title": "Fact Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "fact_id",
+        "content_hash"
+      ],
+      "title": "FactRefV1",
+      "type": "object"
+    },
+    "GateResultV1": {
+      "additionalProperties": false,
+      "properties": {
+        "categories": {
+          "default": [],
+          "items": {
+            "maxLength": 256,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@+-]*$",
+            "type": "string"
+          },
+          "title": "Categories",
+          "type": "array"
+        },
+        "codes": {
+          "default": [],
+          "items": {
+            "maxLength": 256,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@+-]*$",
+            "type": "string"
+          },
+          "title": "Codes",
+          "type": "array"
+        },
+        "passed_checks": {
+          "default": [],
+          "items": {
+            "maxLength": 256,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@+-]*$",
+            "type": "string"
+          },
+          "title": "Passed Checks",
+          "type": "array"
+        }
+      },
+      "title": "GateResultV1",
+      "type": "object"
+    },
+    "NewRecipeValueV1": {
+      "additionalProperties": false,
+      "description": "Only the proposer-settable part of a NEW_RECIPE; every class-authority field is fixed (§5.6).",
+      "properties": {
+        "cwe": {
+          "pattern": "^CWE-[1-9][0-9]{0,5}$",
+          "title": "Cwe",
+          "type": "string"
+        },
+        "sink_idioms": {
+          "items": {
+            "maxLength": 256,
+            "type": "string"
+          },
+          "maxItems": 32,
+          "minItems": 1,
+          "title": "Sink Idioms",
+          "type": "array"
+        },
+        "source_idioms": {
+          "items": {
+            "maxLength": 256,
+            "type": "string"
+          },
+          "maxItems": 32,
+          "minItems": 1,
+          "title": "Source Idioms",
+          "type": "array"
+        }
+      },
+      "required": [
+        "cwe",
+        "source_idioms",
+        "sink_idioms"
+      ],
+      "title": "NewRecipeValueV1",
+      "type": "object"
+    },
+    "PitfallAddPayloadV1": {
+      "additionalProperties": false,
+      "properties": {
+        "section": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Section",
+          "type": "string"
+        },
+        "sources": {
+          "items": {
+            "pattern": "^(EXP-[0-9]{4}|PITFALLS#[^\\s#()]{1,64})$",
+            "type": "string"
+          },
+          "maxItems": 8,
+          "minItems": 1,
+          "title": "Sources",
+          "type": "array"
+        },
+        "text": {
+          "maxLength": 600,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "section",
+        "text",
+        "sources"
+      ],
+      "title": "PitfallAddPayloadV1",
+      "type": "object"
+    },
+    "RecipeEvidenceV1": {
+      "additionalProperties": false,
+      "properties": {
+        "cases": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/EvidenceCaseV1"
+          },
+          "maxItems": 32,
+          "title": "Cases",
+          "type": "array"
+        },
+        "counterexamples": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/EvidenceCaseV1"
+          },
+          "maxItems": 64,
+          "title": "Counterexamples",
+          "type": "array"
+        }
+      },
+      "title": "RecipeEvidenceV1",
+      "type": "object"
+    },
+    "RecipePatchPayloadV1": {
+      "additionalProperties": false,
+      "properties": {
+        "class": {
+          "pattern": "^[a-z][a-z0-9-]{1,47}$",
+          "title": "Class",
+          "type": "string"
+        },
+        "language": {
+          "pattern": "^[a-z][a-z0-9_]{0,31}$",
+          "title": "Language",
+          "type": "string"
+        },
+        "op": {
+          "enum": [
+            "ADD_SOURCE_IDIOM",
+            "ADD_SINK_IDIOM",
+            "ADD_SANITIZER",
+            "REMOVE_IDIOM",
+            "NEW_RECIPE"
+          ],
+          "title": "Op",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "$ref": "#/$defs/NewRecipeValueV1"
+            }
+          ],
+          "title": "Value"
+        }
+      },
+      "required": [
+        "class",
+        "language",
+        "op",
+        "value"
+      ],
+      "title": "RecipePatchPayloadV1",
+      "type": "object"
+    },
+    "RegistryLessonLinkPayloadV1": {
+      "additionalProperties": false,
+      "properties": {
+        "lesson": {
+          "pattern": "^PITFALLS#[^\\s#()]{1,64}$",
+          "title": "Lesson",
+          "type": "string"
+        },
+        "unit_id": {
+          "pattern": "^EXP-[0-9]{4}$",
+          "title": "Unit Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "unit_id",
+        "lesson"
+      ],
+      "title": "RegistryLessonLinkPayloadV1",
+      "type": "object"
+    },
+    "RegressionResultV1": {
+      "additionalProperties": false,
+      "description": "§6.7 host-computed dev regression. ``NOT_MEASURED`` metrics are ``None``, never 0.",
+      "properties": {
+        "after": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "After"
+        },
+        "before": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Before"
+        },
+        "changed_candidates": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Changed Candidates"
+        },
+        "delta_candidates": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Delta Candidates"
+        },
+        "lost_case_ids": {
+          "default": [],
+          "items": {
+            "maxLength": 256,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@+-]*$",
+            "type": "string"
+          },
+          "title": "Lost Case Ids",
+          "type": "array"
+        },
+        "lost_tp": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lost Tp"
+        },
+        "new_unlabelled": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "New Unlabelled"
+        },
+        "recovered_case_ids": {
+          "default": [],
+          "items": {
+            "maxLength": 256,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@+-]*$",
+            "type": "string"
+          },
+          "title": "Recovered Case Ids",
+          "type": "array"
+        },
+        "recovered_tp": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Recovered Tp"
+        },
+        "removed_fp": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Removed Fp"
+        },
+        "removed_fp_case_ids": {
+          "default": [],
+          "items": {
+            "maxLength": 256,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@+-]*$",
+            "type": "string"
+          },
+          "title": "Removed Fp Case Ids",
+          "type": "array"
+        },
+        "status": {
+          "enum": [
+            "MEASURED",
+            "NOT_MEASURED"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "RegressionResultV1",
+      "type": "object"
+    },
+    "SourceRunV1": {
+      "additionalProperties": false,
+      "properties": {
+        "run_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@+-]*$",
+          "title": "Run Id",
+          "type": "string"
+        },
+        "unit_id": {
+          "pattern": "^EXP-[0-9]{4}$",
+          "title": "Unit Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "run_id",
+        "unit_id"
+      ],
+      "title": "SourceRunV1",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "authority_snapshot_digest": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "title": "Authority Snapshot Digest",
+      "type": "string"
+    },
+    "content_hash": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "title": "Content Hash",
+      "type": "string"
+    },
+    "evidence": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/RecipeEvidenceV1"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "gate_result": {
+      "$ref": "#/$defs/GateResultV1"
+    },
+    "impact": {
+      "enum": [
+        "WIDENING",
+        "NARROWING",
+        "ADVISORY",
+        "NONE"
+      ],
+      "title": "Impact",
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "PITFALL_ADD",
+        "RECIPE_PATCH",
+        "REGISTRY_LESSON_LINK"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "model_role": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}@[a-z]{2,16}$",
+      "title": "Model Role",
+      "type": "string"
+    },
+    "payload": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PitfallAddPayloadV1"
+        },
+        {
+          "$ref": "#/$defs/RecipePatchPayloadV1"
+        },
+        {
+          "$ref": "#/$defs/RegistryLessonLinkPayloadV1"
+        }
+      ],
+      "title": "Payload"
+    },
+    "promoted_in": {
+      "anyOf": [
+        {
+          "pattern": "^[0-9a-f]{7,64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Promoted In"
+    },
+    "proposal_id": {
+      "pattern": "^WP-[0-9]{4}$",
+      "title": "Proposal Id",
+      "type": "string"
+    },
+    "proposed_by": {
+      "const": "consolidator",
+      "title": "Proposed By",
+      "type": "string"
+    },
+    "provenance": {
+      "title": "Provenance",
+      "type": "string"
+    },
+    "rationale": {
+      "default": "",
+      "maxLength": 1024,
+      "title": "Rationale",
+      "type": "string"
+    },
+    "regression": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/RegressionResultV1"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "review_flags": {
+      "default": [],
+      "items": {
+        "maxLength": 256,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@+-]*$",
+        "type": "string"
+      },
+      "title": "Review Flags",
+      "type": "array"
+    },
+    "source_runs": {
+      "items": {
+        "$ref": "#/$defs/SourceRunV1"
+      },
+      "maxItems": 16,
+      "minItems": 1,
+      "title": "Source Runs",
+      "type": "array"
+    },
+    "status": {
+      "enum": [
+        "PROPOSED",
+        "GATE_REJECTED",
+        "HELD",
+        "READY_FOR_REVIEW",
+        "PROMOTED",
+        "DECLINED",
+        "WITHDRAWN"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "validated_on": {
+      "const": "exploratory_only",
+      "default": "exploratory_only",
+      "title": "Validated On",
+      "type": "string"
+    }
+  },
+  "required": [
+    "proposal_id",
+    "provenance",
+    "proposed_by",
+    "model_role",
+    "source_runs",
+    "kind",
+    "payload",
+    "status",
+    "gate_result",
+    "impact",
+    "authority_snapshot_digest",
+    "content_hash"
+  ],
+  "title": "WikiProposalV1",
+  "type": "object"
+}

@@ -1,0 +1,12 @@
+{
+  "schema_version": "opencheck.threat-recipe.v1",
+  "kind": "dispatch",
+  "class": "dynamic-dispatch",
+  "cwe": null,
+  "languages": {
+    "javascript": {"source_idioms": [], "sink_idioms": ["require"], "sanitizers": [], "expected_sink": null}
+  },
+  "confirmed_meaning": "unobservable",
+  "oracle_mode": "iast_sink",
+  "poc_template_ref": null
+}

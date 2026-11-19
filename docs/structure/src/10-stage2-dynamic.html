@@ -1,0 +1,144 @@
+<figure class="diagram">
+  <svg class="flow" viewBox="0 0 1160 380" role="img" aria-label="Stage 1 인계 파일의 전달 후보를 Planner, Plan Validation, 호스트 admission과 격리 실행, Evaluation이 반복해 세 판정 중 하나로 닫는 흐름">
+    <rect class="node is-implemented" x="24" y="40" width="240" height="96" rx="10" />
+    <text class="t" x="40" y="70">Stage 1 인계 파일</text>
+    <text class="t-code" x="40" y="94">stage1-handoff.json</text>
+    <text class="t-sub" x="40" y="118">전달 후보만 · 생성 코드 있음</text>
+
+    <rect class="zone" x="300" y="16" width="852" height="232" rx="12" />
+    <text class="zone-label" x="316" y="40">Stage 2 반복 루프 (코어 밖, 미구현)</text>
+    <rect class="node is-excluded" x="316" y="56" width="190" height="80" rx="10" />
+    <text class="t" x="332" y="86">Planner</text>
+    <text class="t-sub" x="332" y="110">에이전트 · 행동 1개 선택</text>
+    <rect class="node is-excluded" x="530" y="56" width="190" height="80" rx="10" />
+    <text class="t" x="546" y="86">Plan Validation</text>
+    <text class="t-sub" x="546" y="110">에이전트 · 사전 점검</text>
+    <rect class="node is-excluded" x="744" y="56" width="190" height="80" rx="10" />
+    <text class="t" x="760" y="86">Admission + 실행</text>
+    <text class="t-sub" x="760" y="110">호스트 · 격리 샌드박스</text>
+    <rect class="node is-excluded" x="958" y="56" width="178" height="80" rx="10" />
+    <text class="t" x="974" y="86">Evaluation</text>
+    <text class="t-sub" x="974" y="110">에이전트 · 해석</text>
+    <rect class="node is-excluded" x="744" y="168" width="392" height="64" rx="10" />
+    <text class="t" x="760" y="196">증거 하한 확인 (호스트)</text>
+    <text class="t-sub" x="760" y="218">판정은 내리기만, 올리지 않음</text>
+
+    <path class="edge" d="M264 88 H312" />
+    <path class="edge" d="M506 96 H526" />
+    <path class="edge" d="M720 96 H740" />
+    <path class="edge" d="M934 96 H954" />
+    <path class="edge" d="M1047 136 V164" />
+    <path class="edge edge-dashed" d="M744 200 H411 V140" />
+    <text class="t-note" x="430" y="190">CONTINUE · 보정 1개</text>
+
+    <rect class="node is-excluded" x="316" y="284" width="250" height="72" rx="10" />
+    <text class="t-code" x="332" y="314">CONFIRMED</text>
+    <text class="t-sub" x="332" y="338">공격이 관측값을 냈다</text>
+    <rect class="node is-excluded" x="602" y="284" width="250" height="72" rx="10" />
+    <text class="t-code" x="618" y="314">REFUTED</text>
+    <text class="t-sub" x="618" y="338">관측 가능한데 효과 없음</text>
+    <rect class="node is-excluded" x="888" y="284" width="248" height="72" rx="10" />
+    <text class="t-code" x="904" y="314">UNOBSERVABLE</text>
+    <text class="t-sub" x="904" y="338">정보 없음 · FP 아님</text>
+    <path class="edge" d="M940 232 V280" />
+  </svg>
+  <figcaption>점선 테두리는 코어 밖이고 아직 코드가 없는 부분이다. 실선 초록은 지금 있는 인계 파일 생성이다.</figcaption>
+</figure>
+
+<h3>이 모듈이 하는 일</h3>
+<div class="card-grid">
+  <article class="card">
+    <h4>마지막 필터</h4>
+    <p>Stage 1이 넘긴 후보를 실제로 재현해 본다. OpenCheck에서 FP를 최종으로 걸러 내는 곳이다.</p>
+  </article>
+  <article class="card">
+    <h4>넘긴 것만 본다</h4>
+    <p>Critique가 결정적 반박으로 죽인 후보는 넘어오지 않는다. 그래서 Stage 2의 결론은 넘어온 후보에만 해당한다.</p>
+  </article>
+  <article class="card">
+    <h4>판단은 에이전트, 실행은 호스트</h4>
+    <p>무엇을 시도할지와 결과의 뜻은 에이전트가 정한다. 모델이 쓴 명령은 실행하지 않는다. 호스트가 등록된 템플릿만 네트워크 없는 컨테이너에서 돌린다.</p>
+  </article>
+  <article class="card">
+    <h4>모르면 모른다고</h4>
+    <p>관측할 수단이 없으면 <code>UNOBSERVABLE</code>이다. 이것을 오탐으로 세거나 버리지 않는다.</p>
+  </article>
+</div>
+
+<h3>알고리즘</h3>
+<ol>
+  <li><strong>호스트</strong> — 인계 파일의 버전과 스냅샷을 확인한다. 다르면 시작하지 않는다.</li>
+  <li><strong>에이전트</strong> — Planner가 인용된 코드 위치를 읽고(실행 없이) 재현 계획과 다음 행동 하나를 고른다.</li>
+  <li><strong>에이전트</strong> — Plan Validation이 그 행동의 유형·안전·의도를 점검한다.</li>
+  <li><strong>호스트</strong> — admission이 1회용 핸들을 내주고, 실행 서비스가 새 샌드박스에서 기준 실행(BASELINE)과 공격 실행(PROOF)을 돌린다.</li>
+  <li><strong>에이전트</strong> — Evaluation이 결과를 해석해 판정을 제안하거나 다음 시도의 보정을 준다.</li>
+  <li><strong>호스트</strong> — <code>CONFIRMED</code>는 기준 실행에 없고 공격 실행에만 있는 기록 이벤트를 인용해야 한다. 못 맞추면 <code>UNOBSERVABLE</code>로 내린다.</li>
+</ol>
+<p>계약 세부는 <a href="repo:docs/design/10-stage2-dynamic.md#4-입력출력-계약">설계 §4</a>와 <a href="repo:docs/design/10-stage2-dynamic.md#5-알고리즘과-데이터-흐름">§5</a>.</p>
+
+<h3>왜 이 구조인가</h3>
+<div class="table-scroll">
+  <table class="matrix">
+    <thead><tr><th scope="col">선택</th><th scope="col">근거</th><th scope="col">보인 것</th></tr></thead>
+    <tbody>
+      <tr>
+        <th scope="row">정밀도는 Stage 2가 진다</th>
+        <td><a href="repo:docs/development/experiments/units/EXP-0021-rpb-dev-detect-given-read.md">EXP-0021</a> (RepoPairBench dev 19쌍, luna)</td>
+        <td>라벨 파일을 직접 읽혀도 정적 발굴이 수정 전후를 구분한 것은 흐름형 3/9쌍뿐이었다. 정적 판단만으로는 FP를 가를 수 없다.</td>
+      </tr>
+      <tr>
+        <th scope="row">에이전트 판단 + 런타임 증거</th>
+        <td><a href="repo:docs/development/experiments/units/EXP-0009-dvna-agent-judgment-noiast.md">EXP-0009</a> (DVNA), <a href="repo:docs/development/experiments/units/EXP-0010-pygoat-agent-judgment-noiast.md">EXP-0010</a> (PyGoat)</td>
+        <td>런타임 없이 에이전트가 확정했을 때 DVNA 3건 확정·2건 유보, PyGoat 7/7 확정. 동작은 했지만 판정 뒤에 런타임 근거가 없어 과확신 위험이 남았다.</td>
+      </tr>
+      <tr>
+        <th scope="row">판정 3분류</th>
+        <td><a href="repo:docs/references/stage2-legacy/heldout-dynamic-verification/detailed-spec.md">옛 Stage II 동적 검증 명세</a></td>
+        <td>실패한 공격은 "효과 없음"과 "관측 불가"를 섞는다. 둘을 나눠야 진짜 취약점을 오탐으로 버리지 않는다.</td>
+      </tr>
+      <tr>
+        <th scope="row">모델은 명령을 쓰지 않는다</th>
+        <td><a href="repo:docs/references/stage2-legacy/agents/README.md">옛 Stage II 역할 문서</a></td>
+        <td>Co-RedTeam 루프를 임의 오픈소스에 안전하게 쓰려고, 모델은 등록 템플릿만 고르고 실행은 결정론 서비스가 맡도록 바꿨다.</td>
+      </tr>
+      <tr>
+        <th scope="row">Stage 1 먼저 (D5)</th>
+        <td>소유자 결정</td>
+        <td>실행 경계 계약이 리뷰되기 전에는 실행 경로를 만들지 않는다. 그동안 Stage 1은 FP가 많은 결과를 정직하게 낸다.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h3>버린 대안</h3>
+<div class="card-grid">
+  <article class="card">
+    <h4>Stage 1의 결정론 FP 판정</h4>
+    <p>결정론 등급기나 결정론 기각 검증기가 FP를 정하는 설계. 보안 판단을 코드로 옮기는 것이라 원칙 밖이다.</p>
+  </article>
+  <article class="card">
+    <h4>결정론 호스트 오라클</h4>
+    <p>유형마다 오라클이 필요하고 임의 저장소에 옮겨 쓰기 어렵다. 확정의 중심은 에이전트이고 호스트는 증거만 확인한다.</p>
+  </article>
+  <article class="card">
+    <h4>확정 / 미확정 2분류</h4>
+    <p>관측 수단이 없던 시도를 "취약하지 않음"으로 세게 된다.</p>
+  </article>
+  <article class="card">
+    <h4>모델이 쓴 스크립트 실행</h4>
+    <p>샌드박스 안이라도 실행 권한이 모델에게 넘어간다. 템플릿 + 파라미터 + admission으로 대신한다.</p>
+  </article>
+  <article class="card">
+    <h4>인계에 커버리지 대조 요약 싣기</h4>
+    <p>Stage 1의 의무 대조표를 요약해 넘기던 설계. 대조표는 결정사항 §2.4의 최소 호스트 결정으로 사라졌고, 커버리지 목록은 Stage 1 보고에 그대로 있다.</p>
+  </article>
+</div>
+
+<h3>현재 상태와 다음</h3>
+<p><span class="status is-excluded">OUT_OF_CORE</span> 코드는 인계 파일 생성(<code>stage1_run.py</code>)뿐이다. Stage 2 루프·샌드박스·판정 파일은 없다.
+지금 쓰는 인계 파일(v1)에는 스냅샷 지문, 런 상태 칸, 후보 관문 필드가 없다. 클린룸 경계가 깨진 런은 후보를 하나도 넘기지 않고 설명 문장이 그 사실을 밝힌다.
+Stage 1 구현 단위 S1(Task S1-09)에서 v2로 바뀐다. v2는 "런이 끝까지 돌았는가"(<code>run_status</code>)를 후보 처분 집계와 다른 칸으로 담고, 끝까지 돌지 못한 런은 후보를 넘기지 않는다.
+넘기는 후보마다 Orchestration이 처분한 그 버전 하나만 싣는다: 신원과 에이전트가 쓴 등급, 처분 이유, 그 버전에 대한 Critique 판정(판정 없이 끝난 라운드는 <code>failed</code>)과 역추적 결과, 에이전트가 낸 source→sink 인용 사슬(<code>link</code>), 낮은 신뢰 주체·통제·경계·영향 같은 관문 필드, 인용한 줄. 아직 v1을 읽는 쪽이 없으므로 v1과 호환하지 않고, Stage 2 로더는 v2만 받는다.
+채점용 확신 밴드와 순위 tier는 싣지 않는다 — 채점 규칙이 제품의 확신도·우선순위가 되면 호스트가 보안 판단을 하는 셈이라 뺐고(gate 1 리뷰 H8), 어느 후보부터 시도할지는 Stage 2 에이전트가 정한다. 런의 커버리지는 인계가 아니라 <a href="module:09-scoring-experiments">Stage 1 보고</a>에 있다. 후보별 Critique 요약은 모양이 정해지지 않아 v2에 넣지 않았다.
+실행 경계 계약, 대상 환경 준비, IAST 탐침 채택, 비흐름 유형의 확정 방법 등은 미결정으로 목록에 있다(<a href="repo:docs/design/10-stage2-dynamic.md#3-현재-상태와-목표-간극">설계 §3</a>).
+첫 Stage 2 단계는 코드가 아니라 실행 경계 계약의 독립 리뷰다(<a href="repo:docs/design/10-stage2-dynamic.md#10-구현-단계">설계 §10</a>).</p>

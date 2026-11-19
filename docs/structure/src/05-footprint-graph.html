@@ -1,0 +1,114 @@
+<figure class="diagram">
+  <svg class="flow" viewBox="0 0 1160 360" role="img" aria-label="에이전트 세션의 항목이 그대로 쌓이다가 프롬프트가 넘칠 때만 요약 한 항목으로 바뀌고, Analysis 세션의 요약 재료가 그 에이전트가 직접 남긴 족적 그래프와 후보 목록이라는 흐름">
+    <rect class="zone" x="8" y="20" width="560" height="320" rx="12" />
+    <text class="zone-label" x="24" y="42">세션 기억 — 받은 입력과 낸 응답을 그대로 쌓는다</text>
+    <rect class="node is-specified" x="24" y="60" width="528" height="56" rx="10" />
+    <text class="t" x="40" y="84">고정 접두부</text>
+    <text class="t-sub" x="40" y="104">harness · 위협모델 · playbook · 단위 기록 (매 호출 같은 바이트)</text>
+    <rect class="node is-specified" x="24" y="128" width="528" height="56" rx="10" />
+    <text class="t" x="40" y="152">누적 항목</text>
+    <text class="t-sub" x="40" y="172">응답 · 도구 결과 · 거부 사유 · 호스트 알림, 순서대로 원문</text>
+    <rect class="node is-specified" x="24" y="196" width="528" height="56" rx="10" />
+    <text class="t" x="40" y="220">넘칠 때만: 새 묶음을 뺀 항목 → 요약 한 항목</text>
+    <text class="t-sub" x="40" y="240">그래도 넘치면 세션이 정직하게 끝남 · "인용 전에 다시 읽어라"</text>
+    <rect class="node is-implemented" x="24" y="264" width="528" height="56" rx="10" />
+    <text class="t" x="40" y="288">4부 족적 요약 (구현됨)</text>
+    <text class="t-sub" x="40" y="308">열린 일 · 기억 경로 · 닫은 가지, 세 부분 모두 상한</text>
+    <path class="edge" d="M288 252 V262" />
+
+    <rect class="zone" x="600" y="20" width="552" height="320" rx="12" />
+    <text class="zone-label" x="616" y="42">족적 그래프 — Analysis 세션마다, 에이전트 자신의 기록</text>
+    <rect class="node is-implemented" x="616" y="60" width="520" height="64" rx="10" />
+    <text class="t" x="632" y="86">노드 · 엣지 · 닫은 가지</text>
+    <text class="t-sub" x="632" y="108">에이전트가 턴마다 적고, 호스트는 형식만 보고 받아 적는다</text>
+    <rect class="node is-specified" x="616" y="136" width="520" height="56" rx="10" />
+    <text class="t" x="632" y="160">빈 그래프로 시작</text>
+    <text class="t-sub" x="632" y="180">호스트가 시작 노드를 지어내지 않는다</text>
+    <rect class="node is-specified" x="616" y="204" width="520" height="56" rx="10" />
+    <text class="t" x="632" y="228">읽음 표시 = 장부의 사본</text>
+    <text class="t-sub" x="632" y="248">도구가 이 세션에 보낸 줄만 "읽음"</text>
+    <rect class="node is-specified" x="616" y="272" width="520" height="56" rx="10" />
+    <text class="t" x="632" y="296">기억이지 근거가 아님</text>
+    <text class="t-sub" x="632" y="316">후보 연결은 에이전트의 인용 사슬, 그래프 멤버십을 묻지 않는다</text>
+    <path class="edge" d="M598 292 H570" />
+    <text class="t-note" x="560" y="284">요약 재료</text>
+  </svg>
+  <figcaption>왼쪽은 에이전트 하나의 대화를 호스트가 들고 있는 방식, 오른쪽은 그 대화에서 Analysis가 남긴 기록이다. 실선은 구현된 부분, 점선은 구현 단위 S1 명세다.</figcaption>
+</figure>
+
+<h3 id="m05-what">이 모듈이 하는 일</h3>
+<p class="lede">에이전트 세션의 작업 메모리 중 두 가지를 맡는다. 세션 기억이 넘칠 때 무엇으로 요약하는지, 그리고 Analysis 에이전트가 탐색하며 남긴 족적 그래프다. 그래프 내용은 전부 에이전트의 추론이고, 코드는 형식을 확인하고 받아 적고 넘칠 때 요약할 뿐이다.</p>
+<div class="card-grid">
+  <article class="card">
+    <h4>기억은 그대로 쌓는다</h4>
+    <p>모델 호출은 매번 새 클린룸이라 이전 대화를 기억하지 못한다. 그래서 세션 러너(<a href="module:08-budget-clean-room">08</a>)가 한 세션의 응답과 도구 결과를 원문 그대로 다음 호출에 다시 넣는다. 에이전트는 자기가 읽은 코드를 잃지 않는다. <a href="repo:docs/design/05-footprint-graph.md#41-압축-규칙과-역할별-요약-재료">압축 규칙</a></p>
+  </article>
+  <article class="card">
+    <h4>넘칠 때만 요약으로</h4>
+    <p>다음 프롬프트가 컨텍스트에 들어가지 않을 때만, 마지막 응답 뒤의 새 항목을 남기고 나머지를 요약 한 덩어리로 바꾼다. 요약에는 소스 본문이 없으므로 "인용하기 전에 그 줄을 다시 읽어라"라고 분명히 알린다. 본 적이 있다는 사실(인용 자격)은 사라지지 않지만 본문은 사라졌기 때문이다. 요약해도 넘치면 그 세션은 정직하게 끝난다.</p>
+  </article>
+  <article class="card">
+    <h4>요약 재료는 역할마다</h4>
+    <p>Analysis는 자기 족적 그래프와 자기가 낸 후보 목록, Critique는 이전 판정마다 한 줄과 메모, recon은 이전 검색 요청마다 한 줄, Orchestration은 이전 결정마다 한 줄이다. 모두 그 에이전트가 이 세션에서 직접 남긴 것이다.</p>
+  </article>
+  <article class="card">
+    <h4>그래프는 기억이지 근거가 아니다</h4>
+    <p>후보의 source→sink 연결은 에이전트가 낸 인용 사슬이다. Analysis 모듈(<a href="module:04-analysis-agent">04</a>)은 그 사슬의 구조와 인용만 확인하고, 그 노드·엣지가 그래프에 적혀 있는지는 묻지 않는다. 그래프는 컨텍스트가 넘쳤을 때 에이전트가 자기 작업을 되찾는 재료다.</p>
+  </article>
+</div>
+
+<h3 id="m05-algorithm">알고리즘</h3>
+<div class="table-scroll">
+  <table class="matrix">
+    <thead><tr><th>연산</th><th>누가</th><th>하는 일</th></tr></thead>
+    <tbody>
+      <tr><th>자취 남기기</th><td>에이전트</td><td>읽은 지점을 노드로, 호출·데이터 흐름·통제·도달·저장소 연결을 엣지로 적는다. 가지를 닫을 때 이유를 붙인다. recon이 준 시작점은 데이터이고, 에이전트가 읽고 기록할 때만 노드가 된다.</td></tr>
+      <tr><th>받아 적기</th><td>호스트</td><td>턴이 받아들여질 때 노드·엣지를 넣고, 이미 이 세션에 보낸 줄의 노드는 "읽음"으로 맞추고, 닫은 가지를 적고, 받아들인 후보의 sink를 초점으로 둔다. 형식이 틀리면 그 턴 전체를 거부 한 줄로 돌려주고 그래프는 그대로다.</td></tr>
+      <tr><th>상태</th><td>호스트</td><td>열림 → 읽음 → 닫힘으로만 간다. 읽지 않고 닫은 노드는 "안 읽음"으로 남아 요약이 정직하다.</td></tr>
+      <tr><th>요약</th><td>호스트</td><td>압축 때만 만든다: 열린 노드, 진입점·입력 노드에서 초점까지 에이전트 엣지를 따라간 기억 경로(후보의 사슬이 아니다), 최근 닫은 가지, 이 세션의 후보 목록, 그리고 REFINE 라운드 중이면 현재 요청을 원래 글자 그대로 한 번. 어떤 증거 역할이 채워졌는지는 계산하지 않는다 — 그것은 에이전트가 본 소스로 판단한다. 그래프 부분에는 줄 수 상한이 있고 같은 입력은 같은 바이트를 낸다.</td></tr>
+    </tbody>
+  </table>
+</div>
+<p class="note">필드와 상한은 <a href="repo:docs/design/05-footprint-graph.md#4-입력출력-계약">설계 문서 4절</a>, 기록 순서와 요약 계산은 <a href="repo:docs/design/05-footprint-graph.md#5-알고리즘과-데이터-흐름">5절</a>에 있다.</p>
+
+<h3 id="m05-why">왜 이 구조인가</h3>
+<div class="card-grid">
+  <article class="card">
+    <h4>기억은 누적, 압축은 넘칠 때만</h4>
+    <p>소유자 결정(<a href="repo:docs/OpenCheck_OSS_분석_파이프라인_결정사항.md">결정사항</a> §2.4)이다. 이전 구조는 매 턴 요약만 되넣어서, 에이전트가 지난 턴에 읽은 코드를 다음 턴에 잃었다. 독립 리뷰가 그 결과를 짚었다: 요약에 "읽음"으로만 남은 줄을 본문 없이 축자 인용하려 들거나, 이전 메모를 확인된 사실로 착각할 수 있었다. 이제 본문은 넘칠 때까지 그대로 있고, 넘친 뒤에는 다시 읽으라고 알린다.</p>
+  </article>
+  <article class="card">
+    <h4>요약은 열린 끝에 비례해야 한다</h4>
+    <p>LLM 없는 합성 궤적 kill-test에서 읽은 바이트를 60 KB에서 24 MB로 400배 늘려도 상한을 둔 요약은 약 780자로 거의 같았다. 닫힌 가지를 상한 없이 다 쓰면 바이트의 약 2.3%로 계속 커졌다. 상한은 크기 규칙이고, 압축 뒤 프롬프트가 반드시 들어간다는 증명은 두지 않는다. <a href="repo:docs/design/prototypes/footprint_summary_killtest.py">kill-test 1</a></p>
+  </article>
+  <article class="card">
+    <h4>그래프는 발견 엔진이 아니다</h4>
+    <p>기존 그래프 기반 preflight는 0/11이었고(<a href="repo:docs/development/experiments/units/EXP-0020-rpb-dev-v8-baseline-preflight-r2.md">EXP-0020</a>), 실제 CVE 흐름 9쌍 중 Joern이 파일을 넘어 이은 것은 2쌍이었다(<a href="repo:docs/development/experiments/units/EXP-0017-rpb-dev-graph-coverage-killtest.md">EXP-0017</a>). 그래서 그래프는 에이전트의 추론을 적어 두는 곳으로만 쓴다.</p>
+  </article>
+  <article class="card">
+    <h4>호스트는 최소로</h4>
+    <p>결정사항 §2.4 마지막 항목은 그래프 버전·연결 멤버십 기계장치, 압축 크기 증명을 만들지 말라고 정했다. 그래서 후보를 그래프에 투영하던 코드, 세션 간 병합과 접합점, 호스트가 강제하던 역추적 기록, 커버리지 증거 투영을 지운다. 역추적은 Critique(<a href="module:06-critique-refine">06</a>)가 자기 판정 안에 담는다.</p>
+  </article>
+</div>
+<p class="note">전체 근거는 <a href="repo:docs/design/05-footprint-graph.md#12-결정-기록">결정 기록</a>에 있다.</p>
+
+<h3 id="m05-rejected">버린 대안</h3>
+<div class="table-scroll">
+  <table class="matrix">
+    <thead><tr><th>대안</th><th>버린 이유</th></tr></thead>
+    <tbody>
+      <tr><th>무거운 호스트 설계</th><td>그래프 버전, 후보 연결의 그래프 멤버십 투영, 세션 간 병합과 접합점, 런 시작의 압축 크기 증명. 결정사항 §2.4 "호스트는 최소로 둔다"로 버렸다. 접합점은 넘길 길이 없었고 병합은 런에 배선된 적이 없다.</td></tr>
+      <tr><th>매 턴 요약만 되넣기</th><td>이전 구조다. 읽은 코드 본문이 다음 턴에 사라져 기록과 본문을 혼동하게 만들었다.</td></tr>
+      <tr><th>에이전트가 스스로 요약</th><td>조금씩 틀어지고 재현·감사가 안 된다.</td></tr>
+      <tr><th>클린룸 상태를 호출 사이에 유지</th><td>호출마다 새 룸이라는 격리를 바꿔야 한다. 기억은 호스트가 들고 있으면 된다.</td></tr>
+      <tr><th>호스트가 시작 노드를 미리 넣기</th><td>sink를 진입점처럼 보이게 했고, 에이전트가 고를 시작점을 호스트가 정하는 셈이었다.</td></tr>
+      <tr><th>Joern 전체 CPG로 발견</th><td>큰 저장소에서 그래프 생성이 감당되지 않았고, 실제 CVE에서 파일을 넘는 연결도 드물었다.</td></tr>
+      <tr><th>코드로 열린 끝 우선순위 매기기</th><td>어디를 볼지는 보안 판단이다. 호스트는 최신 순으로만 보여 준다.</td></tr>
+      <tr><th>요약에 "아직 채우지 않은 증거 역할"을 호스트가 계산해 싣기</th><td>독립 리뷰(gate 1, H7)가 짚었다: 노드 종류와 고른 경로 위 엣지로 역할 충족을 셈하면, 읽은 통제 노드 하나가 검사 범위를 세운 것처럼 보이고 경로 밖의 근거는 없는 것처럼 보인다. 인용한 줄이 역할을 뒷받침하는지는 에이전트의 판단이라 지웠다. 같은 리뷰(H1)는 압축 뒤 REFINE 요청이 지점 이름과 잘린 주장으로만 남는 문제도 짚었고, 그래서 현재 요청은 원래 글자 그대로 다시 싣는다. <a href="repo:docs/design/05-footprint-graph.md#12-결정-기록">결정 12</a></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h3 id="m05-status">현재 상태와 다음</h3>
+<p><span class="status is-implemented">IMPLEMENTED</span> 족적 그래프 코어는 <code>core/footprint.py</code>에 있다: 스키마와 상태 연산, 네 부분을 모두 캡한 요약(오프라인 테스트가 최악 크기 91줄, 줄당 160자와 경로·의무 캡을 단언한다). 지금은 Analysis 멀티턴 루프(<a href="module:04-analysis-agent">04</a>)가 매 턴 이 요약을 되넣고, 시드 노드로 그래프를 시작하고, EMIT 직후 호스트가 역추적 턴을 강제한다. 후보 투영, 병합과 접합점, 커버리지 투영 코드도 있지만 런에서는 쓰지 않는다.</p>
+<p><span class="flag-specified">SPECIFIED</span> 구현 단위 S1(<a href="repo:docs/design/05-footprint-graph.md#10-구현-단계">구현 단계</a>, 코드는 S1-08b): 빈 그래프로 시작, 압축 때만 요약, 세션 요약 본문(현재 REFINE 요청 그대로 한 번), 의무 절·역할 알림 표·투영·병합·옛 역추적·커버리지 투영 삭제, 요약 문구 영어화. 압축이 실제로 얼마나 자주 일어나고 에이전트가 다시 읽기를 따르는지는 사전등록 실험으로 잰다.</p>

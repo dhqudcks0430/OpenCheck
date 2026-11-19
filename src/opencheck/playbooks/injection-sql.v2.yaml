@@ -1,0 +1,59 @@
+schema_version: opencheck.threat-model.v2
+# DRAFT 방법론 초안 — injection 담당 대표 클래스(SQL injection). taint_flow, presence 기반.
+# 같은 담당의 다른 클래스(command/code injection, deserialization, open-redirect, dynamic-dispatch)는 source/sink/sanitizer만 교체.
+meta:
+  id: injection.sql
+  name: SQL Injection
+  cwe_ids: [CWE-89]
+  domain: injection
+  severity: high
+inert_legacy:
+  javascript: { kind: taint, static_discovery: legacy, confirmed_meaning: tainted_reaches_sink, poc_template_ref: null, expected_sink: null, oracle_mode: iast_sink }
+languages:
+  python:
+    discovery:
+      taint:
+        source_idioms:
+          - 'request\.(GET|POST|args|form|values|json|data|cookies|headers|files)\b'
+          - '\brequest\.query_params\b'
+          - '\b(Query|Path|Body|Form|Header)\s*\('
+          - '\bflask\.request\b'
+          - '\bsys\.argv\b'
+          - '\binput\s*\('
+        sink_idioms:                                    # 각 sink의 SQL-보유 인자가 다름 → playbook의 sink_locus 규칙 참조
+          - '\bcursor\.execute(many)?\s*\('             # arg0 = SQL
+          - '\b(connection|conn|engine|session)\.execute\s*\('  # arg0
+          - '\.raw\s*\('                                # Django Model.objects.raw(arg0)
+          - '\bRawSQL\s*\('                             # Django RawSQL(arg0)
+          - '\.extra\s*\('                              # Django .extra(where=[...], select={...}) — kwargs가 SQL
+          - '\bsqlalchemy\b.*\btext\s*\('               # text(arg0) — **구성만**; execute 소비 필요
+          - '\bexecutescript\s*\('
+        sanitizers:                                     # 힌트일 뿐 — 실제 판정은 구조적(Critique)
+          - '\bint\s*\('
+          - '\b(sqlalchemy\.)?bindparam\s*\('
+          - '\bparams\s*='
+    reasoning_playbook: |
+      목표: 사용자 제어 입력(source)이 SQL **문자열 본문**으로 합쳐져 execute류 **실행 지점**에 도달하는 경로를 찾는다. presence 기반.
+      찾는 법:
+        1) source_idiom으로 오염 값을 잡고, 그 값이 sink의 **SQL-보유 인자**로 흐르는 taint 경로를 그래프로 따라간다.
+        2) 흐름이 동적 디스패치/ORM 래퍼로 끊기면 LLM이 엣지를 확장(llm_inferred 표기 → 그 경로 주장은 상한 INFERRED).
+      sink_locus 규칙(sink마다 SQL 채널이 다름 — "첫 인자" 일률 금지):
+        - execute/executemany/connection·engine·session.execute: arg0(쿼리 문자열).
+        - Model.objects.raw / RawSQL: arg0.
+        - .extra: where=[...] / select={...} **키워드 인자**.
+        - text(): 문자열 인자. 단 text()는 **구성(construction)일 뿐** — 그 결과가 execute류로 **소비되는 경로가 있어야** sink로 인정(미사용 text()는 sink 아님).
+      무엇을 인용(must_cite): entry_locus(오염 진입), sink_locus(실행 지점 + 오염된 SQL 인자 위치), flow_support(경로).
+      등급: OBSERVED(최대 HIGH) ⇔ G_det reachableByFlows 경로가 **실행 소비**까지 실재. llm_inferred 엣지 포함 시 INFERRED.
+      흔한 오탐(반드시 배제):
+        - **파라미터화 쿼리**: 값이 문자열 연결이 아니라 bound parameter(`execute(sql, params)`, `:name`/`%s` 자리표시자 + params)로 전달되면 취약 아님.
+          Critique 결정론 검증기가 확인한다 — sink에 흐르는 값이 **파라미터 바인딩 채널**(SQL 본문 아님)을 거치면 REJECTED.
+        - ORM 안전 메서드(`.filter(col=val)`, `.get(pk=val)`): 값이 SQL 문자열로 안 들어감 → 경로 없음.
+        - **구성만 하고 실행 안 함**(text()/RawSQL을 만들고 미사용): sink 아님.
+      "없음" 주장은 하지 않는다(presence 기반: 경로 없으면 후보 미발행, 안전 단정 아님).
+    claim_contract:
+      claim_kind: taint_flow
+      must_cite: { taint_flow: [entry_locus, sink_locus, flow_support] }
+      entry: callable
+    grade_ceiling_by_claim:
+      taint_flow: OBSERVED
+    confirmation: null

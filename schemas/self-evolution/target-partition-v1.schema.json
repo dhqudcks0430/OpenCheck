@@ -1,0 +1,164 @@
+{
+  "$defs": {
+    "OriginV1": {
+      "additionalProperties": false,
+      "properties": {
+        "repo_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@+-]*$",
+          "title": "Repo Id",
+          "type": "string"
+        },
+        "revision": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@+-]*$",
+          "title": "Revision",
+          "type": "string"
+        }
+      },
+      "required": [
+        "repo_id",
+        "revision"
+      ],
+      "title": "OriginV1",
+      "type": "object"
+    },
+    "PartitionRowV1": {
+      "additionalProperties": false,
+      "properties": {
+        "effective_commit": {
+          "pattern": "^[0-9a-f]{7,64}$",
+          "title": "Effective Commit",
+          "type": "string"
+        },
+        "partition": {
+          "enum": [
+            "dev",
+            "heldout_frozen",
+            "heldout_reserved"
+          ],
+          "title": "Partition",
+          "type": "string"
+        },
+        "reason": {
+          "maxLength": 512,
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "partition",
+        "effective_commit",
+        "reason"
+      ],
+      "title": "PartitionRowV1",
+      "type": "object"
+    },
+    "TargetRecordV1": {
+      "additionalProperties": false,
+      "properties": {
+        "aliases": {
+          "default": [],
+          "items": {
+            "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$",
+            "type": "string"
+          },
+          "maxItems": 32,
+          "title": "Aliases",
+          "type": "array"
+        },
+        "derived_from": {
+          "default": [],
+          "items": {
+            "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$",
+            "type": "string"
+          },
+          "maxItems": 32,
+          "title": "Derived From",
+          "type": "array"
+        },
+        "ever_dev": {
+          "title": "Ever Dev",
+          "type": "boolean"
+        },
+        "ever_heldout": {
+          "title": "Ever Heldout",
+          "type": "boolean"
+        },
+        "history": {
+          "items": {
+            "$ref": "#/$defs/PartitionRowV1"
+          },
+          "maxItems": 256,
+          "minItems": 1,
+          "title": "History",
+          "type": "array"
+        },
+        "key": {
+          "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$",
+          "title": "Key",
+          "type": "string"
+        },
+        "origin": {
+          "$ref": "#/$defs/OriginV1"
+        },
+        "partition": {
+          "enum": [
+            "dev",
+            "heldout_frozen",
+            "heldout_reserved"
+          ],
+          "title": "Partition",
+          "type": "string"
+        },
+        "slug": {
+          "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$",
+          "title": "Slug",
+          "type": "string"
+        },
+        "tree_digest": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "title": "Tree Digest",
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "slug",
+        "origin",
+        "tree_digest",
+        "partition",
+        "ever_heldout",
+        "ever_dev",
+        "history"
+      ],
+      "title": "TargetRecordV1",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "target-partition-v1",
+      "title": "Schema",
+      "type": "string"
+    },
+    "targets": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/TargetRecordV1"
+      },
+      "maxItems": 1024,
+      "title": "Targets",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema"
+  ],
+  "title": "TargetPartitionV1",
+  "type": "object"
+}

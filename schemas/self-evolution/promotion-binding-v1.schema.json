@@ -1,0 +1,51 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "applied_diff_hash": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "title": "Applied Diff Hash",
+      "type": "string"
+    },
+    "base_authority_digest": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "title": "Base Authority Digest",
+      "type": "string"
+    },
+    "gate_impl_revision": {
+      "pattern": "^[0-9a-f]{7,64}$",
+      "title": "Gate Impl Revision",
+      "type": "string"
+    },
+    "gate_result_hash": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "title": "Gate Result Hash",
+      "type": "string"
+    },
+    "proposal_content_hash": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "title": "Proposal Content Hash",
+      "type": "string"
+    },
+    "proposal_id": {
+      "pattern": "^WP-[0-9]{4}$",
+      "title": "Proposal Id",
+      "type": "string"
+    },
+    "version": {
+      "const": "promotion-binding-v1",
+      "default": "promotion-binding-v1",
+      "title": "Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "proposal_id",
+    "proposal_content_hash",
+    "base_authority_digest",
+    "applied_diff_hash",
+    "gate_result_hash",
+    "gate_impl_revision"
+  ],
+  "title": "PromotionBindingV1",
+  "type": "object"
+}

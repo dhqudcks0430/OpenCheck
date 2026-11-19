@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.worktrees/
+.superpowers/
+*.egg-info/
+dist/
+build/
+var/*
+!var/.gitkeep
+*:Zone.Identifier
+
+# Raw experiment archives stay local (AGENTS.md "Repository reset exception"); force-add only small per-run summaries.
+/results/*
+!/results/README.md
+!/results/INDEX.json

@@ -1,0 +1,135 @@
+{
+ "note": "Raw run archives referenced by experiment units but not published in this repository. They exist only in the owner's local archive.",
+ "unpublished_raw_paths": [
+  {
+   "path": "results/benchmarkpython/benchmarkpython-egv-dev-20261115-r1",
+   "local_files": 172,
+   "local_bytes": 4053416
+  },
+  {
+   "path": "results/benchmarkpython/benchmarkpython-egv-disc-20261115-r1",
+   "local_files": 182,
+   "local_bytes": 3670897
+  },
+  {
+   "path": "results/dvna/dvna-slice-agentjudge-e2e-20261115-r1",
+   "local_files": 13,
+   "local_bytes": 142407
+  },
+  {
+   "path": "results/multi-target/agent-driven-harness-20261111-r1",
+   "local_files": 14,
+   "local_bytes": 74874
+  },
+  {
+   "path": "results/multi-target/cpg-substrate-e2e-20261113-r1",
+   "local_files": 12,
+   "local_bytes": 10836
+  },
+  {
+   "path": "results/pygoat/heldout-cpg-vs-ast-20261114-r1",
+   "local_files": 11,
+   "local_bytes": 19483
+  },
+  {
+   "path": "results/pygoat/pygoat-slice-agentjudge-e2e-20261115-r1",
+   "local_files": 13,
+   "local_bytes": 488575
+  },
+  {
+   "path": "results/pygoat/pygoat-static-source-review-v8-vs-v7-luna-medium-h1",
+   "local_files": 2,
+   "local_bytes": 52529
+  },
+  {
+   "path": "results/repopairbench/rpb-dev-detect-given-read-20261116-r1",
+   "local_files": 6836,
+   "local_bytes": 291954669
+  },
+  {
+   "path": "results/repopairbench/rpb-dev-e1-map-coverage-20261116-r1",
+   "local_files": 5,
+   "local_bytes": 44343
+  },
+  {
+   "path": "results/repopairbench/rpb-dev-graph-coverage-20261116-r1",
+   "local_files": 6,
+   "local_bytes": 38366
+  },
+  {
+   "path": "results/repopairbench/rpb-dev-v8-baseline-preflight-20261116-r1",
+   "local_files": 5,
+   "local_bytes": 14295
+  },
+  {
+   "path": "results/repopairbench/rpb-dev-v8-baseline-preflight-20261116-r2",
+   "local_files": 6,
+   "local_bytes": 34387
+  },
+  {
+   "path": "results/synthetic-backtrace/backtrace-2b-killtest-20261118-r1",
+   "local_files": 947,
+   "local_bytes": 22140658
+  },
+  {
+   "path": "results/synthetic-backtrace/backtrace-2c-killtest-20261118-r1",
+   "local_files": 841,
+   "local_bytes": 24877712
+  },
+  {
+   "path": "results/vulnpy/e2e-orchestrated-20261110-r1",
+   "local_files": 21,
+   "local_bytes": 200064
+  },
+  {
+   "path": "results/vulnpy/sda-pipeline-v1-refine-r2-sqli-e2e-20261119-s100",
+   "local_files": 1,
+   "local_bytes": 21528
+  },
+  {
+   "path": "results/vulnpy/sda-pipeline-v1-sqli-e2e-20261117-213512",
+   "local_files": 1,
+   "local_bytes": 24996
+  },
+  {
+   "path": "results/vulnpy/sda-pipeline-v1-sqli-e2e-20261117-232435",
+   "local_files": 1,
+   "local_bytes": 24210
+  },
+  {
+   "path": "results/vulnpy/vulnpy-cpg-llm-traversal-e2e-20261115-r1",
+   "local_files": 15,
+   "local_bytes": 742399
+  },
+  {
+   "path": "results/vulnpy/vulnpy-dispatch-bridge-hybrid-20261116-r1",
+   "local_files": 1,
+   "local_bytes": 104402
+  },
+  {
+   "path": "results/vulnpy/vulnpy-egv-dev-20261115-r1",
+   "local_files": 42,
+   "local_bytes": 2087485
+  },
+  {
+   "path": "results/vulnpy/vulnpy-llm-only-nograph-e2e-20261115-r1",
+   "local_files": 9,
+   "local_bytes": 98680
+  },
+  {
+   "path": "results/vulnpy/vulnpy-slice-judged-e2e-20261115-r1",
+   "local_files": 15,
+   "local_bytes": 500586
+  },
+  {
+   "path": "results/vulnpy/vulnpy-static-source-review-v7-luna-medium-20261106-r1",
+   "local_files": 7,
+   "local_bytes": 2838358
+  },
+  {
+   "path": "results/vulnpy/vulnpy-static-source-review-v8-luna-medium-20261106-r1",
+   "local_files": 7,
+   "local_bytes": 2837870
+  }
+ ]
+}

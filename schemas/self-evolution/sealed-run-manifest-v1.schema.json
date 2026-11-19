@@ -1,0 +1,184 @@
+{
+  "$defs": {
+    "HeldoutManifestRefV1": {
+      "additionalProperties": false,
+      "properties": {
+        "commit": {
+          "pattern": "^[0-9a-f]{7,64}$",
+          "title": "Commit",
+          "type": "string"
+        },
+        "digest": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "title": "Digest",
+          "type": "string"
+        },
+        "manifest_id": {
+          "pattern": "^HM-[0-9]{4}$",
+          "title": "Manifest Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "manifest_id",
+        "digest",
+        "commit"
+      ],
+      "title": "HeldoutManifestRefV1",
+      "type": "object"
+    },
+    "LineageItemV1": {
+      "additionalProperties": false,
+      "properties": {
+        "digest": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "title": "Digest",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "run",
+            "label_manifest",
+            "derived_dataset"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "ref": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@+-]*$",
+          "title": "Ref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "ref",
+        "digest"
+      ],
+      "title": "LineageItemV1",
+      "type": "object"
+    },
+    "OriginV1": {
+      "additionalProperties": false,
+      "properties": {
+        "repo_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@+-]*$",
+          "title": "Repo Id",
+          "type": "string"
+        },
+        "revision": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@+-]*$",
+          "title": "Revision",
+          "type": "string"
+        }
+      },
+      "required": [
+        "repo_id",
+        "revision"
+      ],
+      "title": "OriginV1",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "display_slug": {
+      "anyOf": [
+        {
+          "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Display Slug"
+    },
+    "experiment_unit_id": {
+      "pattern": "^EXP-[0-9]{4}$",
+      "title": "Experiment Unit Id",
+      "type": "string"
+    },
+    "heldout_manifest_ref": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/HeldoutManifestRefV1"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "impl_revision": {
+      "pattern": "^[0-9a-f]{7,64}$",
+      "title": "Impl Revision",
+      "type": "string"
+    },
+    "launch_commit": {
+      "anyOf": [
+        {
+          "pattern": "^[0-9a-f]{7,64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Launch Commit"
+    },
+    "lineage": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/LineageItemV1"
+      },
+      "maxItems": 64,
+      "title": "Lineage",
+      "type": "array"
+    },
+    "origin": {
+      "$ref": "#/$defs/OriginV1"
+    },
+    "partition_file_commit": {
+      "pattern": "^[0-9a-f]{7,64}$",
+      "title": "Partition File Commit",
+      "type": "string"
+    },
+    "run_id": {
+      "maxLength": 256,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@+-]*$",
+      "title": "Run Id",
+      "type": "string"
+    },
+    "sealed_at_commit": {
+      "pattern": "^[0-9a-f]{7,64}$",
+      "title": "Sealed At Commit",
+      "type": "string"
+    },
+    "tree_digest": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "title": "Tree Digest",
+      "type": "string"
+    }
+  },
+  "required": [
+    "run_id",
+    "experiment_unit_id",
+    "origin",
+    "tree_digest",
+    "impl_revision",
+    "partition_file_commit",
+    "sealed_at_commit"
+  ],
+  "title": "SealedRunManifestV1",
+  "type": "object"
+}

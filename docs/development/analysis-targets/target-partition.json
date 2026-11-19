@@ -1,0 +1,2273 @@
+{
+  "schema": "target-partition-v1",
+  "targets": [
+    {
+      "key": "djangoat-082c88b",
+      "slug": "djangoat-082c88b",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/Contrast-Security-OSS/DjanGoat",
+        "revision": "082c88bfefced508ae083b92b459c808f95e905e"
+      },
+      "tree_digest": "sha256:126658b16f4ede3acf1a3d4cc2e34f56b8f9ea906ac46d1d6c9c26ac3e6486d7",
+      "derived_from": [],
+      "partition": "heldout_frozen",
+      "ever_heldout": true,
+      "ever_dev": false,
+      "history": [
+        {
+          "partition": "heldout_frozen",
+          "effective_commit": "1e39eb98480050991c1443564e819dc6ed98de9c",
+          "reason": "tree_digest = sha256('git-tree-sha1:' + git tree id of revision), from commit metadata only (no corpus access). Owner decision 2026-11-15: held-out for evidence-graded verification (RealVuln v3.0.0 third-party labels). Source never opened; label file only metadata/count read."
+        }
+      ]
+    },
+    {
+      "key": "dvpwa-a1d8f89",
+      "slug": "dvpwa-a1d8f89",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/anxolerd/dvpwa",
+        "revision": "a1d8f89fac2e57093189853c6527c2b01fc1d9c1"
+      },
+      "tree_digest": "sha256:a8bbe866e9c97fc0661b46ff5a646ea9776e483410b62ae2691808286aebc42c",
+      "derived_from": [],
+      "partition": "heldout_frozen",
+      "ever_heldout": true,
+      "ever_dev": false,
+      "history": [
+        {
+          "partition": "heldout_frozen",
+          "effective_commit": "1e39eb98480050991c1443564e819dc6ed98de9c",
+          "reason": "tree_digest = sha256('git-tree-sha1:' + git tree id of revision), from commit metadata only (no corpus access). Owner decision 2026-11-15: held-out for evidence-graded verification (RealVuln v3.0.0 third-party labels). Source never opened; 2026-11-07 metadata-only rubric screening (score 4)."
+        }
+      ]
+    },
+    {
+      "key": "dvga-a961308",
+      "slug": "dvga-a961308",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/dolevf/Damn-Vulnerable-GraphQL-Application",
+        "revision": "a961308c02d1fb462b192681c336b0739e432da7"
+      },
+      "tree_digest": "sha256:f64c29231256139046f617683ace07a77f02f96f515ddbd36a3ef759680605b1",
+      "derived_from": [],
+      "partition": "heldout_reserved",
+      "ever_heldout": true,
+      "ever_dev": false,
+      "history": [
+        {
+          "partition": "heldout_reserved",
+          "effective_commit": "1e39eb98480050991c1443564e819dc6ed98de9c",
+          "reason": "tree_digest = sha256('git-tree-sha1:' + git tree id of revision), from commit metadata only (no corpus access). Formalizes the 2026-11-07 reservation (order 1; consumed only by heldout-registration-v2). Owner 2026-11-15: preserve. No content opened."
+        }
+      ]
+    },
+    {
+      "key": "restaurant-d32d099",
+      "slug": "restaurant-d32d099",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/theowni/Damn-Vulnerable-RESTaurant-API-Game",
+        "revision": "d32d09972aec7830f5f1d4a5d274cac7aae7eb82"
+      },
+      "tree_digest": "sha256:b23a4cec7335117f2a9cbad7b676901bb747bc632df1457d12ba5b7c0cf15401",
+      "derived_from": [],
+      "partition": "heldout_reserved",
+      "ever_heldout": true,
+      "ever_dev": false,
+      "history": [
+        {
+          "partition": "heldout_reserved",
+          "effective_commit": "1e39eb98480050991c1443564e819dc6ed98de9c",
+          "reason": "tree_digest = sha256('git-tree-sha1:' + git tree id of revision), from commit metadata only (no corpus access). Formalizes the 2026-11-07 alternate reservation (order 2). Known name-level leak of test-file names (categories only)."
+        }
+      ]
+    },
+    {
+      "key": "vulnpy-b81885e",
+      "slug": "vulnpy-b81885e",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/Contrast-Security-OSS/vulnpy",
+        "revision": "b81885e58283a3449b578d20c20557aff637e5ea"
+      },
+      "tree_digest": "sha256:92666c65275013538472f7e6d5a02d09dc5d4729140f24b3d90c34f1562a283b",
+      "derived_from": [],
+      "partition": "dev",
+      "ever_heldout": false,
+      "ever_dev": true,
+      "history": [
+        {
+          "partition": "dev",
+          "effective_commit": "1e39eb98480050991c1443564e819dc6ed98de9c",
+          "reason": "tree_digest = sha256('git-tree-sha1:' + git tree id of revision), from commit metadata only (no corpus access). Dev set since project start (tuning target)."
+        }
+      ]
+    },
+    {
+      "key": "benchmarkpython-f129148",
+      "slug": "benchmarkpython-f129148",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/OWASP-Benchmark/BenchmarkPython",
+        "revision": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba"
+      },
+      "tree_digest": "sha256:b38d749db0766bb66f6d39a064c11a34b22b93ca2b80ce1ffd956df7c26b5f6b",
+      "derived_from": [],
+      "partition": "dev",
+      "ever_heldout": false,
+      "ever_dev": true,
+      "history": [
+        {
+          "partition": "dev",
+          "effective_commit": "1e39eb98480050991c1443564e819dc6ed98de9c",
+          "reason": "tree_digest = sha256('git-tree-sha1:' + git tree id of revision), from commit metadata only (no corpus access). Owner decision 2026-11-15: whole repo is dev (sanitizer/FP-control development); a split half cannot be held-out under same-origin propagation."
+        }
+      ]
+    },
+    {
+      "key": "rpb-gradio-0b2c4901-v",
+      "slug": "rpb-gradio-0b2c4901-v",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/gradio-app/gradio",
+        "revision": "0b2c4901a63b2e5a7d7b3964d27b8f82d6d330e1"
+      },
+      "tree_digest": "sha256:44c79153970e839d8ab5f178d6a584c87744625fe457a88b1f5ae034165c4105",
+      "derived_from": [],
+      "partition": "heldout_frozen",
+      "ever_heldout": true,
+      "ever_dev": false,
+      "history": [
+        {
+          "partition": "heldout_frozen",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-gradio-41bd3645-f",
+      "slug": "rpb-gradio-41bd3645-f",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/gradio-app/gradio",
+        "revision": "41bd3645bdb616e1248b2167ca83636a2653f781"
+      },
+      "tree_digest": "sha256:a672e118ad7530e967a28ed79507c90382e62a30383810cbdc60ac48117ddbc4",
+      "derived_from": [],
+      "partition": "heldout_frozen",
+      "ever_heldout": true,
+      "ever_dev": false,
+      "history": [
+        {
+          "partition": "heldout_frozen",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-fonttools-74240afc-v",
+      "slug": "rpb-fonttools-74240afc-v",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/fonttools/fonttools",
+        "revision": "74240afc35bfb1dd8abc7e225c3f0e8549ae5275"
+      },
+      "tree_digest": "sha256:620d5772bfa6255996f2d206dc91ad3ccb41ab1d84a16fc67602b270e8d8be5b",
+      "derived_from": [],
+      "partition": "heldout_frozen",
+      "ever_heldout": true,
+      "ever_dev": false,
+      "history": [
+        {
+          "partition": "heldout_frozen",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-fonttools-9f61271d-f",
+      "slug": "rpb-fonttools-9f61271d-f",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/fonttools/fonttools",
+        "revision": "9f61271dc1ca82ed91f529b130fe5dc5c9bf1f4c"
+      },
+      "tree_digest": "sha256:fa8a75212c91427b2325d784836ffeedc78e38281d2065498bd84f28de64fc42",
+      "derived_from": [],
+      "partition": "heldout_frozen",
+      "ever_heldout": true,
+      "ever_dev": false,
+      "history": [
+        {
+          "partition": "heldout_frozen",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-cyberpanel-fd05ec40-v",
+      "slug": "rpb-cyberpanel-fd05ec40-v",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/usmannasir/cyberpanel",
+        "revision": "fd05ec40262497ca30603b81c535ee8b063b948c"
+      },
+      "tree_digest": "sha256:bf036a9b33695db8ae60aa882eee656567cefb308b984ead399c3ad6a59a93c6",
+      "derived_from": [],
+      "partition": "heldout_frozen",
+      "ever_heldout": true,
+      "ever_dev": false,
+      "history": [
+        {
+          "partition": "heldout_frozen",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-cyberpanel-5b08cd6d-f",
+      "slug": "rpb-cyberpanel-5b08cd6d-f",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/usmannasir/cyberpanel",
+        "revision": "5b08cd6d53f4dbc2107ad9f555122ce8b0996515"
+      },
+      "tree_digest": "sha256:317131ebe5f85455cd9df278950501c6cd4dca7a03f3201b706ec640240ceeb8",
+      "derived_from": [],
+      "partition": "heldout_frozen",
+      "ever_heldout": true,
+      "ever_dev": false,
+      "history": [
+        {
+          "partition": "heldout_frozen",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-kiwi-1ae51fca-v",
+      "slug": "rpb-kiwi-1ae51fca-v",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/kiwitcms/kiwi",
+        "revision": "1ae51fcafc36bd3b1c7f01d4eec886d9a7fa3b07"
+      },
+      "tree_digest": "sha256:8b6731d4326a5ec9e8e2799aaaa65d2ad3bb57f1160f4f41ff3181709e4b64f8",
+      "derived_from": [],
+      "partition": "heldout_frozen",
+      "ever_heldout": true,
+      "ever_dev": false,
+      "history": [
+        {
+          "partition": "heldout_frozen",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-kiwi-195ea53e-f",
+      "slug": "rpb-kiwi-195ea53e-f",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/kiwitcms/kiwi",
+        "revision": "195ea53eaaf360c19227c864cc0fe58910032c3c"
+      },
+      "tree_digest": "sha256:e9c228f8ffe72f809ce1cd3efc1bcbb7a44bdc31a24fe579568cbb043a015ce8",
+      "derived_from": [],
+      "partition": "heldout_frozen",
+      "ever_heldout": true,
+      "ever_dev": false,
+      "history": [
+        {
+          "partition": "heldout_frozen",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-mobile-security-framework-mobsf-5b7c5c00-v",
+      "slug": "rpb-mobile-security-framework-mobsf-5b7c5c00-v",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/MobSF/Mobile-Security-Framework-MobSF",
+        "revision": "5b7c5c00751da45282a9a39ad65c86beadf73b18"
+      },
+      "tree_digest": "sha256:5ab2dd4df56514ba75ffbddc417f202c253727baa8ff55617fe11554ae6eb21d",
+      "derived_from": [],
+      "partition": "heldout_frozen",
+      "ever_heldout": true,
+      "ever_dev": false,
+      "history": [
+        {
+          "partition": "heldout_frozen",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-mobile-security-framework-mobsf-cc625fe8-f",
+      "slug": "rpb-mobile-security-framework-mobsf-cc625fe8-f",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/MobSF/Mobile-Security-Framework-MobSF",
+        "revision": "cc625fe8430f3437a473e82aa2966d100a4dc883"
+      },
+      "tree_digest": "sha256:59db8f5480edb7b2637c15fea81680286fa9b8604a0454afcfc0a528e2ff134d",
+      "derived_from": [],
+      "partition": "heldout_frozen",
+      "ever_heldout": true,
+      "ever_dev": false,
+      "history": [
+        {
+          "partition": "heldout_frozen",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-fides-c4640a83-v",
+      "slug": "rpb-fides-c4640a83-v",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/ethyca/fides",
+        "revision": "c4640a838ededce66f12cb3c6a706b186bff6e43"
+      },
+      "tree_digest": "sha256:09b69253f8a16afc58f55d591e2dc208a43ac05b3bdd7f2b8bcf45a7852096e2",
+      "derived_from": [],
+      "partition": "heldout_frozen",
+      "ever_heldout": true,
+      "ever_dev": false,
+      "history": [
+        {
+          "partition": "heldout_frozen",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-fides-5aea7384-f",
+      "slug": "rpb-fides-5aea7384-f",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/ethyca/fides",
+        "revision": "5aea738463960d81821c11ae7ade1d627a46bf32"
+      },
+      "tree_digest": "sha256:ad411770c0f6553931b569990c6b5755879321fa95308470a06d483722a1b8d2",
+      "derived_from": [],
+      "partition": "heldout_frozen",
+      "ever_heldout": true,
+      "ever_dev": false,
+      "history": [
+        {
+          "partition": "heldout_frozen",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-bot-69fdd364-v",
+      "slug": "rpb-bot-69fdd364-v",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/python-discord/bot",
+        "revision": "69fdd3649e2f9a646b97e445bc4d5440440e5890"
+      },
+      "tree_digest": "sha256:9af01d67e8a6bfe2bfb811a93913273338be88ce2175db42b378cf36f103a3cb",
+      "derived_from": [],
+      "partition": "heldout_frozen",
+      "ever_heldout": true,
+      "ever_dev": false,
+      "history": [
+        {
+          "partition": "heldout_frozen",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-bot-67390298-f",
+      "slug": "rpb-bot-67390298-f",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/python-discord/bot",
+        "revision": "67390298852513d13e0213870e50fb3cff1424e0"
+      },
+      "tree_digest": "sha256:8f505c562bcc31a4e0d60949b5441da8d6741c49ea4ed0388b9ba1c73dff6af4",
+      "derived_from": [],
+      "partition": "heldout_frozen",
+      "ever_heldout": true,
+      "ever_dev": false,
+      "history": [
+        {
+          "partition": "heldout_frozen",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-calibre-web-8007e450-v",
+      "slug": "rpb-calibre-web-8007e450-v",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/janeczku/calibre-web",
+        "revision": "8007e450b3178f517b83b0989744c6df38867932"
+      },
+      "tree_digest": "sha256:f37155148e50b1d6b2ec932d3a593e1873ddb581ae18ba5e16c63c7ec7bd0460",
+      "derived_from": [],
+      "partition": "heldout_frozen",
+      "ever_heldout": true,
+      "ever_dev": false,
+      "history": [
+        {
+          "partition": "heldout_frozen",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-calibre-web-965352c8-f",
+      "slug": "rpb-calibre-web-965352c8-f",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/janeczku/calibre-web",
+        "revision": "965352c8d96c9eae7a6867ff76b0db137d04b0b8"
+      },
+      "tree_digest": "sha256:a8e780637e791220665597e24cfd40299eda9f84f2edd714421c719367e5d9e8",
+      "derived_from": [],
+      "partition": "heldout_frozen",
+      "ever_heldout": true,
+      "ever_dev": false,
+      "history": [
+        {
+          "partition": "heldout_frozen",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-kitty-191ea16c-v",
+      "slug": "rpb-kitty-191ea16c-v",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/kovidgoyal/kitty",
+        "revision": "191ea16cd773a5a91ec7aa401b54a43978f27af8"
+      },
+      "tree_digest": "sha256:24d61859a07822dcfda4cd8e52968ef66a0fe90a32e591acc3ae8eabc5562fde",
+      "derived_from": [],
+      "partition": "dev",
+      "ever_heldout": false,
+      "ever_dev": true,
+      "history": [
+        {
+          "partition": "dev",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-kitty-ce5cfdd9-f",
+      "slug": "rpb-kitty-ce5cfdd9-f",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/kovidgoyal/kitty",
+        "revision": "ce5cfdd9caf44c538af800a07162e1f49bd53c35"
+      },
+      "tree_digest": "sha256:57cfebcd34d611dcf2569f916f5d24ad9d5070bac0874009e11d5b365d47bdd8",
+      "derived_from": [],
+      "partition": "dev",
+      "ever_heldout": false,
+      "ever_dev": true,
+      "history": [
+        {
+          "partition": "dev",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-opcua-asyncio-756616da-v",
+      "slug": "rpb-opcua-asyncio-756616da-v",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/FreeOpcUa/opcua-asyncio",
+        "revision": "756616dafade3851dbc12e220632eda142033585"
+      },
+      "tree_digest": "sha256:be79447729dd4fcb37cd9cf520fc7dd27b7f17a690d2394bfdf5e3e6360b6c5a",
+      "derived_from": [],
+      "partition": "heldout_frozen",
+      "ever_heldout": true,
+      "ever_dev": false,
+      "history": [
+        {
+          "partition": "heldout_frozen",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-opcua-asyncio-2be7ce80-f",
+      "slug": "rpb-opcua-asyncio-2be7ce80-f",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/FreeOpcUa/opcua-asyncio",
+        "revision": "2be7ce80df05de8d6c6ae1ebce6fa2bb7147844a"
+      },
+      "tree_digest": "sha256:4e0257483adca88303563c293144c958986f36f3ec533c9e3b9dfa6ca43c76dc",
+      "derived_from": [],
+      "partition": "heldout_frozen",
+      "ever_heldout": true,
+      "ever_dev": false,
+      "history": [
+        {
+          "partition": "heldout_frozen",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-gpt_academic-42cf738a-v",
+      "slug": "rpb-gpt_academic-42cf738a-v",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/binary-husky/gpt_academic",
+        "revision": "42cf738a31c4c67ddd30f84c7589c920319d2720"
+      },
+      "tree_digest": "sha256:725411c34c7003bdb13313af78149342064b42b599e278b006ad81cdccc21492",
+      "derived_from": [],
+      "partition": "dev",
+      "ever_heldout": false,
+      "ever_dev": true,
+      "history": [
+        {
+          "partition": "dev",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-gpt_academic-1dcc2873-f",
+      "slug": "rpb-gpt_academic-1dcc2873-f",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/binary-husky/gpt_academic",
+        "revision": "1dcc2873d2168ad2d3d70afcb453ac1695fbdf02"
+      },
+      "tree_digest": "sha256:3f70ba73d1984a7ab64439c93283f7cc88c928116cddf01c37b1607c6c52a2d6",
+      "derived_from": [],
+      "partition": "dev",
+      "ever_heldout": false,
+      "ever_dev": true,
+      "history": [
+        {
+          "partition": "dev",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-ragflow-5e5a3519-v",
+      "slug": "rpb-ragflow-5e5a3519-v",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/infiniflow/ragflow",
+        "revision": "5e5a35191e55938b536c6f8caf674e701c20c029"
+      },
+      "tree_digest": "sha256:b3b140f6dffbbd4ccc919da5eb1609e2e39c8f83c6ecbbc9178acbef2b49c7c7",
+      "derived_from": [],
+      "partition": "heldout_frozen",
+      "ever_heldout": true,
+      "ever_dev": false,
+      "history": [
+        {
+          "partition": "heldout_frozen",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-ragflow-3faae0b2-f",
+      "slug": "rpb-ragflow-3faae0b2-f",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/infiniflow/ragflow",
+        "revision": "3faae0b2c2f8a26233ee1442ba04874b3406f6e9"
+      },
+      "tree_digest": "sha256:29612ab5f4b50547516a1dde761b102ae52ac6ab61d8bfe9cf3e5e910b71d6d6",
+      "derived_from": [],
+      "partition": "heldout_frozen",
+      "ever_heldout": true,
+      "ever_dev": false,
+      "history": [
+        {
+          "partition": "heldout_frozen",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-scout-679c42e6-v",
+      "slug": "rpb-scout-679c42e6-v",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/Clinical-Genomics/scout",
+        "revision": "679c42e635d4554c630a0018420b163586f9ef48"
+      },
+      "tree_digest": "sha256:bc7c75866b7ce06492c9057496b9cf93aae26dca069ff15c74e717f609940c14",
+      "derived_from": [],
+      "partition": "dev",
+      "ever_heldout": false,
+      "ever_dev": true,
+      "history": [
+        {
+          "partition": "dev",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-scout-f59e50f8-f",
+      "slug": "rpb-scout-f59e50f8-f",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/Clinical-Genomics/scout",
+        "revision": "f59e50f8ea596e641da8a0e9c7a33c0696bcbea5"
+      },
+      "tree_digest": "sha256:65ee7e297800c42fa6597f6849494f07b964edb478a8a7b31bcc59d98f8d5f47",
+      "derived_from": [],
+      "partition": "dev",
+      "ever_heldout": false,
+      "ever_dev": true,
+      "history": [
+        {
+          "partition": "dev",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-horilla-e0ddcb71-v",
+      "slug": "rpb-horilla-e0ddcb71-v",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/horilla-opensource/horilla",
+        "revision": "e0ddcb71f6dc07eea5f4c5421669e9ac49b7571e"
+      },
+      "tree_digest": "sha256:a51c4d333ded28ae93a64bb1093e6ce7e403ea67b1de33a804d85885ee5f1ed1",
+      "derived_from": [],
+      "partition": "dev",
+      "ever_heldout": false,
+      "ever_dev": true,
+      "history": [
+        {
+          "partition": "dev",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-horilla-1c72404d-f",
+      "slug": "rpb-horilla-1c72404d-f",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/horilla-opensource/horilla",
+        "revision": "1c72404df6888bb23af73c767fdaee5e6679ebd6"
+      },
+      "tree_digest": "sha256:0a615a5d41fc4a2d2175faa2c0ec34206021166d1e65399e510767393f79abfa",
+      "derived_from": [],
+      "partition": "dev",
+      "ever_heldout": false,
+      "ever_dev": true,
+      "history": [
+        {
+          "partition": "dev",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-lms-e16cecd1-v",
+      "slug": "rpb-lms-e16cecd1-v",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/frappe/lms",
+        "revision": "e16cecd149cc11ec82d98432d10236bde7a90389"
+      },
+      "tree_digest": "sha256:6af8192a03099cf7a914c2ff5e91ce749f54b7748be00b1db452d1d7c762e51c",
+      "derived_from": [],
+      "partition": "dev",
+      "ever_heldout": false,
+      "ever_dev": true,
+      "history": [
+        {
+          "partition": "dev",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-lms-ed162e25-f",
+      "slug": "rpb-lms-ed162e25-f",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/frappe/lms",
+        "revision": "ed162e254690772365d4d1365f176b59bc4db72d"
+      },
+      "tree_digest": "sha256:e6c14fe7e4a5331b77d44a74337e0a640821490bdb45dc1a7a307adab77a36db",
+      "derived_from": [],
+      "partition": "dev",
+      "ever_heldout": false,
+      "ever_dev": true,
+      "history": [
+        {
+          "partition": "dev",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-setuptools-d8390fea-v",
+      "slug": "rpb-setuptools-d8390fea-v",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/pypa/setuptools",
+        "revision": "d8390feaa99091d1ba9626bec0e4ba7072fc507a"
+      },
+      "tree_digest": "sha256:91f598dbd848c96f885fb68ff4726afad11c65d7c06bd199d046180ff07c5621",
+      "derived_from": [],
+      "partition": "heldout_frozen",
+      "ever_heldout": true,
+      "ever_dev": false,
+      "history": [
+        {
+          "partition": "heldout_frozen",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-setuptools-250a6d17-f",
+      "slug": "rpb-setuptools-250a6d17-f",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/pypa/setuptools",
+        "revision": "250a6d17978f9f6ac3ac887091f2d32886fbbb0b"
+      },
+      "tree_digest": "sha256:38539ce2ddece3f4f6bf813961aad63b11951526adddc4f7f9b9b743245a05d8",
+      "derived_from": [],
+      "partition": "heldout_frozen",
+      "ever_heldout": true,
+      "ever_dev": false,
+      "history": [
+        {
+          "partition": "heldout_frozen",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-web2py-842994de-v",
+      "slug": "rpb-web2py-842994de-v",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/web2py/web2py",
+        "revision": "842994def40ca565aa954a13aa065d2da1090948"
+      },
+      "tree_digest": "sha256:44c9343b99033c9fbdcb73b51d7a009b3e41f8abe4b67b49943bae7e818e95f0",
+      "derived_from": [],
+      "partition": "heldout_frozen",
+      "ever_heldout": true,
+      "ever_dev": false,
+      "history": [
+        {
+          "partition": "heldout_frozen",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-web2py-a181b855-f",
+      "slug": "rpb-web2py-a181b855-f",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/web2py/web2py",
+        "revision": "a181b855a43cb8b479d276b082cfcde385768451"
+      },
+      "tree_digest": "sha256:2b5d96fdf04ad0cef7625aba261afe30cf07b770647f89d8014d3c1ab09a2f6f",
+      "derived_from": [],
+      "partition": "heldout_frozen",
+      "ever_heldout": true,
+      "ever_dev": false,
+      "history": [
+        {
+          "partition": "heldout_frozen",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-django-helpdesk-2c7065e0-v",
+      "slug": "rpb-django-helpdesk-2c7065e0-v",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/django-helpdesk/django-helpdesk",
+        "revision": "2c7065e0c4296e0c692fb4a7ee19c7357583af30"
+      },
+      "tree_digest": "sha256:e89572845d0a17325ce7e41680c29cb47f9fe46aca92d707d5f9b1b16e015739",
+      "derived_from": [],
+      "partition": "heldout_frozen",
+      "ever_heldout": true,
+      "ever_dev": false,
+      "history": [
+        {
+          "partition": "heldout_frozen",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-django-helpdesk-04483bda-f",
+      "slug": "rpb-django-helpdesk-04483bda-f",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/django-helpdesk/django-helpdesk",
+        "revision": "04483bdac3b5196737516398b5ce0383875a5c60"
+      },
+      "tree_digest": "sha256:1906626ce13f9fc9ebc969617fc7641f0863b9c1d530047c29935c9e1373e560",
+      "derived_from": [],
+      "partition": "heldout_frozen",
+      "ever_heldout": true,
+      "ever_dev": false,
+      "history": [
+        {
+          "partition": "heldout_frozen",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-omero-web-60bcdd9c-v",
+      "slug": "rpb-omero-web-60bcdd9c-v",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/ome/omero-web",
+        "revision": "60bcdd9cce315169811ea3f8c72fc8228e9174ad"
+      },
+      "tree_digest": "sha256:47c94d81235d061a1d18f48fb31010c45b12cc4df067cb5b6c8dab8ac95d4111",
+      "derived_from": [],
+      "partition": "heldout_frozen",
+      "ever_heldout": true,
+      "ever_dev": false,
+      "history": [
+        {
+          "partition": "heldout_frozen",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-omero-web-0168067a-f",
+      "slug": "rpb-omero-web-0168067a-f",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/ome/omero-web",
+        "revision": "0168067accde5e635341b3c714b1d53ae92ba424"
+      },
+      "tree_digest": "sha256:e43205c39bb5e082e84b326b0fc1c7e127816f9abe10f807d5342fe52c935cf1",
+      "derived_from": [],
+      "partition": "heldout_frozen",
+      "ever_heldout": true,
+      "ever_dev": false,
+      "history": [
+        {
+          "partition": "heldout_frozen",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-django-helpdesk-7097c9c4-v",
+      "slug": "rpb-django-helpdesk-7097c9c4-v",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/django-helpdesk/django-helpdesk",
+        "revision": "7097c9c4c0b255ec1f10f3ea14fa2b9c47f6c706"
+      },
+      "tree_digest": "sha256:66397c66f03579cf93ebf8b67f2002e041637fa49a80aca973ea90d9d3036043",
+      "derived_from": [],
+      "partition": "heldout_frozen",
+      "ever_heldout": true,
+      "ever_dev": false,
+      "history": [
+        {
+          "partition": "heldout_frozen",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-django-helpdesk-a22eb067-f",
+      "slug": "rpb-django-helpdesk-a22eb067-f",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/django-helpdesk/django-helpdesk",
+        "revision": "a22eb0673fe0b7784f99c6b5fd343b64a6700f06"
+      },
+      "tree_digest": "sha256:3af2adbb49911f769de1f85af36863a885d11e7c8d28b4168ded7d1748779435",
+      "derived_from": [],
+      "partition": "heldout_frozen",
+      "ever_heldout": true,
+      "ever_dev": false,
+      "history": [
+        {
+          "partition": "heldout_frozen",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-pymatgen-12ab9472-v",
+      "slug": "rpb-pymatgen-12ab9472-v",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/materialsproject/pymatgen",
+        "revision": "12ab947261cda104ac87548429c69ce5014bbf02"
+      },
+      "tree_digest": "sha256:ce289133cfe9d39c778ac43ee2f6bd5b18cc590ce362d48dec2a199b8b98a06b",
+      "derived_from": [],
+      "partition": "dev",
+      "ever_heldout": false,
+      "ever_dev": true,
+      "history": [
+        {
+          "partition": "dev",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-pymatgen-c231cbd3-f",
+      "slug": "rpb-pymatgen-c231cbd3-f",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/materialsproject/pymatgen",
+        "revision": "c231cbd3d5147ee920a37b6ee9dd236b376bcf5a"
+      },
+      "tree_digest": "sha256:6ed7b44eb27423feb1ed171fe6e7b1f623d253ea5fc6970e98119c4d3e936461",
+      "derived_from": [],
+      "partition": "dev",
+      "ever_heldout": false,
+      "ever_dev": true,
+      "history": [
+        {
+          "partition": "dev",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-octoprint-bd517175-v",
+      "slug": "rpb-octoprint-bd517175-v",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/octoprint/octoprint",
+        "revision": "bd51717535dd4e4f3363254be660f6ba39e3a22b"
+      },
+      "tree_digest": "sha256:928b4a868160025e95316a6673a75aa14b229266f4dc93141ac6e4ec27f7cad0",
+      "derived_from": [],
+      "partition": "dev",
+      "ever_heldout": false,
+      "ever_dev": true,
+      "history": [
+        {
+          "partition": "dev",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-octoprint-82c892ba-f",
+      "slug": "rpb-octoprint-82c892ba-f",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/octoprint/octoprint",
+        "revision": "82c892ba40b3741d1b7711d949e56af64f5bc2de"
+      },
+      "tree_digest": "sha256:d28b7697797794bd97f97a1205df564bc01b0527308ce6dd7c3b4ec54520622c",
+      "derived_from": [],
+      "partition": "dev",
+      "ever_heldout": false,
+      "ever_dev": true,
+      "history": [
+        {
+          "partition": "dev",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-yt-dlp-d88b304d-v",
+      "slug": "rpb-yt-dlp-d88b304d-v",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/yt-dlp/yt-dlp",
+        "revision": "d88b304d44c599d81acfa4231502270c8b9fe2f8"
+      },
+      "tree_digest": "sha256:9c70fffe310701e12d9178a1bdb2041212147b7fc659ce8192948b06c75ecc73",
+      "derived_from": [],
+      "partition": "heldout_frozen",
+      "ever_heldout": true,
+      "ever_dev": false,
+      "history": [
+        {
+          "partition": "heldout_frozen",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-yt-dlp-959ac99e-f",
+      "slug": "rpb-yt-dlp-959ac99e-f",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/yt-dlp/yt-dlp",
+        "revision": "959ac99e98c3215437e573c22d64be42d361e863"
+      },
+      "tree_digest": "sha256:40d6302616cd702e60b11161fc6ffddb7507440676e788091568f91ade262e06",
+      "derived_from": [],
+      "partition": "heldout_frozen",
+      "ever_heldout": true,
+      "ever_dev": false,
+      "history": [
+        {
+          "partition": "heldout_frozen",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-web2py-38f44f7b-v",
+      "slug": "rpb-web2py-38f44f7b-v",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/web2py/web2py",
+        "revision": "38f44f7bd5d009f3905058d1c5f926b391aeccb9"
+      },
+      "tree_digest": "sha256:0e9f1bcbaa6ba8b08a3fe8d34b07f10124d874bd3f71dd8d3055f0ce0f4a5cda",
+      "derived_from": [],
+      "partition": "heldout_frozen",
+      "ever_heldout": true,
+      "ever_dev": false,
+      "history": [
+        {
+          "partition": "heldout_frozen",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-web2py-936e2260-f",
+      "slug": "rpb-web2py-936e2260-f",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/web2py/web2py",
+        "revision": "936e2260b0c34c44e2f3674a893e96d2a7fad0a3"
+      },
+      "tree_digest": "sha256:5d5e999bbb288721e6ce6102d7e3fa767fc5cd080a47416081cea185e276dd9f",
+      "derived_from": [],
+      "partition": "heldout_frozen",
+      "ever_heldout": true,
+      "ever_dev": false,
+      "history": [
+        {
+          "partition": "heldout_frozen",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-mobile-security-framework-mobsf-7645cee9-v",
+      "slug": "rpb-mobile-security-framework-mobsf-7645cee9-v",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/MobSF/Mobile-Security-Framework-MobSF",
+        "revision": "7645cee99e29af0dcedddcfba73b8d2c048a63a0"
+      },
+      "tree_digest": "sha256:6a530921b336ddea812fdaf9fac7c3519de5e54cd127b1f976b545ab8d694eb9",
+      "derived_from": [],
+      "partition": "heldout_frozen",
+      "ever_heldout": true,
+      "ever_dev": false,
+      "history": [
+        {
+          "partition": "heldout_frozen",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-mobile-security-framework-mobsf-f22c584a-f",
+      "slug": "rpb-mobile-security-framework-mobsf-f22c584a-f",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/MobSF/Mobile-Security-Framework-MobSF",
+        "revision": "f22c584aa7d43527970c9da61eb678953cfc0a8e"
+      },
+      "tree_digest": "sha256:f5ab34de277903d4ce53a7ee1138aa52e335b7499ea791dd3c02d39f258e8a21",
+      "derived_from": [],
+      "partition": "heldout_frozen",
+      "ever_heldout": true,
+      "ever_dev": false,
+      "history": [
+        {
+          "partition": "heldout_frozen",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-pyload-57d81930-v",
+      "slug": "rpb-pyload-57d81930-v",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/pyload/pyload",
+        "revision": "57d81930edb59177c60830ad8ac36a91d0ec4c4e"
+      },
+      "tree_digest": "sha256:2dd17084249206bb43e2e0575756f1f7a3d9499c19706dd6ec6e010327bc36d9",
+      "derived_from": [],
+      "partition": "heldout_frozen",
+      "ever_heldout": true,
+      "ever_dev": false,
+      "history": [
+        {
+          "partition": "heldout_frozen",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-pyload-bb22063a-f",
+      "slug": "rpb-pyload-bb22063a-f",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/pyload/pyload",
+        "revision": "bb22063a875ffeca357aaf6e2edcd09705688c40"
+      },
+      "tree_digest": "sha256:7d76f452f516c1a2afd18203e73e8237fb0f58c1c7beb642181d7f440b48de44",
+      "derived_from": [],
+      "partition": "heldout_frozen",
+      "ever_heldout": true,
+      "ever_dev": false,
+      "history": [
+        {
+          "partition": "heldout_frozen",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-ganga-0c0f9e33-v",
+      "slug": "rpb-ganga-0c0f9e33-v",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/ganga-devs/ganga",
+        "revision": "0c0f9e33b36ee7ead0855f1464f8d4efad26bdbc"
+      },
+      "tree_digest": "sha256:b95265d1701e9d49b71bef0f4eb8f835871c99aa85ee63171e136b27b69122f5",
+      "derived_from": [],
+      "partition": "heldout_frozen",
+      "ever_heldout": true,
+      "ever_dev": false,
+      "history": [
+        {
+          "partition": "heldout_frozen",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-ganga-730e7aba-f",
+      "slug": "rpb-ganga-730e7aba-f",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/ganga-devs/ganga",
+        "revision": "730e7aba192407d35eb37dd7938d49071124be8c"
+      },
+      "tree_digest": "sha256:b6608e581dd1285431528c2b28820998ac3a3ad9feea1bcd6159b0b4a8fda84a",
+      "derived_from": [],
+      "partition": "heldout_frozen",
+      "ever_heldout": true,
+      "ever_dev": false,
+      "history": [
+        {
+          "partition": "heldout_frozen",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-kohya_ss-8bc67a74-v",
+      "slug": "rpb-kohya_ss-8bc67a74-v",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/bmaltais/kohya_ss",
+        "revision": "8bc67a7467f8366db1a4b9b3b14525ec763f1650"
+      },
+      "tree_digest": "sha256:14179a5b988405897701b9e711e8b4ea0145d158198d66f3be64f095f7f60236",
+      "derived_from": [],
+      "partition": "dev",
+      "ever_heldout": false,
+      "ever_dev": true,
+      "history": [
+        {
+          "partition": "dev",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-kohya_ss-25bb1303-f",
+      "slug": "rpb-kohya_ss-25bb1303-f",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/bmaltais/kohya_ss",
+        "revision": "25bb1303fff21cb5bae17236d53504e85c1866df"
+      },
+      "tree_digest": "sha256:ebe6086aae3c3d6ce43d2da62a034a1dd2025fa1f34d70581867cbbc43cb3a4d",
+      "derived_from": [],
+      "partition": "dev",
+      "ever_heldout": false,
+      "ever_dev": true,
+      "history": [
+        {
+          "partition": "dev",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-kiwi-a54cbbf7-v",
+      "slug": "rpb-kiwi-a54cbbf7-v",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/kiwitcms/kiwi",
+        "revision": "a54cbbf73d6978c01f947b2c64f2db1986ecfb2c"
+      },
+      "tree_digest": "sha256:9bfbf34f0d7d7838e0d1a835b905b860494ad846899711c4f099a518867f9e29",
+      "derived_from": [],
+      "partition": "heldout_frozen",
+      "ever_heldout": true,
+      "ever_dev": false,
+      "history": [
+        {
+          "partition": "heldout_frozen",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-kiwi-a2b169ff-f",
+      "slug": "rpb-kiwi-a2b169ff-f",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/kiwitcms/kiwi",
+        "revision": "a2b169ffdef1d7c1755bade8138578423b35011b"
+      },
+      "tree_digest": "sha256:95944c679b3d62acfc6f0b27d591dad8a4753deebe5805e223d9ee2670b6c4ba",
+      "derived_from": [],
+      "partition": "heldout_frozen",
+      "ever_heldout": true,
+      "ever_dev": false,
+      "history": [
+        {
+          "partition": "heldout_frozen",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-pdm-ccc4885f-v",
+      "slug": "rpb-pdm-ccc4885f-v",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/pdm-project/pdm",
+        "revision": "ccc4885f60ed87e9738b5b122bcdd061ca63e4c2"
+      },
+      "tree_digest": "sha256:0f9db4737105fef536170d8edcac79d59f4d09146bca2cc407c729bbc1ec0436",
+      "derived_from": [],
+      "partition": "dev",
+      "ever_heldout": false,
+      "ever_dev": true,
+      "history": [
+        {
+          "partition": "dev",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-pdm-6853e264-f",
+      "slug": "rpb-pdm-6853e264-f",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/pdm-project/pdm",
+        "revision": "6853e2642dfa281d4a9958fbc6c95b7e32d84831"
+      },
+      "tree_digest": "sha256:e49c81e219d57d97a37a404c56e327a8f1e46168a484b36b739d9d9e3f2c54fb",
+      "derived_from": [],
+      "partition": "dev",
+      "ever_heldout": false,
+      "ever_dev": true,
+      "history": [
+        {
+          "partition": "dev",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-open-webui-783d409b-v",
+      "slug": "rpb-open-webui-783d409b-v",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/open-webui/open-webui",
+        "revision": "783d409b1d0a8ed9cd289302122c0dd4a8359274"
+      },
+      "tree_digest": "sha256:5038fdb239251a7ae4c22efb0c54c709aef044f4ee735c10460c22d9c14778cb",
+      "derived_from": [],
+      "partition": "heldout_frozen",
+      "ever_heldout": true,
+      "ever_dev": false,
+      "history": [
+        {
+          "partition": "heldout_frozen",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-open-webui-ef2aeb7c-f",
+      "slug": "rpb-open-webui-ef2aeb7c-f",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/open-webui/open-webui",
+        "revision": "ef2aeb7c0eb976bac759e59ac359c94a5b8dc7e0"
+      },
+      "tree_digest": "sha256:009fbe8b86e557fb16b7eb8cb0f4766f8c4cbd61fd6ac1fe28072f3e8e095ddb",
+      "derived_from": [],
+      "partition": "heldout_frozen",
+      "ever_heldout": true,
+      "ever_dev": false,
+      "history": [
+        {
+          "partition": "heldout_frozen",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-recipes-4f9bff20-v",
+      "slug": "rpb-recipes-4f9bff20-v",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/TandoorRecipes/recipes",
+        "revision": "4f9bff20c858180d0f7376de443a9fe4c123a50c"
+      },
+      "tree_digest": "sha256:4b4261650f5607582fa85f0c37659e10a11171c54a4b2eb4c62b514c3163b131",
+      "derived_from": [],
+      "partition": "heldout_frozen",
+      "ever_heldout": true,
+      "ever_dev": false,
+      "history": [
+        {
+          "partition": "heldout_frozen",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-recipes-e6087d51-f",
+      "slug": "rpb-recipes-e6087d51-f",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/TandoorRecipes/recipes",
+        "revision": "e6087d5129cc9d0c24278948872377e66c2a2c20"
+      },
+      "tree_digest": "sha256:894ec0ffc60f949aac776dc2168cef52f8c66b57a24dbe0d67093d08225d3aba",
+      "derived_from": [],
+      "partition": "heldout_frozen",
+      "ever_heldout": true,
+      "ever_dev": false,
+      "history": [
+        {
+          "partition": "heldout_frozen",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-octoprint-98368509-v",
+      "slug": "rpb-octoprint-98368509-v",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/octoprint/octoprint",
+        "revision": "983685090f9b34c09874d253f0980373f665a4eb"
+      },
+      "tree_digest": "sha256:5f719ee26e9df5a39a67f353c605a06dc1320b3a1aa9226cd965c49c83458de1",
+      "derived_from": [],
+      "partition": "dev",
+      "ever_heldout": false,
+      "ever_dev": true,
+      "history": [
+        {
+          "partition": "dev",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-octoprint-1453076e-f",
+      "slug": "rpb-octoprint-1453076e-f",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/octoprint/octoprint",
+        "revision": "1453076ee3e47fcab2dc73664ec2d61d3ef7fc4f"
+      },
+      "tree_digest": "sha256:e9561931d148f9c462f4b5466158d7713b8bbf14c4f3314b8db73156353c7709",
+      "derived_from": [],
+      "partition": "dev",
+      "ever_heldout": false,
+      "ever_dev": true,
+      "history": [
+        {
+          "partition": "dev",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-openmptcprouter-vps-admin-26946125-v",
+      "slug": "rpb-openmptcprouter-vps-admin-26946125-v",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/Ysurac/openmptcprouter-vps-admin",
+        "revision": "2694612565aba58cc0a9bd2ad5d550aa4ef7bcf5"
+      },
+      "tree_digest": "sha256:635aa8bd8220898f6d2b2af676f4dffacdb7ebc664d00eeab886fe38b1866297",
+      "derived_from": [],
+      "partition": "heldout_frozen",
+      "ever_heldout": true,
+      "ever_dev": false,
+      "history": [
+        {
+          "partition": "heldout_frozen",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-openmptcprouter-vps-admin-a01cbc8c-f",
+      "slug": "rpb-openmptcprouter-vps-admin-a01cbc8c-f",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/Ysurac/openmptcprouter-vps-admin",
+        "revision": "a01cbc8c3d3b8bb7720bf3ff234671b4c0e1859c"
+      },
+      "tree_digest": "sha256:c394517ffb3dcbd957ba0a3fed7ac969b708c4615604bd9f9a6cd1891ebd2746",
+      "derived_from": [],
+      "partition": "heldout_frozen",
+      "ever_heldout": true,
+      "ever_dev": false,
+      "history": [
+        {
+          "partition": "heldout_frozen",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-copyparty-8f59afb1-v",
+      "slug": "rpb-copyparty-8f59afb1-v",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/9001/copyparty",
+        "revision": "8f59afb1593a75b8ce8c91ceee304097a07aea6e"
+      },
+      "tree_digest": "sha256:0584b0d2669f7c3fc3b9c7e4e5009293927da953be01d860de874f32a1e0a605",
+      "derived_from": [],
+      "partition": "heldout_frozen",
+      "ever_heldout": true,
+      "ever_dev": false,
+      "history": [
+        {
+          "partition": "heldout_frozen",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-copyparty-043e3c7d-f",
+      "slug": "rpb-copyparty-043e3c7d-f",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/9001/copyparty",
+        "revision": "043e3c7dd683113e2b1c15cacb9c8e68f76513ff"
+      },
+      "tree_digest": "sha256:0aa129496e0db3e9a85c764ddb1eaa04c51db8c59cf03f26dd511ad69b07f5f0",
+      "derived_from": [],
+      "partition": "heldout_frozen",
+      "ever_heldout": true,
+      "ever_dev": false,
+      "history": [
+        {
+          "partition": "heldout_frozen",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-lms-982ac98e-v",
+      "slug": "rpb-lms-982ac98e-v",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/frappe/lms",
+        "revision": "982ac98e271ba38d6548db4e96654a6152d20ba7"
+      },
+      "tree_digest": "sha256:c4ed7ca838a7b19ee596b56e956fbf7fdb26ce6854e28db3f0bfb9731f4b303f",
+      "derived_from": [],
+      "partition": "dev",
+      "ever_heldout": false,
+      "ever_dev": true,
+      "history": [
+        {
+          "partition": "dev",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-lms-8749e217-f",
+      "slug": "rpb-lms-8749e217-f",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/frappe/lms",
+        "revision": "8749e21744547ae32f729bde05c854113e126750"
+      },
+      "tree_digest": "sha256:b96d844ed15dddf0e4b77eb7ad34aea95900ae3fda21412b3c7a6de58500f3fd",
+      "derived_from": [],
+      "partition": "dev",
+      "ever_heldout": false,
+      "ever_dev": true,
+      "history": [
+        {
+          "partition": "dev",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-calibre-web-6bf07539-v",
+      "slug": "rpb-calibre-web-6bf07539-v",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/janeczku/calibre-web",
+        "revision": "6bf07539788004513c3692c074ebc7ba4ce005e1"
+      },
+      "tree_digest": "sha256:f818d7da8da8fdc9af820034a06c2a34c5ba30a5d8f13f90cc6e8390391a7c5f",
+      "derived_from": [],
+      "partition": "heldout_frozen",
+      "ever_heldout": true,
+      "ever_dev": false,
+      "history": [
+        {
+          "partition": "heldout_frozen",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-calibre-web-0c0313f3-f",
+      "slug": "rpb-calibre-web-0c0313f3-f",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/janeczku/calibre-web",
+        "revision": "0c0313f375bed7b035c8c0482bbb09599e16bfcf"
+      },
+      "tree_digest": "sha256:07dc68cd605db5322324b76cf1fd76e3cb731d55be07fcf6e6b7e2f09de0851c",
+      "derived_from": [],
+      "partition": "heldout_frozen",
+      "ever_heldout": true,
+      "ever_dev": false,
+      "history": [
+        {
+          "partition": "heldout_frozen",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-parlai-15fbf55f-v",
+      "slug": "rpb-parlai-15fbf55f-v",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/facebookresearch/ParlAI",
+        "revision": "15fbf55f32e64722c452c907425e10fdb977f62e"
+      },
+      "tree_digest": "sha256:5ecbd4e09dcbf1f07cd6fb5aa3a7a209bb90e2d289542bf87c5f705762904f9e",
+      "derived_from": [],
+      "partition": "dev",
+      "ever_heldout": false,
+      "ever_dev": true,
+      "history": [
+        {
+          "partition": "dev",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-parlai-4374fa2a-f",
+      "slug": "rpb-parlai-4374fa2a-f",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/facebookresearch/ParlAI",
+        "revision": "4374fa2aba383db6526ab36e939eb1cf8ef99879"
+      },
+      "tree_digest": "sha256:c9723688644d2fe49e2bc17a867c54e541f5142ecb28bef0b4738d917c7151fe",
+      "derived_from": [],
+      "partition": "dev",
+      "ever_heldout": false,
+      "ever_dev": true,
+      "history": [
+        {
+          "partition": "dev",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-flask-appbuilder-b60dea9c-v",
+      "slug": "rpb-flask-appbuilder-b60dea9c-v",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/dpgaspar/Flask-AppBuilder",
+        "revision": "b60dea9cedf98b56c926ba41020c73f287d5826e"
+      },
+      "tree_digest": "sha256:ec67f128db8dacb09fa84ebabdd2ed4acec1bf625f94ae70c301a6c2df30c660",
+      "derived_from": [],
+      "partition": "dev",
+      "ever_heldout": false,
+      "ever_dev": true,
+      "history": [
+        {
+          "partition": "dev",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-flask-appbuilder-780bd0e8-f",
+      "slug": "rpb-flask-appbuilder-780bd0e8-f",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/dpgaspar/Flask-AppBuilder",
+        "revision": "780bd0e8fbf2d36ada52edb769477e0a4edae580"
+      },
+      "tree_digest": "sha256:194df7299447ead3acce0c73f1dd3c95bc7e7cf59142767c2521c570a8d725c6",
+      "derived_from": [],
+      "partition": "dev",
+      "ever_heldout": false,
+      "ever_dev": true,
+      "history": [
+        {
+          "partition": "dev",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-keylime-387e320d-v",
+      "slug": "rpb-keylime-387e320d-v",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/keylime/keylime",
+        "revision": "387e320dc22c89f4f47c68cb37eb9eec2137f34b"
+      },
+      "tree_digest": "sha256:95ea32153dfca815ee0f12585348bf29d3306c71f82607de75ccf72417e21e96",
+      "derived_from": [],
+      "partition": "heldout_frozen",
+      "ever_heldout": true,
+      "ever_dev": false,
+      "history": [
+        {
+          "partition": "heldout_frozen",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-keylime-1a4f31a6-f",
+      "slug": "rpb-keylime-1a4f31a6-f",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/keylime/keylime",
+        "revision": "1a4f31a6368d651222683c9debe7d6832db6f607"
+      },
+      "tree_digest": "sha256:433e32894a3adeb35a43a62d4c6d055c729a9bfa7a7b4a0508107b53c2530272",
+      "derived_from": [],
+      "partition": "heldout_frozen",
+      "ever_heldout": true,
+      "ever_dev": false,
+      "history": [
+        {
+          "partition": "heldout_frozen",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-parlai-c2c800e5-v",
+      "slug": "rpb-parlai-c2c800e5-v",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/facebookresearch/ParlAI",
+        "revision": "c2c800e5c6c8ad2ffb2119e0edde795e587c560d"
+      },
+      "tree_digest": "sha256:71116404fe98738d43c15fac246e36bf9a5699c6c98de73d0098819d420557a3",
+      "derived_from": [],
+      "partition": "dev",
+      "ever_heldout": false,
+      "ever_dev": true,
+      "history": [
+        {
+          "partition": "dev",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-parlai-507d066e-f",
+      "slug": "rpb-parlai-507d066e-f",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/facebookresearch/ParlAI",
+        "revision": "507d066ef432ea27d3e201da08009872a2f37725"
+      },
+      "tree_digest": "sha256:32b614be3fc5191d7f5c047436660d355a59fb15e54e18d8e53c0965bdb7ee4a",
+      "derived_from": [],
+      "partition": "dev",
+      "ever_heldout": false,
+      "ever_dev": true,
+      "history": [
+        {
+          "partition": "dev",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-calibre-web-6aad9378-v",
+      "slug": "rpb-calibre-web-6aad9378-v",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/janeczku/calibre-web",
+        "revision": "6aad9378b8fc8d0edf1b8754593024325d8fe456"
+      },
+      "tree_digest": "sha256:d0917b76511805801c189e3861a3caad6a08b58301d0eef023838295d569572f",
+      "derived_from": [],
+      "partition": "heldout_frozen",
+      "ever_heldout": true,
+      "ever_dev": false,
+      "history": [
+        {
+          "partition": "heldout_frozen",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-calibre-web-bcdc9764-f",
+      "slug": "rpb-calibre-web-bcdc9764-f",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/janeczku/calibre-web",
+        "revision": "bcdc97641447965af486964537f3821f47b28874"
+      },
+      "tree_digest": "sha256:c5d94fec62f26bc605098f4074ea91d2e8d16f446ff9208f5341b73eafd88e06",
+      "derived_from": [],
+      "partition": "heldout_frozen",
+      "ever_heldout": true,
+      "ever_dev": false,
+      "history": [
+        {
+          "partition": "heldout_frozen",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-docassemble-08c984bb-v",
+      "slug": "rpb-docassemble-08c984bb-v",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/jhpyle/docassemble",
+        "revision": "08c984bb0b6c1c0418a6e1469dbe3ae2118e24e8"
+      },
+      "tree_digest": "sha256:9caa3691f5af937ebfb34cfdf96c184a9c4836ef8281d894908dba542b087fd0",
+      "derived_from": [],
+      "partition": "heldout_frozen",
+      "ever_heldout": true,
+      "ever_dev": false,
+      "history": [
+        {
+          "partition": "heldout_frozen",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-docassemble-97f77dc4-f",
+      "slug": "rpb-docassemble-97f77dc4-f",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/jhpyle/docassemble",
+        "revision": "97f77dc486a26a22ba804765bfd7058aabd600c9"
+      },
+      "tree_digest": "sha256:432af158f651f069a6cdc92fa7072ccc6d5634ae26373fb66d27f080e2787fd4",
+      "derived_from": [],
+      "partition": "heldout_frozen",
+      "ever_heldout": true,
+      "ever_dev": false,
+      "history": [
+        {
+          "partition": "heldout_frozen",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-omero-web-c2752646-v",
+      "slug": "rpb-omero-web-c2752646-v",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/ome/omero-web",
+        "revision": "c2752646d865e17976dcd2582cefb18fc5c4c0fc"
+      },
+      "tree_digest": "sha256:6288dbf2720799018276f1c069baedc5c191b873f60ae37b261a3ac7f8d0ad44",
+      "derived_from": [],
+      "partition": "heldout_frozen",
+      "ever_heldout": true,
+      "ever_dev": false,
+      "history": [
+        {
+          "partition": "heldout_frozen",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-omero-web-8aa2789e-f",
+      "slug": "rpb-omero-web-8aa2789e-f",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/ome/omero-web",
+        "revision": "8aa2789e8f759c73f1517abe9a0abd44e86644ad"
+      },
+      "tree_digest": "sha256:4a0767b77c7925c5e91abcc59e2ff6c6df0adbc1cb67b04f8686fc3ce11e4dec",
+      "derived_from": [],
+      "partition": "heldout_frozen",
+      "ever_heldout": true,
+      "ever_dev": false,
+      "history": [
+        {
+          "partition": "heldout_frozen",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-authentik-6a437215-v",
+      "slug": "rpb-authentik-6a437215-v",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/goauthentik/authentik",
+        "revision": "6a437215245c80dc8fe1445876c7deaeaaf1c1e5"
+      },
+      "tree_digest": "sha256:f5734146572f773eb41714f7a09510750f56b7dd43ef94065961fd43954d99a9",
+      "derived_from": [],
+      "partition": "dev",
+      "ever_heldout": false,
+      "ever_dev": true,
+      "history": [
+        {
+          "partition": "dev",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-authentik-b88e3941-f",
+      "slug": "rpb-authentik-b88e3941-f",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/goauthentik/authentik",
+        "revision": "b88e39411c12e3f9e04125a7887f12354f760a14"
+      },
+      "tree_digest": "sha256:1235b60647b214f07966fbc3cdc110fc55eb565a0994a056b44e253f96f7daa1",
+      "derived_from": [],
+      "partition": "dev",
+      "ever_heldout": false,
+      "ever_dev": true,
+      "history": [
+        {
+          "partition": "dev",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-piccolo-e12c4694-v",
+      "slug": "rpb-piccolo-e12c4694-v",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/piccolo-orm/piccolo",
+        "revision": "e12c4694ed2068fb08e40209b4dcd2609796752b"
+      },
+      "tree_digest": "sha256:6c5a0d4fec950a2f0d53c139eb64b7cad6fc2bafb45749f18814662202ee784d",
+      "derived_from": [],
+      "partition": "dev",
+      "ever_heldout": false,
+      "ever_dev": true,
+      "history": [
+        {
+          "partition": "dev",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-piccolo-edcfe356-f",
+      "slug": "rpb-piccolo-edcfe356-f",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/piccolo-orm/piccolo",
+        "revision": "edcfe3568382922ba3e3b65896e6e7272f972261"
+      },
+      "tree_digest": "sha256:26540e5f26727e36c777014fa68edc6fe470c39ff06a6dacb2955dd7a13418df",
+      "derived_from": [],
+      "partition": "dev",
+      "ever_heldout": false,
+      "ever_dev": true,
+      "history": [
+        {
+          "partition": "dev",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-octoprint-700034d0-v",
+      "slug": "rpb-octoprint-700034d0-v",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/octoprint/octoprint",
+        "revision": "700034d028ff3518b563a7b4ba4dacc920142d07"
+      },
+      "tree_digest": "sha256:2b375aa1471d9afdae197f66f726068f6559842b7b90fe8f2ffe733670d24216",
+      "derived_from": [],
+      "partition": "dev",
+      "ever_heldout": false,
+      "ever_dev": true,
+      "history": [
+        {
+          "partition": "dev",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-octoprint-8087528e-f",
+      "slug": "rpb-octoprint-8087528e-f",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/octoprint/octoprint",
+        "revision": "8087528e4a7ddd15c7d95ff662deb5ef7de90045"
+      },
+      "tree_digest": "sha256:ebba5379675ad47fa7316f143a094f4f6a0efd49e2b11c979f368e864b97628e",
+      "derived_from": [],
+      "partition": "dev",
+      "ever_heldout": false,
+      "ever_dev": true,
+      "history": [
+        {
+          "partition": "dev",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-sabnzbd-5b9fc863-v",
+      "slug": "rpb-sabnzbd-5b9fc863-v",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/sabnzbd/sabnzbd",
+        "revision": "5b9fc86319a013fffaf01661e94f8b0414b50be7"
+      },
+      "tree_digest": "sha256:73eb5663cecbc8295ab2236511d94a1594a2c1b18e42472f1e31526fded7f1b7",
+      "derived_from": [],
+      "partition": "heldout_frozen",
+      "ever_heldout": true,
+      "ever_dev": false,
+      "history": [
+        {
+          "partition": "heldout_frozen",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-sabnzbd-e3a72266-f",
+      "slug": "rpb-sabnzbd-e3a72266-f",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/sabnzbd/sabnzbd",
+        "revision": "e3a722664819d1c7c8fab97144cc299b1c18b429"
+      },
+      "tree_digest": "sha256:eb8edcb5f096f7da9b305e4c8b8efff9824dbc0dcb91ee07d17cc6064cbd19f9",
+      "derived_from": [],
+      "partition": "heldout_frozen",
+      "ever_heldout": true,
+      "ever_dev": false,
+      "history": [
+        {
+          "partition": "heldout_frozen",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-pytorch-lightning-91052dc6-v",
+      "slug": "rpb-pytorch-lightning-91052dc6-v",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/pytorchlightning/pytorch-lightning",
+        "revision": "91052dc6d54c0a9292704440bc6bc1892f8dd4b2"
+      },
+      "tree_digest": "sha256:c65ed8d3db30bc4425ff560b23d0c23b11d44d859a8476f5ba625715dbf798b1",
+      "derived_from": [],
+      "partition": "dev",
+      "ever_heldout": false,
+      "ever_dev": true,
+      "history": [
+        {
+          "partition": "dev",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-pytorch-lightning-8b7a12c5-f",
+      "slug": "rpb-pytorch-lightning-8b7a12c5-f",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/pytorchlightning/pytorch-lightning",
+        "revision": "8b7a12c52e52a06408e9231647839ddb4665e8ae"
+      },
+      "tree_digest": "sha256:84003072d85573ca34072e7f4bc7e8490f2dd2851a45a250f65f7b4de3925286",
+      "derived_from": [],
+      "partition": "dev",
+      "ever_heldout": false,
+      "ever_dev": true,
+      "history": [
+        {
+          "partition": "dev",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-cyberpanel-94733d20-v",
+      "slug": "rpb-cyberpanel-94733d20-v",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/usmannasir/cyberpanel",
+        "revision": "94733d206cedb2812cf80f86e59eee28494f13c0"
+      },
+      "tree_digest": "sha256:2155e243dc700259280e09b85ff2b3fa98803caff6a2d5bb8dbdcf9e5300acd2",
+      "derived_from": [],
+      "partition": "heldout_frozen",
+      "ever_heldout": true,
+      "ever_dev": false,
+      "history": [
+        {
+          "partition": "heldout_frozen",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-cyberpanel-6778ad1e-f",
+      "slug": "rpb-cyberpanel-6778ad1e-f",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/usmannasir/cyberpanel",
+        "revision": "6778ad1eaae41f72365da8fd021f9a60369600dc"
+      },
+      "tree_digest": "sha256:01144a6c9076b031e42a5908cb8371ded71487854da6c6184afd0719a3e64f55",
+      "derived_from": [],
+      "partition": "heldout_frozen",
+      "ever_heldout": true,
+      "ever_dev": false,
+      "history": [
+        {
+          "partition": "heldout_frozen",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-octoprint-2cbeb271-v",
+      "slug": "rpb-octoprint-2cbeb271-v",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/octoprint/octoprint",
+        "revision": "2cbeb27140c5695fd91593baa682e9c930dc4f27"
+      },
+      "tree_digest": "sha256:b5ba7bc2f7531357fcd7dc7d5f7cd844e112fbfc18708a41c3c40cea76956c51",
+      "derived_from": [],
+      "partition": "dev",
+      "ever_heldout": false,
+      "ever_dev": true,
+      "history": [
+        {
+          "partition": "dev",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    },
+    {
+      "key": "rpb-octoprint-ef95ef1c-f",
+      "slug": "rpb-octoprint-ef95ef1c-f",
+      "aliases": [],
+      "origin": {
+        "repo_id": "github.com/octoprint/octoprint",
+        "revision": "ef95ef1c101b79394f134e8fce000e6bae046571"
+      },
+      "tree_digest": "sha256:8164d503d7c40284717ee440e7f0b4a3365819d0b2c43a5d05c3443da993af63",
+      "derived_from": [],
+      "partition": "dev",
+      "ever_heldout": false,
+      "ever_dev": true,
+      "history": [
+        {
+          "partition": "dev",
+          "effective_commit": "6a572ca0fb817f5b656bfbdfda61f4412c466391",
+          "reason": "RepoPairBench (DREA, github.com/huhusmang/DREA @f858c49a) Python 1-20 MB repo, owner decision 2026-11-16: project-level split sha256('rpb-partition-20261116:'+repo) % 3 == 0 -> dev else heldout_frozen. tree_digest = sha256('git-tree-sha1:' + tree id) from commit metadata only. Only project/repo/commit/size metadata read; no function labels or repository content opened."
+        }
+      ]
+    }
+  ]
+}

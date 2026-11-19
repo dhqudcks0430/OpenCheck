@@ -1,0 +1,694 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="dark" />
+<title>족적 기록과 세션 기억 · OpenCheck 구조</title>
+<style>
+/*
+OpenCheck structure documentation: shared theme. Edit here, then rebuild.
+
+Style rules for every page:
+1. Diagrams first. A page opens with a diagram, not with prose.
+2. Short sentences only. One idea per card. Written for a reader outside the project.
+3. Every contract detail is a link to its design-document section. Do not copy fields, codes or limits.
+   Explain instead: what the module does, its algorithm, which experiment or decision led to the structure, and
+   which alternatives were rejected.
+4. Mark SPECIFIED (not implemented) parts clearly: dashed node, or <span class="flag-specified">SPECIFIED</span>.
+5. Korean text. English identifiers go in <code>.
+6. An experiment result is cited with a link to its unit or kill-test, naming the target and run; a dev-set number
+   is never presented as general performance.
+7. Status is never colour alone: the text label or the dash pattern carries it too.
+
+Fragment classes:
+- figure.diagram > svg.flow + figcaption. SVG shapes: rect.node with is-implemented, is-partial, is-specified,
+  is-external or is-excluded; rect.zone and text.zone-label for boundaries; path.edge with edge-dashed or edge-blocked;
+  text.t (title), text.t-sub (detail), text.t-code (identifier), text.t-note (edge label).
+- div.table-scroll > table.matrix. Cards: div.card-grid > article.card.
+- p.lede, p.note, span.flag-specified, span.status.is-implemented|is-partial|is-specified|is-excluded.
+*/
+
+:root {
+  color-scheme: dark;
+  --ink: #f5f3ed;
+  --muted: #b5b3ac;
+  --dim: #9a9892;
+  --page: #090a0b;
+  --panel: #111315;
+  --panel-raised: #17191c;
+  --line: #34373b;
+  --edge: #a8a69f;
+  --implemented: #9be477;
+  --partial: #f3c96b;
+  --specified: #8fb8ff;
+  --excluded: #ff8a80;
+  --link: #8fb8ff;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic",
+    "Noto Sans CJK KR", "Noto Sans KR", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--page);
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  color: var(--ink);
+  background: var(--page);
+  font-family: var(--sans);
+  line-height: 1.6;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.shell {
+  width: min(1200px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 32px 0 72px;
+}
+
+a {
+  color: var(--link);
+  text-underline-offset: 3px;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--specified);
+  outline-offset: 2px;
+}
+
+code {
+  font-family: var(--mono);
+  font-size: 0.9em;
+}
+
+h1 {
+  margin: 0 0 12px;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 680;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+
+h2 {
+  margin: 0;
+  font-size: clamp(1.5rem, 2.6vw, 2.2rem);
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+h3 {
+  margin: 36px 0 12px;
+  font-size: 1.1rem;
+  font-weight: 650;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--dim);
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.lede {
+  max-width: 76ch;
+  margin: 0 0 20px;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.note {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.page-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  justify-content: space-between;
+  margin-bottom: 32px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.9rem;
+}
+
+.overview {
+  margin-bottom: 56px;
+}
+
+.module {
+  margin-top: 64px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+}
+
+.page-nav + .module {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.module-head {
+  margin-bottom: 20px;
+}
+
+.module-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: center;
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.status {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  padding: 2px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.status::before {
+  width: 9px;
+  height: 9px;
+  border: 2px solid currentcolor;
+  border-radius: 50%;
+  content: "";
+}
+
+.status.is-implemented::before {
+  border-color: var(--implemented);
+  background: var(--implemented);
+}
+
+.status.is-partial::before {
+  border-color: var(--partial);
+  background: linear-gradient(90deg, var(--partial) 50%, transparent 50%);
+}
+
+.status.is-specified::before {
+  border: 2px dashed var(--specified);
+}
+
+.status.is-excluded::before {
+  border: 2px dotted var(--muted);
+}
+
+.module-design {
+  margin-top: 10px;
+}
+
+.design-doc {
+  display: inline-block;
+  padding: 4px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-weight: 700;
+}
+
+.flag-specified {
+  padding: 1px 6px;
+  border: 1px dashed var(--specified);
+  border-radius: 6px;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: 0;
+  padding: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  list-style: none;
+}
+
+.legend li {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.module-nav {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 8px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.module-nav a {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--ink);
+  background: var(--panel);
+  text-decoration: none;
+}
+
+.module-nav a:hover {
+  border-color: var(--dim);
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.card {
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+}
+
+.card h3,
+.card h4 {
+  margin: 0 0 6px;
+  font-size: 1rem;
+  font-weight: 650;
+}
+
+.card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.card.is-draft {
+  border-style: dashed;
+  border-color: var(--accent, #6b7cff);
+}
+
+.card.is-draft h3::after {
+  content: " · DRAFT";
+  font-weight: 500;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--accent, #6b7cff);
+}
+
+.diagram {
+  margin: 16px 0;
+  padding: 16px;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel);
+}
+
+.diagram figcaption {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+svg.flow {
+  display: block;
+  width: 100%;
+  min-width: 860px;
+  height: auto;
+}
+
+svg.flow a:focus-visible .node {
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+
+svg.flow a:hover .node {
+  fill: var(--line);
+}
+
+.svg-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.arrow-head {
+  fill: var(--edge);
+}
+
+.arrow-head-blocked {
+  fill: var(--excluded);
+}
+
+.node {
+  fill: var(--panel-raised);
+  stroke: var(--line);
+  stroke-width: 1.5;
+}
+
+.node.is-implemented {
+  stroke: var(--implemented);
+}
+
+.node.is-partial {
+  stroke: var(--partial);
+  stroke-dasharray: 12 3;
+}
+
+.node.is-specified {
+  stroke: var(--specified);
+  stroke-dasharray: 6 5;
+}
+
+.node.is-external {
+  fill: none;
+  stroke: var(--dim);
+}
+
+.node.is-excluded {
+  fill: none;
+  stroke: var(--excluded);
+  stroke-dasharray: 2 4;
+}
+
+.zone {
+  fill: none;
+  stroke: var(--line);
+  stroke-dasharray: 3 5;
+}
+
+.zone-label,
+.t-note {
+  fill: var(--muted);
+  font-family: var(--sans);
+  font-size: 13px;
+}
+
+.t {
+  fill: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.t-sub {
+  fill: var(--muted);
+  font-family: var(--sans);
+  font-size: 13px;
+}
+
+.t-code {
+  fill: var(--ink);
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+.edge {
+  fill: none;
+  stroke: var(--edge);
+  stroke-width: 1.5;
+  marker-end: url("#arrow");
+}
+
+.edge.edge-dashed {
+  stroke-dasharray: 6 5;
+}
+
+.edge.edge-blocked {
+  stroke: var(--excluded);
+  stroke-dasharray: 2 4;
+  marker-end: url("#arrow-blocked");
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+table.matrix {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+table.matrix th,
+table.matrix td {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+table.matrix thead th {
+  background: var(--panel-raised);
+  font-weight: 650;
+}
+
+table.matrix tbody th {
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.spec-links {
+  margin-top: 24px;
+}
+
+.spec-links h3 {
+  margin-top: 0;
+}
+
+.spec-links ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 4px 24px;
+  margin: 0;
+  padding: 0;
+  font-size: 0.9rem;
+  list-style: none;
+}
+
+.placeholder {
+  color: var(--muted);
+}
+
+@media print {
+  :root {
+    color-scheme: light;
+    --ink: #111;
+    --muted: #333;
+    --dim: #555;
+    --page: #fff;
+    --panel: #fff;
+    --panel-raised: #f4f4f2;
+    --line: #999;
+    --edge: #333;
+    --implemented: #1b6e2a;
+    --partial: #8a5a00;
+    --specified: #1f4fa3;
+    --excluded: #a3241b;
+    --link: #1f4fa3;
+  }
+
+  .shell {
+    width: 100%;
+    padding: 0;
+  }
+
+  .module {
+    break-before: page;
+  }
+
+  .diagram,
+  .card,
+  table.matrix tr {
+    break-inside: avoid;
+  }
+
+  svg.flow {
+    min-width: 0;
+  }
+
+  .page-nav,
+  .module-nav {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+</style>
+</head>
+<body>
+<svg class="svg-defs" aria-hidden="true" focusable="false"><defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="arrow-head" d="M0 0 L10 5 L0 10 z" /></marker>
+<marker id="arrow-blocked" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="arrow-head-blocked" d="M0 0 L10 5 L0 10 z" /></marker>
+</defs></svg>
+<div class="shell">
+<nav class="page-nav" aria-label="모듈 이동">
+<a href="../index.html">전체 구조</a>
+<a href="04-analysis-agent.html">이전: Analysis</a>
+<a href="06-critique-refine.html">다음: Critique·왕복</a>
+</nav>
+<section class="module" id="m05-footprint-graph">
+<header class="module-head">
+<p class="eyebrow">Module 05</p>
+<h1>족적 기록과 세션 기억</h1>
+<p class="module-meta"><span class="status is-partial">PARTIAL</span> <span>core/footprint.py 구현(스키마·상태 연산·캡 요약·후보 투영·병합·역추적 기록). 목표: 빈 시작 그래프의 에이전트 기록, 넘칠 때만 압축하는 요약, 공유 AFTER COMPACTION 문단. S1-08b가 시드·투영·병합·옛 역추적 타입을 지운다(graph_version·link 멤버십 없음)</span></p>
+<p class="module-design"><a class="design-doc" href="../../design/05-footprint-graph.md">상세 설계 문서 (05-footprint-graph.md)</a></p>
+</header>
+<p class="lede">호스트가 에이전트 세션을 그대로 누적하고, 다음 프롬프트가 컨텍스트에 맞지 않을 때만 오래된 부분을 요약 하나로 바꾼다. 족적 그래프는 Analysis가 스스로 적는 노드·엣지·닫음 기록이고 압축 요약의 재료일 뿐, 후보의 근거 검사(그래프 멤버십)에는 쓰지 않는다.</p>
+<figure class="diagram">
+  <svg class="flow" viewBox="0 0 1160 360" role="img" aria-label="에이전트 세션의 항목이 그대로 쌓이다가 프롬프트가 넘칠 때만 요약 한 항목으로 바뀌고, Analysis 세션의 요약 재료가 그 에이전트가 직접 남긴 족적 그래프와 후보 목록이라는 흐름">
+    <rect class="zone" x="8" y="20" width="560" height="320" rx="12" />
+    <text class="zone-label" x="24" y="42">세션 기억 — 받은 입력과 낸 응답을 그대로 쌓는다</text>
+    <rect class="node is-specified" x="24" y="60" width="528" height="56" rx="10" />
+    <text class="t" x="40" y="84">고정 접두부</text>
+    <text class="t-sub" x="40" y="104">harness · 위협모델 · playbook · 단위 기록 (매 호출 같은 바이트)</text>
+    <rect class="node is-specified" x="24" y="128" width="528" height="56" rx="10" />
+    <text class="t" x="40" y="152">누적 항목</text>
+    <text class="t-sub" x="40" y="172">응답 · 도구 결과 · 거부 사유 · 호스트 알림, 순서대로 원문</text>
+    <rect class="node is-specified" x="24" y="196" width="528" height="56" rx="10" />
+    <text class="t" x="40" y="220">넘칠 때만: 새 묶음을 뺀 항목 → 요약 한 항목</text>
+    <text class="t-sub" x="40" y="240">그래도 넘치면 세션이 정직하게 끝남 · "인용 전에 다시 읽어라"</text>
+    <rect class="node is-implemented" x="24" y="264" width="528" height="56" rx="10" />
+    <text class="t" x="40" y="288">4부 족적 요약 (구현됨)</text>
+    <text class="t-sub" x="40" y="308">열린 일 · 기억 경로 · 닫은 가지, 세 부분 모두 상한</text>
+    <path class="edge" d="M288 252 V262" />
+
+    <rect class="zone" x="600" y="20" width="552" height="320" rx="12" />
+    <text class="zone-label" x="616" y="42">족적 그래프 — Analysis 세션마다, 에이전트 자신의 기록</text>
+    <rect class="node is-implemented" x="616" y="60" width="520" height="64" rx="10" />
+    <text class="t" x="632" y="86">노드 · 엣지 · 닫은 가지</text>
+    <text class="t-sub" x="632" y="108">에이전트가 턴마다 적고, 호스트는 형식만 보고 받아 적는다</text>
+    <rect class="node is-specified" x="616" y="136" width="520" height="56" rx="10" />
+    <text class="t" x="632" y="160">빈 그래프로 시작</text>
+    <text class="t-sub" x="632" y="180">호스트가 시작 노드를 지어내지 않는다</text>
+    <rect class="node is-specified" x="616" y="204" width="520" height="56" rx="10" />
+    <text class="t" x="632" y="228">읽음 표시 = 장부의 사본</text>
+    <text class="t-sub" x="632" y="248">도구가 이 세션에 보낸 줄만 "읽음"</text>
+    <rect class="node is-specified" x="616" y="272" width="520" height="56" rx="10" />
+    <text class="t" x="632" y="296">기억이지 근거가 아님</text>
+    <text class="t-sub" x="632" y="316">후보 연결은 에이전트의 인용 사슬, 그래프 멤버십을 묻지 않는다</text>
+    <path class="edge" d="M598 292 H570" />
+    <text class="t-note" x="560" y="284">요약 재료</text>
+  </svg>
+  <figcaption>왼쪽은 에이전트 하나의 대화를 호스트가 들고 있는 방식, 오른쪽은 그 대화에서 Analysis가 남긴 기록이다. 실선은 구현된 부분, 점선은 구현 단위 S1 명세다.</figcaption>
+</figure>
+
+<h3 id="m05-what">이 모듈이 하는 일</h3>
+<p class="lede">에이전트 세션의 작업 메모리 중 두 가지를 맡는다. 세션 기억이 넘칠 때 무엇으로 요약하는지, 그리고 Analysis 에이전트가 탐색하며 남긴 족적 그래프다. 그래프 내용은 전부 에이전트의 추론이고, 코드는 형식을 확인하고 받아 적고 넘칠 때 요약할 뿐이다.</p>
+<div class="card-grid">
+  <article class="card">
+    <h4>기억은 그대로 쌓는다</h4>
+    <p>모델 호출은 매번 새 클린룸이라 이전 대화를 기억하지 못한다. 그래서 세션 러너(<a href="08-budget-clean-room.html">08</a>)가 한 세션의 응답과 도구 결과를 원문 그대로 다음 호출에 다시 넣는다. 에이전트는 자기가 읽은 코드를 잃지 않는다. <a href="../../design/05-footprint-graph.md#41-%EC%95%95%EC%B6%95-%EA%B7%9C%EC%B9%99%EA%B3%BC-%EC%97%AD%ED%95%A0%EB%B3%84-%EC%9A%94%EC%95%BD-%EC%9E%AC%EB%A3%8C">압축 규칙</a></p>
+  </article>
+  <article class="card">
+    <h4>넘칠 때만 요약으로</h4>
+    <p>다음 프롬프트가 컨텍스트에 들어가지 않을 때만, 마지막 응답 뒤의 새 항목을 남기고 나머지를 요약 한 덩어리로 바꾼다. 요약에는 소스 본문이 없으므로 "인용하기 전에 그 줄을 다시 읽어라"라고 분명히 알린다. 본 적이 있다는 사실(인용 자격)은 사라지지 않지만 본문은 사라졌기 때문이다. 요약해도 넘치면 그 세션은 정직하게 끝난다.</p>
+  </article>
+  <article class="card">
+    <h4>요약 재료는 역할마다</h4>
+    <p>Analysis는 자기 족적 그래프와 자기가 낸 후보 목록, Critique는 이전 판정마다 한 줄과 메모, recon은 이전 검색 요청마다 한 줄, Orchestration은 이전 결정마다 한 줄이다. 모두 그 에이전트가 이 세션에서 직접 남긴 것이다.</p>
+  </article>
+  <article class="card">
+    <h4>그래프는 기억이지 근거가 아니다</h4>
+    <p>후보의 source→sink 연결은 에이전트가 낸 인용 사슬이다. Analysis 모듈(<a href="04-analysis-agent.html">04</a>)은 그 사슬의 구조와 인용만 확인하고, 그 노드·엣지가 그래프에 적혀 있는지는 묻지 않는다. 그래프는 컨텍스트가 넘쳤을 때 에이전트가 자기 작업을 되찾는 재료다.</p>
+  </article>
+</div>
+
+<h3 id="m05-algorithm">알고리즘</h3>
+<div class="table-scroll">
+  <table class="matrix">
+    <thead><tr><th>연산</th><th>누가</th><th>하는 일</th></tr></thead>
+    <tbody>
+      <tr><th>자취 남기기</th><td>에이전트</td><td>읽은 지점을 노드로, 호출·데이터 흐름·통제·도달·저장소 연결을 엣지로 적는다. 가지를 닫을 때 이유를 붙인다. recon이 준 시작점은 데이터이고, 에이전트가 읽고 기록할 때만 노드가 된다.</td></tr>
+      <tr><th>받아 적기</th><td>호스트</td><td>턴이 받아들여질 때 노드·엣지를 넣고, 이미 이 세션에 보낸 줄의 노드는 "읽음"으로 맞추고, 닫은 가지를 적고, 받아들인 후보의 sink를 초점으로 둔다. 형식이 틀리면 그 턴 전체를 거부 한 줄로 돌려주고 그래프는 그대로다.</td></tr>
+      <tr><th>상태</th><td>호스트</td><td>열림 → 읽음 → 닫힘으로만 간다. 읽지 않고 닫은 노드는 "안 읽음"으로 남아 요약이 정직하다.</td></tr>
+      <tr><th>요약</th><td>호스트</td><td>압축 때만 만든다: 열린 노드, 진입점·입력 노드에서 초점까지 에이전트 엣지를 따라간 기억 경로(후보의 사슬이 아니다), 최근 닫은 가지, 이 세션의 후보 목록, 그리고 REFINE 라운드 중이면 현재 요청을 원래 글자 그대로 한 번. 어떤 증거 역할이 채워졌는지는 계산하지 않는다 — 그것은 에이전트가 본 소스로 판단한다. 그래프 부분에는 줄 수 상한이 있고 같은 입력은 같은 바이트를 낸다.</td></tr>
+    </tbody>
+  </table>
+</div>
+<p class="note">필드와 상한은 <a href="../../design/05-footprint-graph.md#4-%EC%9E%85%EB%A0%A5%EC%B6%9C%EB%A0%A5-%EA%B3%84%EC%95%BD">설계 문서 4절</a>, 기록 순서와 요약 계산은 <a href="../../design/05-footprint-graph.md#5-%EC%95%8C%EA%B3%A0%EB%A6%AC%EC%A6%98%EA%B3%BC-%EB%8D%B0%EC%9D%B4%ED%84%B0-%ED%9D%90%EB%A6%84">5절</a>에 있다.</p>
+
+<h3 id="m05-why">왜 이 구조인가</h3>
+<div class="card-grid">
+  <article class="card">
+    <h4>기억은 누적, 압축은 넘칠 때만</h4>
+    <p>소유자 결정(<a href="../../OpenCheck_OSS_%EB%B6%84%EC%84%9D_%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8_%EA%B2%B0%EC%A0%95%EC%82%AC%ED%95%AD.md">결정사항</a> §2.4)이다. 이전 구조는 매 턴 요약만 되넣어서, 에이전트가 지난 턴에 읽은 코드를 다음 턴에 잃었다. 독립 리뷰가 그 결과를 짚었다: 요약에 "읽음"으로만 남은 줄을 본문 없이 축자 인용하려 들거나, 이전 메모를 확인된 사실로 착각할 수 있었다. 이제 본문은 넘칠 때까지 그대로 있고, 넘친 뒤에는 다시 읽으라고 알린다.</p>
+  </article>
+  <article class="card">
+    <h4>요약은 열린 끝에 비례해야 한다</h4>
+    <p>LLM 없는 합성 궤적 kill-test에서 읽은 바이트를 60 KB에서 24 MB로 400배 늘려도 상한을 둔 요약은 약 780자로 거의 같았다. 닫힌 가지를 상한 없이 다 쓰면 바이트의 약 2.3%로 계속 커졌다. 상한은 크기 규칙이고, 압축 뒤 프롬프트가 반드시 들어간다는 증명은 두지 않는다. <a href="../../design/prototypes/footprint_summary_killtest.py">kill-test 1</a></p>
+  </article>
+  <article class="card">
+    <h4>그래프는 발견 엔진이 아니다</h4>
+    <p>기존 그래프 기반 preflight는 0/11이었고(<a href="../../development/experiments/units/EXP-0020-rpb-dev-v8-baseline-preflight-r2.md">EXP-0020</a>), 실제 CVE 흐름 9쌍 중 Joern이 파일을 넘어 이은 것은 2쌍이었다(<a href="../../development/experiments/units/EXP-0017-rpb-dev-graph-coverage-killtest.md">EXP-0017</a>). 그래서 그래프는 에이전트의 추론을 적어 두는 곳으로만 쓴다.</p>
+  </article>
+  <article class="card">
+    <h4>호스트는 최소로</h4>
+    <p>결정사항 §2.4 마지막 항목은 그래프 버전·연결 멤버십 기계장치, 압축 크기 증명을 만들지 말라고 정했다. 그래서 후보를 그래프에 투영하던 코드, 세션 간 병합과 접합점, 호스트가 강제하던 역추적 기록, 커버리지 증거 투영을 지운다. 역추적은 Critique(<a href="06-critique-refine.html">06</a>)가 자기 판정 안에 담는다.</p>
+  </article>
+</div>
+<p class="note">전체 근거는 <a href="../../design/05-footprint-graph.md#12-%EA%B2%B0%EC%A0%95-%EA%B8%B0%EB%A1%9D">결정 기록</a>에 있다.</p>
+
+<h3 id="m05-rejected">버린 대안</h3>
+<div class="table-scroll">
+  <table class="matrix">
+    <thead><tr><th>대안</th><th>버린 이유</th></tr></thead>
+    <tbody>
+      <tr><th>무거운 호스트 설계</th><td>그래프 버전, 후보 연결의 그래프 멤버십 투영, 세션 간 병합과 접합점, 런 시작의 압축 크기 증명. 결정사항 §2.4 "호스트는 최소로 둔다"로 버렸다. 접합점은 넘길 길이 없었고 병합은 런에 배선된 적이 없다.</td></tr>
+      <tr><th>매 턴 요약만 되넣기</th><td>이전 구조다. 읽은 코드 본문이 다음 턴에 사라져 기록과 본문을 혼동하게 만들었다.</td></tr>
+      <tr><th>에이전트가 스스로 요약</th><td>조금씩 틀어지고 재현·감사가 안 된다.</td></tr>
+      <tr><th>클린룸 상태를 호출 사이에 유지</th><td>호출마다 새 룸이라는 격리를 바꿔야 한다. 기억은 호스트가 들고 있으면 된다.</td></tr>
+      <tr><th>호스트가 시작 노드를 미리 넣기</th><td>sink를 진입점처럼 보이게 했고, 에이전트가 고를 시작점을 호스트가 정하는 셈이었다.</td></tr>
+      <tr><th>Joern 전체 CPG로 발견</th><td>큰 저장소에서 그래프 생성이 감당되지 않았고, 실제 CVE에서 파일을 넘는 연결도 드물었다.</td></tr>
+      <tr><th>코드로 열린 끝 우선순위 매기기</th><td>어디를 볼지는 보안 판단이다. 호스트는 최신 순으로만 보여 준다.</td></tr>
+      <tr><th>요약에 "아직 채우지 않은 증거 역할"을 호스트가 계산해 싣기</th><td>독립 리뷰(gate 1, H7)가 짚었다: 노드 종류와 고른 경로 위 엣지로 역할 충족을 셈하면, 읽은 통제 노드 하나가 검사 범위를 세운 것처럼 보이고 경로 밖의 근거는 없는 것처럼 보인다. 인용한 줄이 역할을 뒷받침하는지는 에이전트의 판단이라 지웠다. 같은 리뷰(H1)는 압축 뒤 REFINE 요청이 지점 이름과 잘린 주장으로만 남는 문제도 짚었고, 그래서 현재 요청은 원래 글자 그대로 다시 싣는다. <a href="../../design/05-footprint-graph.md#12-%EA%B2%B0%EC%A0%95-%EA%B8%B0%EB%A1%9D">결정 12</a></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h3 id="m05-status">현재 상태와 다음</h3>
+<p><span class="status is-implemented">IMPLEMENTED</span> 족적 그래프 코어는 <code>core/footprint.py</code>에 있다: 스키마와 상태 연산, 네 부분을 모두 캡한 요약(오프라인 테스트가 최악 크기 91줄, 줄당 160자와 경로·의무 캡을 단언한다). 지금은 Analysis 멀티턴 루프(<a href="04-analysis-agent.html">04</a>)가 매 턴 이 요약을 되넣고, 시드 노드로 그래프를 시작하고, EMIT 직후 호스트가 역추적 턴을 강제한다. 후보 투영, 병합과 접합점, 커버리지 투영 코드도 있지만 런에서는 쓰지 않는다.</p>
+<p><span class="flag-specified">SPECIFIED</span> 구현 단위 S1(<a href="../../design/05-footprint-graph.md#10-%EA%B5%AC%ED%98%84-%EB%8B%A8%EA%B3%84">구현 단계</a>, 코드는 S1-08b): 빈 그래프로 시작, 압축 때만 요약, 세션 요약 본문(현재 REFINE 요청 그대로 한 번), 의무 절·역할 알림 표·투영·병합·옛 역추적·커버리지 투영 삭제, 요약 문구 영어화. 압축이 실제로 얼마나 자주 일어나고 에이전트가 다시 읽기를 따르는지는 사전등록 실험으로 잰다.</p>
+<nav class="spec-links" aria-label="상세 설계 링크">
+<h3>상세 설계</h3>
+<ul>
+<li><a class="design-doc" href="../../design/05-footprint-graph.md">상세 설계 문서 (05-footprint-graph.md)</a></li>
+
+</ul>
+</nav>
+</section>
+</div>
+</body>
+</html>

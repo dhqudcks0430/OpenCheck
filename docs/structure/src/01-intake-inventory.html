@@ -1,0 +1,140 @@
+<figure class="diagram">
+  <svg class="flow" viewBox="0 0 1160 340" role="img" aria-label="호스트가 스냅샷을 고정하고 모든 파일을 태그와 함께 인벤토리한 뒤, 싼 스캔으로 구조적 표면 후보를 깔아 recon의 방향 힌트로 넘기고, 고정한 바이트는 에이전트의 읽기 도구와 인용 검사가 쓰는 흐름. Joern은 선택 도구다">
+    <rect class="zone" x="8" y="16" width="1144" height="196" rx="12" />
+    <text class="zone-label" x="24" y="40">호스트 (판단 없음 · 결정론)</text>
+
+    <rect class="node is-partial" x="24" y="60" width="230" height="96" rx="10" />
+    <text class="t" x="40" y="90">스냅샷 고정</text>
+    <text class="t-sub" x="40" y="114">바이트 1회 읽기</text>
+    <text class="t-code" x="40" y="136">tree_digest</text>
+
+    <rect class="node is-partial" x="300" y="60" width="260" height="96" rx="10" />
+    <text class="t" x="316" y="90">전체 파일 인벤토리</text>
+    <text class="t-sub" x="316" y="114">vendor·generated = 태그</text>
+    <text class="t-code" x="316" y="136">RepoInventoryV1</text>
+
+    <rect class="node is-specified" x="606" y="60" width="270" height="96" rx="10" />
+    <text class="t" x="622" y="90">구조적 표면 인벤토리</text>
+    <text class="t-sub" x="622" y="114">진입점·경계·입력·민감동작</text>
+    <text class="t-sub" x="622" y="136">AST·정규식 · SPECIFIED</text>
+
+    <rect class="node is-partial" x="922" y="60" width="214" height="96" rx="10" />
+    <text class="t" x="938" y="90">저장소 지도</text>
+    <text class="t-code" x="938" y="114">RepoMapV1</text>
+    <text class="t-sub" x="938" y="136">그래프 필드는 선택</text>
+
+    <path class="edge" d="M254 108 H296" />
+    <path class="edge" d="M560 108 H602" />
+    <path class="edge" d="M560 96 C 700 30, 820 30, 918 92" />
+
+    <rect class="node is-external" x="922" y="248" width="214" height="72" rx="10" />
+    <text class="t" x="938" y="278">Joern (선택 도구)</text>
+    <text class="t-sub" x="938" y="300">실패 = typed gap</text>
+    <path class="edge edge-dashed" d="M1029 248 V160" />
+
+    <rect class="node is-specified" x="300" y="248" width="576" height="72" rx="10" />
+    <text class="t" x="316" y="278">하류 모듈</text>
+    <text class="t-sub" x="316" y="300">03 recon digest(힌트) · 읽기 도구(08) · 07 인용 검사</text>
+    <path class="edge" d="M741 156 V244" />
+    <path class="edge" d="M430 156 V244" />
+  </svg>
+  <figcaption>이 모듈에는 에이전트가 없다. 호스트는 "무엇이 있나"만 빠짐없이 적고, "무엇이 위험한가"는 하류 에이전트가 정한다. 점선 테두리는 명세만 있는 부분, 점선 화살표는 선택 경로다.</figcaption>
+</figure>
+
+<h3 id="m01-what">이 모듈이 하는 일</h3>
+<div class="card-grid">
+  <article class="card">
+    <h4>정확한 스냅샷</h4>
+    <p>분석할 파일 바이트를 한 번 읽어 고정한다. 내용 지문 <code>tree_digest</code>가 런의 신원이다. 나중에 인용을 이 바이트와 맞춘다.</p>
+  </article>
+  <article class="card">
+    <h4>모든 파일, 태그와 함께</h4>
+    <p>vendor·generated 코드도 빼지 않는다. 출처는 태그로만 단다. 읽지 않는 파일은 바이너리·과대·디코드 불가처럼 구체 사유가 있을 때뿐이다.</p>
+  </article>
+  <article class="card">
+    <h4>구조적 표면 후보</h4>
+    <p>라우트, 인증 데코레이터, <code>request.args</code>, <code>subprocess.run</code> 같은 자리를 싸게 찾는다. 취약하다는 뜻이 아니다. recon 에이전트가 처음 방향을 잡을 때 보는 "구조 힌트, 계획 아님" 요약의 재료일 뿐이고, 배치나 커버리지 판정에 쓰이지 않는다.</p>
+  </article>
+  <article class="card">
+    <h4>그래프는 선택</h4>
+    <p>Joern CPG는 에이전트가 쓸 수 있는 도구다. 실패해도 런은 멈추지 않고, 그 사실을 typed gap으로 남긴다.</p>
+  </article>
+</div>
+
+<h3 id="m01-algorithm">알고리즘</h3>
+<ol>
+  <li><strong>호스트</strong> — git 작업 트리면 추적 파일 목록이 진실이다. 심볼릭 링크·서브모듈은 읽지 않고 사유와 함께 적는다.</li>
+  <li><strong>호스트</strong> — 바이트를 한 번 읽어 해시를 만들고, 서빙 여부와 출처 태그를 붙인다.</li>
+  <li><strong>호스트</strong> — Python 파일은 <code>ast.parse</code>로, 설정 파일은 키 정규식으로 표면 후보를 뽑는다. 규칙이 없는 파일도 "미스캔" 사유와 함께 남는다. 표면 후보는 한 줄 위치(파일·줄·둘러싼 함수)만 준다.</li>
+  <li><strong>호스트</strong> — Python 파서가 세는 줄을 스냅샷 줄로 바꾸는 표를 만든다. 줄 안에 홀로 있는 CR(<code>\r</code>)을 파서는 줄 바꿈으로 세지만 스냅샷 규칙은 세지 않아서, 표 없이 쓰면 정의 위치가 어긋난다. 읽기 도구의 <code>defs</code>가 이 표를 쓴다.</li>
+  <li><strong>호스트(선택)</strong> — 요청이 있을 때만 Joern으로 진입점·호출 사실을 투영한다. 결과는 <code>NOT_REQUESTED</code>·<code>PROJECTED</code>·<code>GAP</code> 중 하나로 기록한다.</li>
+  <li><strong>에이전트(하류)</strong> — recon이 이 요약을 힌트로 보고, 도구로 직접 읽어 어디를 어떤 유형으로 볼지 정한다(<a href="module:03-recon-coverage">03</a>). 커버리지는 recon이 남긴 목록과 단위별 분석 상태로 보고한다. 이 모듈은 그 판단을 하지 않는다.</li>
+</ol>
+<p class="note">계약 세부(필드·코드·한도)는 <a href="repo:docs/design/01-intake-inventory.md#4-입력출력-계약">설계 문서 4절</a>, 단계는 <a href="repo:docs/design/01-intake-inventory.md#5-알고리즘과-데이터-흐름">5절</a>에 있다.</p>
+
+<h3 id="m01-why">왜 이 구조인가</h3>
+<div class="table-scroll">
+  <table class="matrix">
+    <thead>
+      <tr><th>선택</th><th>근거 (대상 · 런 · 기록된 수치)</th><th>결론</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th>모든 파일 + 출처 태그</th>
+        <td><a href="repo:docs/development/experiments/units/EXP-0018-rpb-dev-e1-map-coverage.md">EXP-0018</a> (RepoPairBench dev 19쌍, LLM 없음): 진입점 규칙이 닿은 영역은 비테스트 토큰의 중앙값 66%. 5/19는 라이브러리·ORM·설정 코드라 미도달(<a href="repo:PITFALLS.md">PITFALLS 측정-9</a>).</td>
+        <td>진입점 근처만 보면 결함이 있는 코드를 빼먹는다. 배제 대신 태그를 단다.</td>
+      </tr>
+      <tr>
+        <th>Joern은 선택 도구</th>
+        <td><a href="repo:docs/development/experiments/units/EXP-0017-rpb-dev-graph-coverage-killtest.md">EXP-0017</a> (실제 CVE 흐름형 9쌍): Joern이 공격자 입력→취약 함수를 파일 너머로 이은 것은 2쌍(KILL). <a href="repo:docs/development/experiments/units/EXP-0020-rpb-dev-v8-baseline-preflight-r2.md">EXP-0020</a>: 그래프 생성에 묶인 옛 Stage I는 내용 동일 11쌍에서 preflight 0/11(<a href="repo:PITFALLS.md">PITFALLS 측정-8, 측정-11</a>).</td>
+        <td>전체 그래프는 비싸고 실제 코드에서 잇는 흐름이 드물다. 그래프 실패로 런을 멈추지 않는다.</td>
+      </tr>
+      <tr>
+        <th>정규식 바닥 → 구조적 표면 인벤토리</th>
+        <td>소유자 결정 D1=B. <a href="repo:docs/development/experiments/units/EXP-0021-rpb-dev-detect-given-read.md">EXP-0021</a> (19쌍, 라벨 파일만 읽힘): 흐름형 6/9, 비흐름형 1/10을 짚었고 수정본과 구분한 것은 3/9(<a href="repo:PITFALLS.md">PITFALLS 측정-12</a>).</td>
+        <td>병목은 "무엇을 짚느냐"라는 판단이다. 판단은 recon 에이전트에 주고, 호스트는 싼 구조 힌트만 준다. 이 힌트로 분모를 만들어 사후 대조하던 설계는 의무·영수증·대조표 기계장치가 필요해 결정사항 §2.4의 최소 호스트 결정으로 버렸다.</td>
+      </tr>
+      <tr>
+        <th>바이트 1회 읽기와 명시적 고정</th>
+        <td><a href="repo:docs/development/experiments/units/EXP-0019-rpb-dev-v8-baseline-preflight.md">EXP-0019</a>: 얕은 checkout 준비 결함으로 19/19가 걸려 가설을 재지 못함(NOT_MEASURED, <a href="repo:PITFALLS.md">PITFALLS 측정-10</a>).</td>
+        <td>입력 준비를 암묵에 두지 않는다. 스냅샷 출처·리비전·작업 트리 상태를 기록하고, 하류는 같은 바이트만 쓴다.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<p class="note">각 결정과 버린 대안은 <a href="repo:docs/design/01-intake-inventory.md#12-결정-기록">설계 문서 12절</a>에 있다. 위 수치는 모두 dev 코퍼스의 탐색적 결과이며 일반 성능 주장이 아니다.</p>
+
+<h3 id="m01-rejected">버린 대안</h3>
+<div class="card-grid">
+  <article class="card">
+    <h4>비-vendor만 인벤토리</h4>
+    <p>옛 L0 계약. 벤더링된 코드의 결함이 조용히 사라진다.</p>
+  </article>
+  <article class="card">
+    <h4>Joern 없으면 전체 실패</h4>
+    <p>그래프 도구 하나의 실패가 분석 전체를 막는다. 이제 실패는 기록하고 read/search로 계속한다.</p>
+  </article>
+  <article class="card">
+    <h4>전체 CPG 순회로 발견</h4>
+    <p>비용이 크고, 그래프가 잇는 경우가 드물었다(EXP-0017). 그래프 확장은 에이전트 추론으로 한다.</p>
+  </article>
+  <article class="card">
+    <h4>(파일 × 위협모델) 정규식 전수 열거</h4>
+    <p><code>build_floor</code>. 냄새까지만 찾고, 교차 파일 흐름을 배치에 못 쓰며, 사실상 읽기 허용 목록이 된다.</p>
+  </article>
+  <article class="card">
+    <h4>표면 인벤토리를 커버리지 분모로</h4>
+    <p>관측한 구조 항목마다 "누가 봤나"를 대조하는 설계. 의무·영수증·대조표 같은 무거운 호스트 기계장치가 필요했다. 결정사항 §2.4의 최소 호스트 결정으로 버렸다.</p>
+  </article>
+</div>
+
+<h3 id="m01-status">현재 상태와 다음</h3>
+<ul>
+  <li><span class="status is-implemented">IMPLEMENTED</span> 전체 파일 인벤토리(<code>BINARY</code>·<code>OVERSIZE</code>), 저장소 지도 무결성 검사, Joern 투영과 도구 실패 → gap 분리.</li>
+  <li><span class="status is-implemented">IMPLEMENTED</span> 스냅샷 고정(단계 ③ 선행): 파일을 한 번만 읽어 고정하고, 심볼릭 링크·서브모듈·사라진 추적 파일은 읽지 않은 채 사유와 함께 기록하며, 디코드 불가 파일은 사유(<code>UNDECODABLE</code>)와 함께 서빙에서 뺀다. git 리비전과 작업 트리 변경 여부를 기록하고 Stage 1 인계에 리비전을 싣는다. <code>.git</code>이 있는데 파일 목록을 못 얻으면 조용히 디렉터리 순회로 바꾸지 않고 멈춘다.</li>
+  <li><span class="status is-partial">PARTIAL</span> 출처 태그: <code>generated</code>가 아직 붙지 않고 vendor 규칙이 좁다.</li>
+  <li><span class="status is-implemented">IMPLEMENTED</span> 디코드 규칙 하나: 파일 바이트를 글자와 줄로 바꾸는 규칙을 렌더러(<a href="module:08-budget-clean-room">08</a>의 읽기 뷰)와 인용 대조가 같이 쓰고, 파일 해시는 언제나 원래 바이트의 해시다. BOM 없는 UTF-8 파일의 렌더는 예전과 바이트까지 같고, BOM·UTF-16/32 파일은 새 규칙이 정의다.</li>
+  <li><span class="status is-specified">SPECIFIED</span> 구조적 표면 인벤토리(recon digest 재료), 파서 줄 대응표, 출처 태그 보강. 셋 다 구현 단위 S1의 Task S1-01이다. 정규식 바닥(<code>build_floor</code>)은 같은 S1에서 <a href="module:03-recon-coverage">03</a>이 지운다.</li>
+  <li><span class="status is-specified">SPECIFIED</span> 저장소 지도의 그래프 상태 칸(Joern 미요청·투영·gap 구분). S1의 런은 Joern을 부르지 않으므로 S1 밖이다.</li>
+</ul>
+<p class="note">Task 단위 계획은 <a href="repo:docs/design/01-intake-inventory.md#10-구현-단계">설계 문서 10절</a>, 남은 간극은 <a href="repo:docs/design/01-intake-inventory.md#3-현재-상태와-목표-간극">3절</a>에 있다.</p>

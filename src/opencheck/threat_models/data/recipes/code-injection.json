@@ -1,0 +1,12 @@
+{
+  "schema_version": "opencheck.threat-recipe.v1",
+  "kind": "sink",
+  "class": "code-injection",
+  "cwe": "CWE-94",
+  "languages": {
+    "javascript": {"source_idioms": ["req\\.body", "req\\.query", "req\\.params"], "sink_idioms": ["eval"], "sanitizers": [], "expected_sink": null}
+  },
+  "confirmed_meaning": "unobservable",
+  "oracle_mode": "marker_file",
+  "poc_template_ref": null
+}

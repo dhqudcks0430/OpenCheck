@@ -1,0 +1,16 @@
+Compiling /tmp/script.sc
+executing script
+SRCN|0|268
+FLOWHOP|command-injection|0|0|core/appHandler.js|38|req.body.address
+FLOWHOP|command-injection|0|1|core/appHandler.js|39|'ping -c 2 ' + req.body.address
+FLOWHOP|command-injection|0|2|core/appHandler.js|39|exec('ping -c 2 ' + req.body.address, function (err, stdout, stderr) {
+FLOWHOP|sql-injection|0|0|core/appHandler.js|9|req.body.login
+FLOWHOP|sql-injection|0|1|core/appHandler.js|11|query
+FLOWHOP|sql-injection|1|0|core/appHandler.js|9|req.body.login
+FLOWHOP|sql-injection|1|1|core/appHandler.js|11|query
+FLOWHOP|code-injection|0|0|core/appHandler.js|194|req.body.eqn
+FLOWHOP|code-injection|0|1|core/appHandler.js|-1|mathjs.eval(req.body.eqn)
+FLOWHOP|insecure-deserialization|0|0|core/appHandler.js|215|req.files.products
+FLOWHOP|insecure-deserialization|0|1|core/appHandler.js|218|serialize.unserialize(products)
+FLOWHOP|open-redirect|0|0|core/appHandler.js|186|req.query.url
+FLOWHOP|open-redirect|0|1|core/appHandler.js|188|res.redirect(req.query.url)

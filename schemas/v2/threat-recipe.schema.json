@@ -1,0 +1,153 @@
+{
+  "$defs": {
+    "RecipeLanguageEntryV1": {
+      "additionalProperties": false,
+      "description": "One (class, language) entry of a recipe.",
+      "properties": {
+        "expected_sink": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expected Sink"
+        },
+        "sanitizers": {
+          "items": {
+            "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,127}$",
+            "type": "string"
+          },
+          "maxItems": 32,
+          "title": "Sanitizers",
+          "type": "array"
+        },
+        "sink_idioms": {
+          "items": {
+            "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,127}$",
+            "type": "string"
+          },
+          "maxItems": 32,
+          "title": "Sink Idioms",
+          "type": "array"
+        },
+        "source_idioms": {
+          "items": {
+            "pattern": "^[\\x20\\x21\\x23-\\x3a\\x3c-\\x7e]{1,128}$",
+            "type": "string"
+          },
+          "maxItems": 32,
+          "title": "Source Idioms",
+          "type": "array"
+        },
+        "static_discovery": {
+          "default": true,
+          "title": "Static Discovery",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "source_idioms",
+        "sink_idioms",
+        "sanitizers"
+      ],
+      "title": "RecipeLanguageEntryV1",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Layer 1: per-class recipe (`recipes/<class>.json`).",
+  "properties": {
+    "class": {
+      "pattern": "^[a-z][a-z0-9-]{1,47}$",
+      "title": "Class",
+      "type": "string"
+    },
+    "confirmed_meaning": {
+      "enum": [
+        "tainted_reaches_sink",
+        "working_exploit",
+        "unobservable"
+      ],
+      "title": "Confirmed Meaning",
+      "type": "string"
+    },
+    "cwe": {
+      "anyOf": [
+        {
+          "pattern": "^CWE-[1-9][0-9]{0,5}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Cwe"
+    },
+    "kind": {
+      "enum": [
+        "sink",
+        "dispatch"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "languages": {
+      "maxProperties": 8,
+      "minProperties": 1,
+      "patternProperties": {
+        "^[a-z][a-z0-9_]{0,31}$": {
+          "$ref": "#/$defs/RecipeLanguageEntryV1"
+        }
+      },
+      "title": "Languages",
+      "type": "object"
+    },
+    "oracle_mode": {
+      "enum": [
+        "iast_sink",
+        "reflection",
+        "marker_file",
+        "oob_callback",
+        "timing"
+      ],
+      "title": "Oracle Mode",
+      "type": "string"
+    },
+    "poc_template_ref": {
+      "anyOf": [
+        {
+          "maxLength": 256,
+          "pattern": "^recipes/poc/[A-Za-z0-9_.-]+(/[A-Za-z0-9_.-]+)*$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Poc Template Ref"
+    },
+    "schema_version": {
+      "const": "opencheck.threat-recipe.v1",
+      "title": "Schema Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "kind",
+    "class",
+    "cwe",
+    "languages",
+    "confirmed_meaning",
+    "oracle_mode"
+  ],
+  "title": "ThreatRecipeV1",
+  "type": "object"
+}

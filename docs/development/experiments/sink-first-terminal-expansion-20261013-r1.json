@@ -1,0 +1,13 @@
+{
+  "baseline_input_seal_sha256": "sha256:4f3d763452239c30fe231160e65a64adeef909b606361a95bc1dbc2f3a5cf3e1",
+  "effort": "medium",
+  "experiment_path": "results/vulnpy/sink-first-terminal-expansion-20261013-r1",
+  "implementation_head": "0cfa50e5990666789c7008e1c66cb6eebcef75b2",
+  "input_seal_sha256": "sha256:a2d6076100a036a514221d3a613f080b571eaa66cd37050effd2535aaae0afbd",
+  "model": "gpt-6-luna",
+  "model_calls": 1,
+  "retries": 0,
+  "run_id": "sink-first-terminal-expansion-20261013-r1",
+  "state": "ANALYSIS_FAILED",
+  "version": "sink-first-terminal-expansion-registration-v1"
+}

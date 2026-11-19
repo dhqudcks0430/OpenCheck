@@ -1,0 +1,52 @@
+schema_version: opencheck.threat-model.v2
+# DRAFT 방법론 초안 — authz 담당 대표 클래스(IDOR / broken object-level authorization). missing_control, absence 기반.
+meta:
+  id: authz.idor
+  name: Broken Object-Level Authorization (IDOR)
+  cwe_ids: [CWE-639, CWE-285]
+  domain: authz
+  severity: high
+inert_legacy: {}
+languages:
+  python:
+    discovery:
+      missing_control:
+        protected_operations:                 # 사용자 제공 id로 객체에 접근하는 지점
+          - '\.objects\.(get|filter)\s*\(\s*(pk|id)\s*='
+          - '\bsession\.query\([^)]*\)\.get\s*\('
+          - '\bget_object_or_404\s*\('
+          - '\bopen\s*\(\s*[^)]*request'              # 경로 파라미터로 파일 접근
+        required_check:                        # **객체 수준** 인가만. 인증(login_required 등)은 여기 없음 — playbook 참조
+          - { node_kind: comparison, name: 'user|owner|account|customer', scope: dominates_op_with_denial }   # obj.owner == request.user + 거부 분기
+          - { node_kind: call, name: 'has_object_permission|is_owner|can_access', scope: result_enforced_denial }  # 반환값이 거부에 쓰임
+          - { node_kind: call, name: 'filter', scope: queryset_scoped_to_request_user }   # 조회가 request.user로 스코프
+        inspect_scope: [decorator, middleware, same_module, 'callers:2']
+        bypass_patterns:
+          - 'pk\s*=\s*request\.|id\s*=\s*request\.'    # 소유권 필터 없이 요청 id 직접 사용
+    reasoning_playbook: |
+      목표: 사용자 제공 식별자로 가져온 객체의 **노출(disclosure)·변경(mutation)**이, **그 노출/변경을 지배하며 거부를 강제하는 객체 수준 인가 검사 없이**
+      일어날 수 있는지 판단한다. absence(검사 부재) 주장.
+      앵커 주의(거짓 양성 방지): 보호 대상은 **조회(lookup) 자체가 아니라 그 뒤의 노출/변경**이다 —
+      `obj = get_object_or_404(id); deny_unless_owner(obj); return serialize(obj)`처럼 **lookup → 검사 → 사용** 순서는 정상이다(검사가 lookup을 지배하지 않아도 됨).
+      required_check는 객체가 **반환/직렬화/렌더되거나 update/delete/write 되는 지점**을 지배+거부강제해야 한다. 조회 locus는 "어떤 객체인가"를 특정하는 앵커일 뿐이다.
+      핵심 구분(흔한 치명적 오탐):
+        - **인증 ≠ 객체 인가.** `login_required`·`is_authenticated`·`permission_required`·`user_passes_test`는 "로그인했나/기능 권한 있나"만 본다.
+          인증된 사용자가 **남의 객체 id**로 접근하는 전형적 IDOR를 막지 못한다 → required_check로 **치지 않는다**(존재해도 안전 증거 아님).
+        - **지배 술어 ≠ 강제 가드.** `has_object_permission()`을 호출만 하고 **반환값을 무시**하거나, 엉뚱한 주체/객체를 비교하면 가드가 아니다.
+          required_check는 같은 주체·객체·행위에 대해 **거부 분기로 연산을 실제 차단**해야 한다(scope: dominates_op_with_denial / result_enforced_denial).
+      찾는 법:
+        1) protected_operation locus(요청 id → 객체 조회)를 잡는다.
+        2) inspect_scope 순서로 의존을 **실제 해소**: 라우트 데코레이터 → 미들웨어(등록 지점) → 같은 모듈 → 호출자 ≤2단계.
+        3) 그 범위에서 접근을 지배+거부강제하는 객체 수준 검사(소유권 비교, 객체 권한, request.user 스코프 queryset)가 하나도 없으면 후보.
+      무엇을 인용(must_cite): entry_locus, protected_op_locus, inspected_scope_proof(해소한 의존 목록 + 거기 객체 인가가 없었다는 증거).
+      등급: absence 기반 → **OBSERVED 불가·REJECT 불가·최대 INFERRED(MEDIUM)**.
+        - inspect_scope의 **모든** 적용 의존을 해소 + 거기 객체 인가 부재를 결정론 확인 → INFERRED.
+        - 하나라도 unresolved(미들웨어 못 읽음 등) → **AGENT_PROPOSED**. absent ≠ unread.
+      흔한 오탐(배제): 공개/전역 자원(소유자 개념 없음); 검사가 미들웨어·베이스뷰에 있고 해소하면 존재; queryset이 이미 request.user로 스코프됨(그 연산에 한해 안전).
+    claim_contract:
+      claim_kind: missing_control
+      must_cite: { missing_control: [entry_locus, protected_op_locus, inspected_scope_proof] }
+      entry: callable
+    grade_ceiling_by_claim:
+      missing_control: INFERRED
+    confirmation: null

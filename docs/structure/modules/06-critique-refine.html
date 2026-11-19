@@ -1,0 +1,695 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="dark" />
+<title>Critique와 Analysis 왕복 (L3) · OpenCheck 구조</title>
+<style>
+/*
+OpenCheck structure documentation: shared theme. Edit here, then rebuild.
+
+Style rules for every page:
+1. Diagrams first. A page opens with a diagram, not with prose.
+2. Short sentences only. One idea per card. Written for a reader outside the project.
+3. Every contract detail is a link to its design-document section. Do not copy fields, codes or limits.
+   Explain instead: what the module does, its algorithm, which experiment or decision led to the structure, and
+   which alternatives were rejected.
+4. Mark SPECIFIED (not implemented) parts clearly: dashed node, or <span class="flag-specified">SPECIFIED</span>.
+5. Korean text. English identifiers go in <code>.
+6. An experiment result is cited with a link to its unit or kill-test, naming the target and run; a dev-set number
+   is never presented as general performance.
+7. Status is never colour alone: the text label or the dash pattern carries it too.
+
+Fragment classes:
+- figure.diagram > svg.flow + figcaption. SVG shapes: rect.node with is-implemented, is-partial, is-specified,
+  is-external or is-excluded; rect.zone and text.zone-label for boundaries; path.edge with edge-dashed or edge-blocked;
+  text.t (title), text.t-sub (detail), text.t-code (identifier), text.t-note (edge label).
+- div.table-scroll > table.matrix. Cards: div.card-grid > article.card.
+- p.lede, p.note, span.flag-specified, span.status.is-implemented|is-partial|is-specified|is-excluded.
+*/
+
+:root {
+  color-scheme: dark;
+  --ink: #f5f3ed;
+  --muted: #b5b3ac;
+  --dim: #9a9892;
+  --page: #090a0b;
+  --panel: #111315;
+  --panel-raised: #17191c;
+  --line: #34373b;
+  --edge: #a8a69f;
+  --implemented: #9be477;
+  --partial: #f3c96b;
+  --specified: #8fb8ff;
+  --excluded: #ff8a80;
+  --link: #8fb8ff;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic",
+    "Noto Sans CJK KR", "Noto Sans KR", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--page);
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  color: var(--ink);
+  background: var(--page);
+  font-family: var(--sans);
+  line-height: 1.6;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.shell {
+  width: min(1200px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 32px 0 72px;
+}
+
+a {
+  color: var(--link);
+  text-underline-offset: 3px;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--specified);
+  outline-offset: 2px;
+}
+
+code {
+  font-family: var(--mono);
+  font-size: 0.9em;
+}
+
+h1 {
+  margin: 0 0 12px;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 680;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+
+h2 {
+  margin: 0;
+  font-size: clamp(1.5rem, 2.6vw, 2.2rem);
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+h3 {
+  margin: 36px 0 12px;
+  font-size: 1.1rem;
+  font-weight: 650;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--dim);
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.lede {
+  max-width: 76ch;
+  margin: 0 0 20px;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.note {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.page-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  justify-content: space-between;
+  margin-bottom: 32px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.9rem;
+}
+
+.overview {
+  margin-bottom: 56px;
+}
+
+.module {
+  margin-top: 64px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+}
+
+.page-nav + .module {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.module-head {
+  margin-bottom: 20px;
+}
+
+.module-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: center;
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.status {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  padding: 2px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.status::before {
+  width: 9px;
+  height: 9px;
+  border: 2px solid currentcolor;
+  border-radius: 50%;
+  content: "";
+}
+
+.status.is-implemented::before {
+  border-color: var(--implemented);
+  background: var(--implemented);
+}
+
+.status.is-partial::before {
+  border-color: var(--partial);
+  background: linear-gradient(90deg, var(--partial) 50%, transparent 50%);
+}
+
+.status.is-specified::before {
+  border: 2px dashed var(--specified);
+}
+
+.status.is-excluded::before {
+  border: 2px dotted var(--muted);
+}
+
+.module-design {
+  margin-top: 10px;
+}
+
+.design-doc {
+  display: inline-block;
+  padding: 4px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-weight: 700;
+}
+
+.flag-specified {
+  padding: 1px 6px;
+  border: 1px dashed var(--specified);
+  border-radius: 6px;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: 0;
+  padding: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  list-style: none;
+}
+
+.legend li {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.module-nav {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 8px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.module-nav a {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--ink);
+  background: var(--panel);
+  text-decoration: none;
+}
+
+.module-nav a:hover {
+  border-color: var(--dim);
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.card {
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+}
+
+.card h3,
+.card h4 {
+  margin: 0 0 6px;
+  font-size: 1rem;
+  font-weight: 650;
+}
+
+.card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.card.is-draft {
+  border-style: dashed;
+  border-color: var(--accent, #6b7cff);
+}
+
+.card.is-draft h3::after {
+  content: " · DRAFT";
+  font-weight: 500;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--accent, #6b7cff);
+}
+
+.diagram {
+  margin: 16px 0;
+  padding: 16px;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel);
+}
+
+.diagram figcaption {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+svg.flow {
+  display: block;
+  width: 100%;
+  min-width: 860px;
+  height: auto;
+}
+
+svg.flow a:focus-visible .node {
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+
+svg.flow a:hover .node {
+  fill: var(--line);
+}
+
+.svg-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.arrow-head {
+  fill: var(--edge);
+}
+
+.arrow-head-blocked {
+  fill: var(--excluded);
+}
+
+.node {
+  fill: var(--panel-raised);
+  stroke: var(--line);
+  stroke-width: 1.5;
+}
+
+.node.is-implemented {
+  stroke: var(--implemented);
+}
+
+.node.is-partial {
+  stroke: var(--partial);
+  stroke-dasharray: 12 3;
+}
+
+.node.is-specified {
+  stroke: var(--specified);
+  stroke-dasharray: 6 5;
+}
+
+.node.is-external {
+  fill: none;
+  stroke: var(--dim);
+}
+
+.node.is-excluded {
+  fill: none;
+  stroke: var(--excluded);
+  stroke-dasharray: 2 4;
+}
+
+.zone {
+  fill: none;
+  stroke: var(--line);
+  stroke-dasharray: 3 5;
+}
+
+.zone-label,
+.t-note {
+  fill: var(--muted);
+  font-family: var(--sans);
+  font-size: 13px;
+}
+
+.t {
+  fill: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.t-sub {
+  fill: var(--muted);
+  font-family: var(--sans);
+  font-size: 13px;
+}
+
+.t-code {
+  fill: var(--ink);
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+.edge {
+  fill: none;
+  stroke: var(--edge);
+  stroke-width: 1.5;
+  marker-end: url("#arrow");
+}
+
+.edge.edge-dashed {
+  stroke-dasharray: 6 5;
+}
+
+.edge.edge-blocked {
+  stroke: var(--excluded);
+  stroke-dasharray: 2 4;
+  marker-end: url("#arrow-blocked");
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+table.matrix {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+table.matrix th,
+table.matrix td {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+table.matrix thead th {
+  background: var(--panel-raised);
+  font-weight: 650;
+}
+
+table.matrix tbody th {
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.spec-links {
+  margin-top: 24px;
+}
+
+.spec-links h3 {
+  margin-top: 0;
+}
+
+.spec-links ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 4px 24px;
+  margin: 0;
+  padding: 0;
+  font-size: 0.9rem;
+  list-style: none;
+}
+
+.placeholder {
+  color: var(--muted);
+}
+
+@media print {
+  :root {
+    color-scheme: light;
+    --ink: #111;
+    --muted: #333;
+    --dim: #555;
+    --page: #fff;
+    --panel: #fff;
+    --panel-raised: #f4f4f2;
+    --line: #999;
+    --edge: #333;
+    --implemented: #1b6e2a;
+    --partial: #8a5a00;
+    --specified: #1f4fa3;
+    --excluded: #a3241b;
+    --link: #1f4fa3;
+  }
+
+  .shell {
+    width: 100%;
+    padding: 0;
+  }
+
+  .module {
+    break-before: page;
+  }
+
+  .diagram,
+  .card,
+  table.matrix tr {
+    break-inside: avoid;
+  }
+
+  svg.flow {
+    min-width: 0;
+  }
+
+  .page-nav,
+  .module-nav {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+</style>
+</head>
+<body>
+<svg class="svg-defs" aria-hidden="true" focusable="false"><defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="arrow-head" d="M0 0 L10 5 L0 10 z" /></marker>
+<marker id="arrow-blocked" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="arrow-head-blocked" d="M0 0 L10 5 L0 10 z" /></marker>
+</defs></svg>
+<div class="shell">
+<nav class="page-nav" aria-label="모듈 이동">
+<a href="../index.html">전체 구조</a>
+<a href="05-footprint-graph.html">이전: 족적·기억</a>
+<a href="07-orchestration.html">다음: 오케스트레이션</a>
+</nav>
+<section class="module" id="m06-critique-refine">
+<header class="module-head">
+<p class="eyebrow">Module 06</p>
+<h1>Critique와 Analysis 왕복 (L3)</h1>
+<p class="module-meta"><span class="status is-partial">PARTIAL</span> <span>단계 ③ 코드: READ SCOPE 묶음 Critique, 호스트 강등(_suppress_defect·normalize_critique), 루프 재개 REFINE. 목표: 후보마다 라운드를 넘어 이어지는 도구 세션, sink→source 역추적은 하네스 방법론, 판정 스키마·인용 검사는 세션 안 거부, REFINE answer/unresolved/concede와 UNANSWERED — S1-06</span></p>
+<p class="module-design"><a class="design-doc" href="../../design/06-critique-refine.md">상세 설계 문서 (06-critique-refine.md)</a></p>
+</header>
+<p class="lede">Critique가 후보마다 자기 세션에서 도구로 sink→source 역추적과 독립 반박을 하고, 반박은 반드시 코드를 인용한다. Analysis가 같은 세션에서 답하거나 반박을 인정하며, 처분은 Orchestration이 정한다.</p>
+<figure class="diagram">
+  <svg class="flow" viewBox="0 0 1160 380" role="img" aria-label="Critique가 후보당 하나인 세션에서 호스트 도구로 sink에서 source로 거꾸로 읽어 후보를 반증하고, Orchestration이 Analysis에 돌려보내면 같은 Analysis 세션이 답하거나 물러서며, 받아들인 답이 다음 Critique 라운드에 원문으로 가고, 처분은 Orchestration이 정하는 흐름">
+    <rect class="zone" x="8" y="16" width="1144" height="220" rx="12" />
+    <text class="zone-label" x="24" y="40">에이전트 판단 (Critique · Analysis · Orchestration)</text>
+    <rect class="node is-specified" x="24" y="60" width="230" height="84" rx="10" />
+    <text class="t" x="40" y="90">후보의 한 버전</text>
+    <text class="t-sub" x="40" y="114">주장 · source→sink 연결 · 관문 필드</text>
+    <text class="t-sub" x="40" y="134">(모두 검증할 주장)</text>
+    <rect class="node is-specified" x="300" y="60" width="270" height="84" rx="10" />
+    <text class="t" x="316" y="90">Critique 세션 (후보당 하나)</text>
+    <text class="t-sub" x="316" y="114">ls · grep · read · defs · refs</text>
+    <text class="t-sub" x="316" y="134">sink → source 역추적, 라운드를 넘어 이어짐</text>
+    <rect class="node is-specified" x="620" y="60" width="240" height="84" rx="10" />
+    <text class="t" x="636" y="90">판정 하나</text>
+    <text class="t-code" x="636" y="114">stand · weaken</text>
+    <text class="t-code" x="636" y="134">unresolved · suppress</text>
+    <rect class="node is-specified" x="900" y="60" width="236" height="84" rx="10" />
+    <text class="t" x="916" y="90">Orchestration</text>
+    <text class="t-sub" x="916" y="114">돌려보낼지, 처분할지</text>
+    <text class="t-sub" x="916" y="134">(module 07)</text>
+    <rect class="node is-specified" x="620" y="166" width="516" height="56" rx="10" />
+    <text class="t" x="636" y="190">같은 Analysis 세션의 REFINE 모드</text>
+    <text class="t-sub" x="636" y="210">답하거나(answer), 정할 수 없다고 남기거나(unresolved), 철회한다(concede)</text>
+    <path class="edge" d="M254 102 H296" />
+    <path class="edge" d="M570 102 H616" />
+    <path class="edge" d="M860 102 H896" />
+    <path class="edge edge-dashed" d="M1018 144 V162" />
+    <path class="edge edge-dashed" d="M620 194 C440 194 435 170 435 148" />
+    <text class="t-note" x="452" y="186">받아들인 답 원문이 다음 라운드로</text>
+
+    <rect class="zone" x="8" y="256" width="1144" height="112" rx="12" />
+    <text class="zone-label" x="24" y="280">호스트 (판단 없음)</text>
+    <rect class="node is-specified" x="24" y="296" width="350" height="58" rx="10" />
+    <text class="t" x="40" y="320">판정 스키마·참조 검사</text>
+    <text class="t-sub" x="40" y="342">어기면 같은 세션에 거부 한 줄, 판정은 고치지 않음</text>
+    <rect class="node is-implemented" x="400" y="296" width="350" height="58" rx="10" />
+    <text class="t" x="416" y="320">반증 인용 확인</text>
+    <text class="t-sub" x="416" y="342">이 세션에 보인 줄인가, 스냅샷과 같은가</text>
+    <rect class="node is-specified" x="776" y="296" width="360" height="58" rx="10" />
+    <text class="t" x="792" y="320">REFINE 답 검사</text>
+    <text class="t-sub" x="792" y="342">신원 6필드 불변(04), 답한 지점이 요청에 있는가</text>
+  </svg>
+  <figcaption>Critique는 후보를 쓰지 않은 검증자로서 코드로 반증하려 한다. 호스트는 판정의 모양과 인용만 보고, 후보를 죽이거나 판정을 바꾸지 않는다. 점선 테두리는 설계만 있는 목표 구조다.</figcaption>
+</figure>
+
+<h3>이 모듈이 하는 일</h3>
+<div class="card-grid">
+  <article class="card">
+    <h4>독립 반증</h4>
+    <p>Critique는 Analysis의 탐색 기록을 보지 않는다. 후보 버전의 주장·연결·인용을 "검증할 주장"으로 받고, 호스트 도구로 스냅샷 어디든 직접 읽는다. 후보 하나에 세션 하나가 라운드를 넘어 이어지므로, 이미 읽은 코드를 다시 읽지 않고 새 답만 확인한다. <a href="../../design/06-critique-refine.md#41-%EC%84%B8%EC%85%98%EA%B3%BC-%EC%9E%85%EB%A0%A5">세션과 입력</a></p>
+  </article>
+  <article class="card">
+    <h4>역추적은 Critique의 일</h4>
+    <p>sink가 해석하는 인자에서 출발해 값을 거꾸로 따라가고, 래퍼 본문을 열고, 저장소 읽기를 만나면 그 저장소의 쓰기를 찾아 건넌다. 그 경로는 한 사슬의 좌표와 결과 하나(REACHES = 주장을 뒷받침하는 경로를 세움, SAFE = 모든 실질적 대안을 깸, UNKNOWN = 뒷받침 경로를 못 세웠고 대안이 열림)로 판정에 남고, 처분된 버전의 값은 dev 채점의 순위 tier에만 쓰인다. 다른 진입점이나 형제 호출자의 통제는 그 주장의 맥락이지 약화가 아니다 — 예시가 형제 경로로 weaken을 가르치던 것을 독립 리뷰(gate 1, H5)가 짚어 고쳤다.</p>
+  </article>
+  <article class="card">
+    <h4>반박은 소스를 인용한다</h4>
+    <p>반증으로 쓴 줄은 이 Critique 세션에서 실제로 보인 줄이어야 하고 스냅샷과 같아야 한다. 판정 규칙은 넷뿐이다: 스키마(판정별 필수 필드 — weaken은 한계를 인용하고, suppress는 ALL이며 초점 결속 인용을 고른다), 참조, 인용 노출, 인용 일치(뒤의 둘은 반증이 있을 때만 — 반증 없는 stand가 거부되던 결함, gate 1 H10). 예시는 보인 증거만큼만 결론을 낸다: 외부 덮어쓰기가 열린 설정은 unresolved, 헬퍼 통제는 거부 술어와 분기와 반환 경로를 인용한다(H4). 어느 반증 줄이 초점의 대상에 묶이는지는 Critique가 고른다 — 처음 설계는 "초점 줄의 인용에 그 값 문자열이 들어 있음"을 요구했는데 맞는 반박을 거부해 버렸다. <a href="../../design/06-critique-refine.md#44-%ED%8C%90%EC%A0%95-%ED%98%95%EC%8B%9D-%EA%B7%9C%EC%B9%99%EA%B3%BC-%EA%B1%B0%EB%B6%80-%EC%BD%94%EB%93%9C">형식 규칙</a></p>
+  </article>
+  <article class="card">
+    <h4>답할 기회, 그리고 물러섬</h4>
+    <p>Orchestration이 돌려보내면 같은 Analysis 세션이 반박의 지점마다 답한다: 주장이 서면 새 버전으로 답하고(일부 지점은 받아들일 수 있다), 스냅샷으로 정할 수 없으면 그 의존을 이름 대어 미해결로 남기고, 반박 앞에서 주장이 서지 않으면 철회한다. 받아들인 답은 원문 그대로 다음 Critique 라운드에 간다. weaken은 검토 중인 주장 자체에 걸린 한계여야 한다: 예시는 /search의 hook이 q를 32자로 묶어 SQL 텍스트에 들어갈 값을 좁히는 경우이고, 익명 요청만 막는 인증 hook은 후보가 이미 도달을 열어 둔 주장을 바꾸지 않으므로 stand의 맥락으로 적는다 — 이전 예시는 그 인증 hook으로 weaken을 냈고, 답하는 쪽은 hook 하나로 접근 의존을 모두 지웠다(gate 1 r2 리뷰 H1). 통제를 근거로 쓸 때는 등록과 적용을 어디서 확인했는지 적고 남은 접근 의존을 이어 간다. 후보를 죽이는 처분은 Orchestration이 하고, 그 반박에 대한 철회 뒤에만 고른다는 것은 Orchestration 하네스의 규칙이다. <a href="../../design/06-critique-refine.md#46-refine-%EA%B5%90%ED%99%98-%EB%B0%B0%EC%84%A0">교환 배선</a></p>
+  </article>
+</div>
+
+<h3>알고리즘</h3>
+<ol>
+  <li><strong>[호스트]</strong> Orchestration이 후보의 한 버전을 Critique하라고 하면, 하네스·위협모델 기록·playbook 뒤에 그 버전을 데이터 절로 둔 접두부를 만들고, 후보의 세션(없으면 새로)에 라운드 알림을 붙인다. 위협모델 기록은 Analysis와 같은 것(배치 단위 표면 파일의 언어)이다 — focus가 다른 언어여도 Critique를 열지 못하는 일이 없고, Critique는 실제 focus를 도구로 읽는다(게이트 0 r2 리뷰 R2-H10).</li>
+  <li><strong>[에이전트]</strong> Critique가 활성 claim 유형에서 시작해 도구로 읽는다(설정 주장이면 실효 값과 우선순위, 불변식 주장이면 상태 전이 — 역추적은 값 흐름 주장의 방법이다). SQL이라면 초점 줄의 <code>execute</code>가 해석하는 인자(SQL 텍스트)와 바인딩 인자를 가르고, 그 값을 거꾸로 따라가며 래퍼와 저장소 쓰기 쪽을 연다. 경로 위에서 실제로 쓰이는 값에 걸린 가장 강한 통제를 찾는다. 역추적 결과는 근거로 정한다: 경로를 세웠으면 <code>REACHES</code>, 읽은 증거가 모든 실질적 대안을 막으면 <code>SAFE</code>, 실질적 경로나 의존이 남으면 <code>UNKNOWN</code>. 언제 판정을 낼지는 Critique가 정하고, 턴 한도는 없으며 비용 한도는 런 토큰 상한 하나다.</li>
+  <li><strong>[에이전트]</strong> 반박 패턴(경로 위 통제, 공격자 제어 아님, 타입 제약, 도달 불가, 프레임워크 자동 처리, 잘못된 sink 의미)을 시도하고 판정 하나를 낸다.</li>
+  <li><strong>[호스트]</strong> 판정의 모양·참조·인용을 검사한다. 어기면 판정을 바꾸지 않고 코드와 함께 같은 세션에 돌려주고, Critique가 고치거나 판정을 바꿔 다시 낸다. 세션이 판정 없이 끝나면(LLM 실패, 맥락 넘침) 그 라운드는 <code>failed</code>로 기록된다 — 반박·반증·역추적이 없는 비-taint <code>stand</code>는 정상 판정이고 <code>failed</code>와 섞이지 않는다.</li>
+  <li><strong>[에이전트]</strong> Orchestration(<a href="07-orchestration.html">07</a>)이 다음을 정한다: Analysis에 돌려보내기, 처분, 다른 후보.</li>
+  <li><strong>[에이전트]</strong> 돌려보내면 그 후보를 낸 Analysis 세션(<a href="04-analysis-agent.html">04</a>)이 판정과 지점 목록을 데이터로 읽고, 더 읽은 뒤 신원을 지킨 새 버전으로 답하거나 물러선다.</li>
+  <li><strong>[호스트]</strong> 답의 형식·인용·신원(04)과 지점 소속(이 모듈)을 검사하고, 결과 넷(REFINED·UNRESOLVED·CONCEDED·UNANSWERED) 중 하나와 받아들인 답 원문을 런 기록에 남긴다. 다음 Critique 라운드의 알림에 그 원문이 실린다.</li>
+</ol>
+
+<h3>왜 이 구조인가</h3>
+<div class="table-scroll">
+  <table class="matrix">
+    <thead><tr><th>선택</th><th>근거</th><th>보인 것</th></tr></thead>
+    <tbody>
+      <tr><th>역추적은 Critique, 도구는 자유</th><td><a href="../../OpenCheck_OSS_%EB%B6%84%EC%84%9D_%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8_%EA%B2%B0%EC%A0%95%EC%82%AC%ED%95%AD.md#24-%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8%EA%B0%80-%ED%83%90%EC%83%89%ED%8C%90%EB%8B%A8%EC%B2%98%EB%B6%84%EC%9D%84-%EC%A0%95%ED%95%98%EA%B3%A0-%EC%BD%94%EB%93%9C%EB%8A%94-%ED%98%95%EC%8B%9D%EB%A7%8C-%EB%B3%B8%EB%8B%A4-%EC%86%8C%EC%9C%A0%EC%9E%90-%EA%B2%B0%EC%A0%95-2026-11-19">결정사항 §2.4</a> (소유자 결정)</td><td>역추적은 호스트가 강제하는 별도 턴이 아니라 Critique의 방법론에 둔다. Critique의 탐색은 도구로 자유이고, 실행(재현)은 Stage 2에서만 한다.</td></tr>
+      <tr><th>호스트는 형식만, 최소로</th><td><a href="../../OpenCheck_OSS_%EB%B6%84%EC%84%9D_%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8_%EA%B2%B0%EC%A0%95%EC%82%AC%ED%95%AD.md#24-%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8%EA%B0%80-%ED%83%90%EC%83%89%ED%8C%90%EB%8B%A8%EC%B2%98%EB%B6%84%EC%9D%84-%EC%A0%95%ED%95%98%EA%B3%A0-%EC%BD%94%EB%93%9C%EB%8A%94-%ED%98%95%EC%8B%9D%EB%A7%8C-%EB%B3%B8%EB%8B%A4-%EC%86%8C%EC%9C%A0%EC%9E%90-%EA%B2%B0%EC%A0%95-2026-11-19">결정사항 §2.4</a> "호스트는 최소로 둔다"</td><td>신뢰도는 하네스로 올린다. 이 모듈의 코드는 접두부·알림 조립, 판정의 스키마·참조·인용 검사, REFINE 지점 검사만 남긴다.</td></tr>
+      <tr><th>역추적은 강등 재료, 삭제 근거 아님</th><td>kill-test 2a <a href="../../design/prototypes/backtrace_precision_killtest.py">prototype</a>, 2c <a href="../../design/prototypes/backtrace_2c_corpus.py">corpus</a></td><td>2a(결정론 모델): 삭제는 recall을 1−f로 깎고 강등은 같은 precision 이득에 recall 손실이 없다. 2c(교차 파일·래퍼·저장형 14건, gpt-5.6-luna, 중립 프롬프트): s≈0.71, 진짜를 지운 것 0/7. 표본이 작아 역추적만으로 suppress하지 않는다.</td></tr>
+      <tr><th>kill은 접지된 결정적 반박만</th><td><a href="../../development/experiments/units/EXP-0021-rpb-dev-detect-given-read.md">EXP-0021</a></td><td>정적 발굴은 흐름형 9쌍 중 3쌍에서 수정본도 똑같이 짚었다. 정적 단계는 진짜와 고친 코드를 잘 못 가르므로, 애매할 때 죽이면 Stage 2가 되돌릴 수 없는 TP를 잃는다.</td></tr>
+      <tr><th>Critique 실패 = 보존</th><td><a href="../../../PITFALLS.md#%EC%B8%A1%EC%A0%95-measurement">PITFALLS 측정-2</a></td><td>무응답·파싱 실패를 기각에 섞으면 precision이 부풀었다.</td></tr>
+      <tr><th>결정론 기각기를 두지 않음</th><td><a href="../../development/experiments/units/EXP-0014-benchmarkpython-egv-dev.md">EXP-0014</a>, <a href="../../../PITFALLS.md#%EC%97%AD%ED%95%A0%EB%B6%84%ED%95%A0">PITFALLS 역할분할-5</a></td><td>그래프 witness를 판정에 더해도 precision 변화 +0.010 [−0.073, 0.091]. 판단은 에이전트, FP 확정은 동적 실험의 몫이다.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h3>버린 대안</h3>
+<div class="card-grid">
+  <article class="card">
+    <h4>호스트가 판정을 낮추기</h4>
+    <p>구조 결속을 못 넘은 suppress를 호스트가 조용히 unresolved로 바꾸고, 반증 접지 결과로 판정을 다시 썼다. 판정의 주인이 코드가 된다. 같은 뜻의 규칙을 판정의 형식으로 두고 돌려준다.</p>
+  </article>
+  <article class="card">
+    <h4>호스트가 고른 읽기 범위</h4>
+    <p>후보의 진입·초점·인용 파일만 보여 줬다. 통제는 다른 파일(래퍼, 미들웨어, 설정)에 있는 일이 흔해서 "범위 밖이라 모름"이 생겼다.</p>
+  </article>
+  <article class="card">
+    <h4>무거운 호스트 설계</h4>
+    <p>REFINE trigger와 허용 종류, 연결 엣지 불변 검사, 세션 허용 턴·연장·일시 정지, Critique 작업 그래프, 알림 크기 상한과 접기, 결과 왕복 검사를 두는 설계가 있었다. 결정사항 §2.4 "호스트는 최소로"에 따라 버렸다: 판단을 돕지 않는 기계장치가 하네스가 할 일을 코드로 옮기고 있었다.</p>
+  </article>
+  <article class="card">
+    <h4>Analysis 안의 역추적 턴, suppress = 즉시 kill</h4>
+    <p>호스트가 EMIT 직후 역추적 턴을 강제했지만 판정이 Critique에 닿지 않았다. suppress를 곧바로 kill하면 Analysis가 답할 기회가 없다 — 결정사항은 Analysis가 반박을 더 반박할 수 없다고 판단할 때 멈추라고 정했다.</p>
+  </article>
+</div>
+
+<h3>현재 상태와 다음</h3>
+<p><span class="status is-partial">PARTIAL</span> 지금 코드(단계 ③)는 Critique가 후보 파일만 렌더한 범위를 한 번에 보고, suppress 결속 규칙을 어기면 호스트가 unresolved로 낮추며, REFINE은 후보를 낸 탐색 루프 상태를 다시 연다(<code>agents/critique.py</code>, <code>agents/refine.py</code>). 역추적은 아직 Analysis 루프 안의 호스트 강제 턴이다.</p>
+<p>목표는 <a href="../../OpenCheck_OSS_%EB%B6%84%EC%84%9D_%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8_%EA%B2%B0%EC%A0%95%EC%82%AC%ED%95%AD.md#24-%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8%EA%B0%80-%ED%83%90%EC%83%89%ED%8C%90%EB%8B%A8%EC%B2%98%EB%B6%84%EC%9D%84-%EC%A0%95%ED%95%98%EA%B3%A0-%EC%BD%94%EB%93%9C%EB%8A%94-%ED%98%95%EC%8B%9D%EB%A7%8C-%EB%B3%B8%EB%8B%A4-%EC%86%8C%EC%9C%A0%EC%9E%90-%EA%B2%B0%EC%A0%95-2026-11-19">결정사항 §2.4</a>를 따른 위 구조다: 세션 실행기 위의 Critique 세션, Critique 소유의 역추적, 세션 안 형식 거부, 같은 Analysis 세션의 답과 물러섬. 구현 단위 S1의 Task S1-06이 두 파일을 다시 쓰고 옛 경로를 같은 변경에서 지운다(<a href="../../design/06-critique-refine.md#10-%EA%B5%AC%ED%98%84-%EB%8B%A8%EA%B3%84">구현 단계</a>, 결정 근거는 <a href="../../design/06-critique-refine.md#12-%EA%B2%B0%EC%A0%95-%EA%B8%B0%EB%A1%9D">결정 기록</a>).</p>
+<p class="note">Critique 역추적의 실제 특이도와 왕복이 Stage 2 전달 수·recall을 어떻게 바꾸는지는 아직 측정하지 않았다. 측정은 사전등록한 dev 실험으로 한다.</p>
+<nav class="spec-links" aria-label="상세 설계 링크">
+<h3>상세 설계</h3>
+<ul>
+<li><a class="design-doc" href="../../design/06-critique-refine.md">상세 설계 문서 (06-critique-refine.md)</a></li>
+
+</ul>
+</nav>
+</section>
+</div>
+</body>
+</html>

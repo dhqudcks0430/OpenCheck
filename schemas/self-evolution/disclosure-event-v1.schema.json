@@ -1,0 +1,63 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "actor_role": {
+      "maxLength": 256,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@+-]*$",
+      "title": "Actor Role",
+      "type": "string"
+    },
+    "commit": {
+      "pattern": "^[0-9a-f]{7,64}$",
+      "title": "Commit",
+      "type": "string"
+    },
+    "event": {
+      "enum": [
+        "CORPUS_ACCESSED",
+        "LABELS_ACCESSED",
+        "RUN_STARTED",
+        "RESULTS_DISCLOSED"
+      ],
+      "title": "Event",
+      "type": "string"
+    },
+    "purpose": {
+      "maxLength": 512,
+      "minLength": 1,
+      "title": "Purpose",
+      "type": "string"
+    },
+    "run_id": {
+      "anyOf": [
+        {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@+-]*$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Run Id"
+    },
+    "seq": {
+      "maximum": 1000000,
+      "minimum": 1,
+      "title": "Seq",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "seq",
+    "event",
+    "actor_role",
+    "run_id",
+    "commit",
+    "purpose"
+  ],
+  "title": "DisclosureEventV1",
+  "type": "object"
+}

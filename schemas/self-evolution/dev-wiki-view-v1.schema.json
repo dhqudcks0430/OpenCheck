@@ -1,0 +1,152 @@
+{
+  "$defs": {
+    "PitfallViewItemV1": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "section": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Section",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "section",
+        "text"
+      ],
+      "title": "PitfallViewItemV1",
+      "type": "object"
+    },
+    "RecipeViewItemV1": {
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "vuln_class": {
+          "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$",
+          "title": "Vuln Class",
+          "type": "string"
+        }
+      },
+      "required": [
+        "vuln_class",
+        "text"
+      ],
+      "title": "RecipeViewItemV1",
+      "type": "object"
+    },
+    "RegistryViewItemV1": {
+      "additionalProperties": false,
+      "properties": {
+        "changed_vars": {
+          "items": {
+            "maxLength": 256,
+            "type": "string"
+          },
+          "maxItems": 64,
+          "title": "Changed Vars",
+          "type": "array"
+        },
+        "id": {
+          "pattern": "^EXP-[0-9]{4}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "lessons": {
+          "items": {
+            "maxLength": 1024,
+            "type": "string"
+          },
+          "maxItems": 64,
+          "title": "Lessons",
+          "type": "array"
+        },
+        "status": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@+-]*$",
+          "title": "Status",
+          "type": "string"
+        },
+        "verdict": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@+-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Verdict"
+        }
+      },
+      "required": [
+        "id",
+        "status",
+        "changed_vars",
+        "verdict",
+        "lessons"
+      ],
+      "title": "RegistryViewItemV1",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "pitfalls": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/PitfallViewItemV1"
+      },
+      "maxItems": 512,
+      "title": "Pitfalls",
+      "type": "array"
+    },
+    "recipes": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/RecipeViewItemV1"
+      },
+      "maxItems": 64,
+      "title": "Recipes",
+      "type": "array"
+    },
+    "registry": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/RegistryViewItemV1"
+      },
+      "maxItems": 1024,
+      "title": "Registry",
+      "type": "array"
+    },
+    "version": {
+      "const": "dev-wiki-view-v1",
+      "default": "dev-wiki-view-v1",
+      "title": "Version",
+      "type": "string"
+    }
+  },
+  "title": "DevWikiViewV1",
+  "type": "object"
+}

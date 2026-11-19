@@ -1,0 +1,16 @@
+{
+  "schema_version": "opencheck.threat-target-policy.v1",
+  "name": "dvna-baseline",
+  "enabled_classes": [
+    "command-injection",
+    "sql-injection",
+    "code-injection",
+    "dynamic-dispatch"
+  ],
+  "overrides": {
+    "javascript": {
+      "extra_sources": [],
+      "extra_sink_idioms": {}
+    }
+  }
+}

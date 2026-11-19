@@ -1,0 +1,13 @@
+{
+  "schema_version": "opencheck.threat-recipe.v1",
+  "kind": "sink",
+  "class": "sql-injection",
+  "cwe": "CWE-89",
+  "languages": {
+    "javascript": {"source_idioms": ["req\\.body", "req\\.query", "req\\.params"], "sink_idioms": ["query"], "sanitizers": [], "expected_sink": null},
+    "python": {"static_discovery": false, "source_idioms": [], "sink_idioms": [], "sanitizers": [], "expected_sink": "sqlite3.Cursor"}
+  },
+  "confirmed_meaning": "tainted_reaches_sink",
+  "oracle_mode": "iast_sink",
+  "poc_template_ref": null
+}

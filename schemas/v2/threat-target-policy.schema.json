@@ -1,0 +1,76 @@
+{
+  "$defs": {
+    "TargetLanguageOverrideV1": {
+      "additionalProperties": false,
+      "properties": {
+        "extra_sink_idioms": {
+          "maxProperties": 64,
+          "patternProperties": {
+            "^[a-z][a-z0-9-]{1,47}$": {
+              "items": {
+                "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,127}$",
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "title": "Extra Sink Idioms",
+          "type": "object"
+        },
+        "extra_sources": {
+          "default": [],
+          "items": {
+            "pattern": "^[\\x20\\x21\\x23-\\x3a\\x3c-\\x7e]{1,128}$",
+            "type": "string"
+          },
+          "maxItems": 32,
+          "title": "Extra Sources",
+          "type": "array"
+        }
+      },
+      "title": "TargetLanguageOverrideV1",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Layer 2: per-target policy (`policies/<name>.json`) — scope and widening overrides only.",
+  "properties": {
+    "enabled_classes": {
+      "items": {
+        "pattern": "^[a-z][a-z0-9-]{1,47}$",
+        "type": "string"
+      },
+      "maxItems": 64,
+      "minItems": 1,
+      "title": "Enabled Classes",
+      "type": "array"
+    },
+    "name": {
+      "pattern": "^[a-z][a-z0-9-]{1,63}$",
+      "title": "Name",
+      "type": "string"
+    },
+    "overrides": {
+      "maxProperties": 8,
+      "patternProperties": {
+        "^[a-z][a-z0-9_]{0,31}$": {
+          "$ref": "#/$defs/TargetLanguageOverrideV1"
+        }
+      },
+      "title": "Overrides",
+      "type": "object"
+    },
+    "schema_version": {
+      "const": "opencheck.threat-target-policy.v1",
+      "title": "Schema Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "name",
+    "enabled_classes"
+  ],
+  "title": "ThreatTargetPolicyV1",
+  "type": "object"
+}

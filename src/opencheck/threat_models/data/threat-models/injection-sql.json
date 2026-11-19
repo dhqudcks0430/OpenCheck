@@ -1,0 +1,72 @@
+{
+  "schema_version": "opencheck.threat-model.v2",
+  "meta": {
+    "id": "injection.sql",
+    "name": "SQL Injection",
+    "cwe_ids": ["CWE-89"],
+    "domain": "injection",
+    "severity": "high"
+  },
+  "inert_legacy": {
+    "javascript": {
+      "kind": "sink",
+      "static_discovery": true,
+      "confirmed_meaning": "tainted_reaches_sink",
+      "oracle_mode": "iast_sink",
+      "poc_template_ref": null,
+      "expected_sink": null,
+      "source_idioms": ["req\\.body", "req\\.query", "req\\.params"],
+      "sink_idioms": ["query"],
+      "sanitizers": []
+    },
+    "python": {
+      "kind": "sink",
+      "static_discovery": false,
+      "confirmed_meaning": "tainted_reaches_sink",
+      "oracle_mode": "iast_sink",
+      "poc_template_ref": null,
+      "expected_sink": "sqlite3.Cursor",
+      "source_idioms": [],
+      "sink_idioms": [],
+      "sanitizers": []
+    }
+  },
+  "languages": {
+    "python": {
+      "discovery": {
+        "taint": {
+          "source_idioms": [
+            "request\\.(GET|POST|args|form|values|json|data|cookies|headers|files)\\b",
+            "\\brequest\\.query_params\\b",
+            "\\b(Query|Path|Body|Form|Header)\\s*\\(",
+            "\\bflask\\.request\\b",
+            "\\bsys\\.argv\\b",
+            "\\binput\\s*\\("
+          ],
+          "sink_idioms": [
+            "\\bcursor\\.execute(many)?\\s*\\(",
+            "\\b(connection|conn|engine|session)\\.execute\\s*\\(",
+            "\\.raw\\s*\\(",
+            "\\bRawSQL\\s*\\(",
+            "\\.extra\\s*\\(",
+            "\\bsqlalchemy\\b.*\\btext\\s*\\(",
+            "\\bexecutescript\\s*\\("
+          ],
+          "sanitizers": [
+            "\\bint\\s*\\(",
+            "\\b(sqlalchemy\\.)?bindparam\\s*\\(",
+            "\\bparams\\s*="
+          ]
+        }
+      },
+      "reasoning_playbook": "Goal: user-controlled input (source) concatenated into a SQL string body reaching an execute-class sink (presence). Find: grab a tainted value via a source idiom, follow the taint path to the sink's SQL-bearing argument; every step is recorded as an llm_inferred edge, including a hop inferred across dynamic dispatch or an ORM wrapper. Sink-locus rule (the SQL channel differs per sink, no blanket first-argument): execute/executemany/connection.execute = arg0; Model.objects.raw and RawSQL = arg0; .extra = where/select keyword args; text() is construction only and must reach an execute consumer. Cite: entry_locus (tainted entry), sink_locus (execution point and tainted SQL argument), flow_support (the path). Grade: at most INFERRED (all edges are llm_inferred); AGENT_PROPOSED when the path is not substantiated end to end. False positives to exclude: parameterized queries (value passed as a bound parameter, not string-concatenated) are not vulnerable; ORM safe methods have no source->sink path; construction without execution is not a sink. Do not assert safety when no path is found.",
+      "claim_contract": {
+        "claim_kind": "taint_flow",
+        "must_cite": {"taint_flow": ["entry_locus", "sink_locus", "flow_support"]},
+        "entry": "callable"
+      },
+      "grade_ceiling_by_claim": {"taint_flow": "INFERRED"},
+      "confirmation": null
+    }
+  }
+}

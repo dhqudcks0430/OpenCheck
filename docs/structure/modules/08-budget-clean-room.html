@@ -1,0 +1,744 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="dark" />
+<title>호스트 읽기 도구·세션 러너·런 상한·클린룸 · OpenCheck 구조</title>
+<style>
+/*
+OpenCheck structure documentation: shared theme. Edit here, then rebuild.
+
+Style rules for every page:
+1. Diagrams first. A page opens with a diagram, not with prose.
+2. Short sentences only. One idea per card. Written for a reader outside the project.
+3. Every contract detail is a link to its design-document section. Do not copy fields, codes or limits.
+   Explain instead: what the module does, its algorithm, which experiment or decision led to the structure, and
+   which alternatives were rejected.
+4. Mark SPECIFIED (not implemented) parts clearly: dashed node, or <span class="flag-specified">SPECIFIED</span>.
+5. Korean text. English identifiers go in <code>.
+6. An experiment result is cited with a link to its unit or kill-test, naming the target and run; a dev-set number
+   is never presented as general performance.
+7. Status is never colour alone: the text label or the dash pattern carries it too.
+
+Fragment classes:
+- figure.diagram > svg.flow + figcaption. SVG shapes: rect.node with is-implemented, is-partial, is-specified,
+  is-external or is-excluded; rect.zone and text.zone-label for boundaries; path.edge with edge-dashed or edge-blocked;
+  text.t (title), text.t-sub (detail), text.t-code (identifier), text.t-note (edge label).
+- div.table-scroll > table.matrix. Cards: div.card-grid > article.card.
+- p.lede, p.note, span.flag-specified, span.status.is-implemented|is-partial|is-specified|is-excluded.
+*/
+
+:root {
+  color-scheme: dark;
+  --ink: #f5f3ed;
+  --muted: #b5b3ac;
+  --dim: #9a9892;
+  --page: #090a0b;
+  --panel: #111315;
+  --panel-raised: #17191c;
+  --line: #34373b;
+  --edge: #a8a69f;
+  --implemented: #9be477;
+  --partial: #f3c96b;
+  --specified: #8fb8ff;
+  --excluded: #ff8a80;
+  --link: #8fb8ff;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic",
+    "Noto Sans CJK KR", "Noto Sans KR", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--page);
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  color: var(--ink);
+  background: var(--page);
+  font-family: var(--sans);
+  line-height: 1.6;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.shell {
+  width: min(1200px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 32px 0 72px;
+}
+
+a {
+  color: var(--link);
+  text-underline-offset: 3px;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--specified);
+  outline-offset: 2px;
+}
+
+code {
+  font-family: var(--mono);
+  font-size: 0.9em;
+}
+
+h1 {
+  margin: 0 0 12px;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 680;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+
+h2 {
+  margin: 0;
+  font-size: clamp(1.5rem, 2.6vw, 2.2rem);
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+h3 {
+  margin: 36px 0 12px;
+  font-size: 1.1rem;
+  font-weight: 650;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--dim);
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.lede {
+  max-width: 76ch;
+  margin: 0 0 20px;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.note {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.page-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  justify-content: space-between;
+  margin-bottom: 32px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.9rem;
+}
+
+.overview {
+  margin-bottom: 56px;
+}
+
+.module {
+  margin-top: 64px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+}
+
+.page-nav + .module {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.module-head {
+  margin-bottom: 20px;
+}
+
+.module-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: center;
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.status {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  padding: 2px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.status::before {
+  width: 9px;
+  height: 9px;
+  border: 2px solid currentcolor;
+  border-radius: 50%;
+  content: "";
+}
+
+.status.is-implemented::before {
+  border-color: var(--implemented);
+  background: var(--implemented);
+}
+
+.status.is-partial::before {
+  border-color: var(--partial);
+  background: linear-gradient(90deg, var(--partial) 50%, transparent 50%);
+}
+
+.status.is-specified::before {
+  border: 2px dashed var(--specified);
+}
+
+.status.is-excluded::before {
+  border: 2px dotted var(--muted);
+}
+
+.module-design {
+  margin-top: 10px;
+}
+
+.design-doc {
+  display: inline-block;
+  padding: 4px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-weight: 700;
+}
+
+.flag-specified {
+  padding: 1px 6px;
+  border: 1px dashed var(--specified);
+  border-radius: 6px;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: 0;
+  padding: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  list-style: none;
+}
+
+.legend li {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.module-nav {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 8px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.module-nav a {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--ink);
+  background: var(--panel);
+  text-decoration: none;
+}
+
+.module-nav a:hover {
+  border-color: var(--dim);
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.card {
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+}
+
+.card h3,
+.card h4 {
+  margin: 0 0 6px;
+  font-size: 1rem;
+  font-weight: 650;
+}
+
+.card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.card.is-draft {
+  border-style: dashed;
+  border-color: var(--accent, #6b7cff);
+}
+
+.card.is-draft h3::after {
+  content: " · DRAFT";
+  font-weight: 500;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--accent, #6b7cff);
+}
+
+.diagram {
+  margin: 16px 0;
+  padding: 16px;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel);
+}
+
+.diagram figcaption {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+svg.flow {
+  display: block;
+  width: 100%;
+  min-width: 860px;
+  height: auto;
+}
+
+svg.flow a:focus-visible .node {
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+
+svg.flow a:hover .node {
+  fill: var(--line);
+}
+
+.svg-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.arrow-head {
+  fill: var(--edge);
+}
+
+.arrow-head-blocked {
+  fill: var(--excluded);
+}
+
+.node {
+  fill: var(--panel-raised);
+  stroke: var(--line);
+  stroke-width: 1.5;
+}
+
+.node.is-implemented {
+  stroke: var(--implemented);
+}
+
+.node.is-partial {
+  stroke: var(--partial);
+  stroke-dasharray: 12 3;
+}
+
+.node.is-specified {
+  stroke: var(--specified);
+  stroke-dasharray: 6 5;
+}
+
+.node.is-external {
+  fill: none;
+  stroke: var(--dim);
+}
+
+.node.is-excluded {
+  fill: none;
+  stroke: var(--excluded);
+  stroke-dasharray: 2 4;
+}
+
+.zone {
+  fill: none;
+  stroke: var(--line);
+  stroke-dasharray: 3 5;
+}
+
+.zone-label,
+.t-note {
+  fill: var(--muted);
+  font-family: var(--sans);
+  font-size: 13px;
+}
+
+.t {
+  fill: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.t-sub {
+  fill: var(--muted);
+  font-family: var(--sans);
+  font-size: 13px;
+}
+
+.t-code {
+  fill: var(--ink);
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+.edge {
+  fill: none;
+  stroke: var(--edge);
+  stroke-width: 1.5;
+  marker-end: url("#arrow");
+}
+
+.edge.edge-dashed {
+  stroke-dasharray: 6 5;
+}
+
+.edge.edge-blocked {
+  stroke: var(--excluded);
+  stroke-dasharray: 2 4;
+  marker-end: url("#arrow-blocked");
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+table.matrix {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+table.matrix th,
+table.matrix td {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+table.matrix thead th {
+  background: var(--panel-raised);
+  font-weight: 650;
+}
+
+table.matrix tbody th {
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.spec-links {
+  margin-top: 24px;
+}
+
+.spec-links h3 {
+  margin-top: 0;
+}
+
+.spec-links ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 4px 24px;
+  margin: 0;
+  padding: 0;
+  font-size: 0.9rem;
+  list-style: none;
+}
+
+.placeholder {
+  color: var(--muted);
+}
+
+@media print {
+  :root {
+    color-scheme: light;
+    --ink: #111;
+    --muted: #333;
+    --dim: #555;
+    --page: #fff;
+    --panel: #fff;
+    --panel-raised: #f4f4f2;
+    --line: #999;
+    --edge: #333;
+    --implemented: #1b6e2a;
+    --partial: #8a5a00;
+    --specified: #1f4fa3;
+    --excluded: #a3241b;
+    --link: #1f4fa3;
+  }
+
+  .shell {
+    width: 100%;
+    padding: 0;
+  }
+
+  .module {
+    break-before: page;
+  }
+
+  .diagram,
+  .card,
+  table.matrix tr {
+    break-inside: avoid;
+  }
+
+  svg.flow {
+    min-width: 0;
+  }
+
+  .page-nav,
+  .module-nav {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+</style>
+</head>
+<body>
+<svg class="svg-defs" aria-hidden="true" focusable="false"><defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="arrow-head" d="M0 0 L10 5 L0 10 z" /></marker>
+<marker id="arrow-blocked" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="arrow-head-blocked" d="M0 0 L10 5 L0 10 z" /></marker>
+</defs></svg>
+<div class="shell">
+<nav class="page-nav" aria-label="모듈 이동">
+<a href="../index.html">전체 구조</a>
+<a href="07-orchestration.html">이전: 오케스트레이션</a>
+<a href="09-scoring-experiments.html">다음: 채점·실험</a>
+</nav>
+<section class="module" id="m08-budget-clean-room">
+<header class="module-head">
+<p class="eyebrow">Module 08</p>
+<h1>호스트 읽기 도구·세션 러너·런 상한·클린룸</h1>
+<p class="module-meta"><span class="status is-partial">PARTIAL</span> <span>strict_room 클린룸·경계 신호·과금 읽기 뷰(호스트 창 렌더, 런 전체 노출) 구현. 목표: 도구 다섯 개와 lookup 형식, defs 좌표 변환(M4), 세션별 노출(S1-08a), run_session과 호출 전 추정의 런 상한(예약·적합 증명 없음, S1-08b). strict_room.py는 바뀌지 않음</span></p>
+<p class="module-design"><a class="design-doc" href="../../design/08-budget-clean-room.md">상세 설계 문서 (08-budget-clean-room.md)</a></p>
+</header>
+<p class="lede">고정 스냅샷 위의 호스트 도구(ls·grep·read·defs·refs)가 에이전트 요청을 클린룸 밖에서 실행하고, 실제로 보낸 줄만 세션별 장부에 적는다. 세션 러너가 호출·도구 실행·누적·최종 응답 형식 검사를 한 경로로 하고, 모든 호출은 strict_room 클린룸, 런 토큰 상한 하나가 비용 안전장치다.</p>
+<figure class="diagram">
+  <svg class="flow" viewBox="0 0 1160 380" role="img" aria-label="에이전트가 보통 응답으로 읽기 요청을 내면 세션 러너가 클린룸 밖에서 고정 스냅샷에 실행해 결과를 세션에 쌓고, 다음 호출로 보낼 때 그 줄을 세션별 장부에 적고, 클린룸에서 다시 부르는 구조. 런 상한은 호출 전 추정으로 다음 호출만 막는다">
+    <rect class="zone" x="8" y="16" width="1144" height="92" rx="12" />
+    <text class="zone-label" x="24" y="40">에이전트 (무엇을 얼마나 읽을지, 언제 최종 응답을 낼지)</text>
+    <rect class="node is-specified" x="24" y="50" width="1112" height="46" rx="10" />
+    <text class="t-sub" x="40" y="79">recon · Analysis · Critique — 응답에 {"kind":"lookup","requests":[ls · grep · read · defs · refs]} 또는 역할의 최종 응답 · Orchestration은 도구 없음</text>
+
+    <rect class="zone" x="8" y="128" width="1144" height="130" rx="12" />
+    <text class="zone-label" x="24" y="152">호스트 (집행 · 판단 없음)</text>
+    <rect class="node is-specified" x="24" y="166" width="330" height="76" rx="10" />
+    <text class="t" x="40" y="194">호스트 읽기 도구</text>
+    <text class="t-sub" x="40" y="216">고정 스냅샷만 · 요청한 범위 그대로</text>
+    <text class="t-sub" x="40" y="234">크기 한도는 "부분 결과"로 표시 · SPECIFIED</text>
+    <rect class="node is-partial" x="390" y="166" width="360" height="76" rx="10" />
+    <text class="t" x="406" y="194">노출 장부</text>
+    <text class="t-sub" x="406" y="216">보낸 결과의 줄만 기록 · 키당 비용 1회</text>
+    <text class="t-sub" x="406" y="234">세션별 키 집합 = 인용 검사 근거 · PARTIAL</text>
+    <rect class="node is-specified" x="786" y="166" width="350" height="76" rx="10" />
+    <text class="t" x="802" y="194">세션 러너 · 런 상한 하나</text>
+    <text class="t-sub" x="802" y="216">쌓기 · 넘칠 때만 요약 · 형식 검사 호출</text>
+    <text class="t-sub" x="802" y="234">호출 전 추정이 넘으면 런 정지 · SPECIFIED</text>
+
+    <rect class="zone" x="8" y="278" width="1144" height="90" rx="12" />
+    <text class="zone-label" x="24" y="302">strict room 클린룸 (모든 분석 LLM 호출, 바뀌지 않음)</text>
+    <rect class="node is-implemented" x="24" y="314" width="560" height="40" rx="10" />
+    <text class="t-sub" x="40" y="339">룸 안 도구·훅·플러그인 비활성 · 사용자 설정·규칙 무시 · 새 CODEX_HOME</text>
+    <rect class="node is-implemented" x="610" y="314" width="526" height="40" rx="10" />
+    <text class="t-sub" x="626" y="339">HOME·임시 디렉터리·대상 가림 · 단순 사후 감사 → 정지</text>
+
+    <path class="edge" d="M190 96 V162" />
+    <text class="t-note" x="200" y="122">요청 (룸 밖에서 실행)</text>
+    <path class="edge" d="M354 204 H386" />
+    <path class="edge" d="M750 204 H782" />
+    <path class="edge" d="M961 242 V310" />
+    <path class="edge" d="M961 162 V96" />
+    <text class="t-note" x="971" y="122">결과가 쌓인 다음 프롬프트</text>
+  </svg>
+  <figcaption>도구는 에이전트가 고른 것을 그대로 돌려주고, 장부는 실제로 보낸 것만 적는다. 초록은 구현, 점선 테두리는 명세만 있는 부분이다.</figcaption>
+</figure>
+
+<h3 id="m08-what">이 모듈이 하는 일</h3>
+<div class="card-grid">
+  <article class="card">
+    <h4>읽기는 호스트 도구</h4>
+    <p>에이전트는 파일 목록(<code>ls</code>), 리터럴 검색(<code>grep</code>), 범위 읽기(<code>read</code>), 정의 위치(<code>defs</code>), 이름 사용처(<code>refs</code>)를 한 턴에 여러 개 요청한다. 호스트는 고정된 스냅샷에서 그대로 실행한다. 어디를 몇 줄 읽을지 호스트가 골라 주지 않는다.</p>
+  </article>
+  <article class="card">
+    <h4>보낸 것만 노출</h4>
+    <p>도구가 돌려준 줄은 그 결과를 실은 호출이 시작되기 직전에 장부에 오른다. 상한이 막아 보내지 못한 결과는 노출이 아니다. 정의 위치만 돌려준 <code>defs</code>나 빈 검색은 줄 노출이 아니다. 노출은 세션마다 따로 적어서, 후보의 인용은 그 세션이 본 줄의, 그것도 보인 구간(줄의 앞 2,000자 — 도구가 자르는 규칙 그대로) 안이어야 한다. 잘린 행이 줄 전체의 인용 자격을 주던 틈은 독립 리뷰(gate 1, M7)가 짚었다. 한도로 잘린 목록·검색은 이어 받을 위치를 함께 돌려주므로 잘림이 결과를 숨기지 않는다.</p>
+  </article>
+  <article class="card">
+    <h4>세션 러너는 형식만 본다</h4>
+    <p>모델 호출은 매번 새 클린룸이다. 그래서 러너가 그 세션의 응답·도구 결과·알림·거부를 순서대로 쌓아 다시 싣는다. 짝 없는 surrogate가 든 응답은 저장하기 전에 형식 거부로 돌려 다음 프롬프트 인코딩이 깨지지 않게 하고(r2 M6), 세션 호출이 끝날 때마다 그 끝 상태와 거부 수를 보고 행으로 한 곳에 남긴다(r2 M4). 최종 응답은 역할 모듈의 검사 함수로 형식과 인용 참조만 확인하고, 틀리면 거부 한 줄을 같은 세션에 돌려줘 에이전트가 고친다. 턴을 세지 않고, 허용량이나 멈춤 알림이 없다.</p>
+  </article>
+  <article class="card">
+    <h4>상한은 비용 안전장치</h4>
+    <p>런 전체 토큰 상한 하나만 둔다. 모델 컨텍스트와 응답 몫은 장부 모듈의 상수 한 곳에서만 오고 제품·dev 실행기가 같은 값을 쓰며, 클린룸 사전 점검은 실제 런의 진입 어댑터가 첫 호출 전에 한다(gate 1 리뷰 H11). 응답 몫의 값은 16,000토큰으로 설계에 적혀 있다(소유자 확인 사항 40의 권고 기본값, r2에서 값이 없다는 지적). 사전 점검 함수는 경로를 셸 문장에 그대로 넣으므로, 어댑터가 먼저 그 경로들이 셸에 안전한 글자만 쓰는지 보고 아니면 호출 0회로 멈춘다 — 공백이나 셸 문자가 든 경로에서 엉뚱한 이름을 검사하고도 격리를 통과시키던 구멍이다(gate 1 r2 리뷰 H5, strict_room 파일은 바꾸지 않는다). 호출 전에 추정해서 넘으면 그 호출을 시작하지 않고 런을 "예산 소진"으로 멈춘다. 마지막 호출의 실측은 상한을 조금 넘을 수 있다. 에이전트는 매 호출 남은 예산 한 줄을 보고 계획할 뿐이고, 언제 멈출지는 에이전트가 정한다.</p>
+  </article>
+</div>
+
+<h3 id="m08-algorithm">알고리즘</h3>
+<ol>
+  <li><strong>호스트</strong> — 런 시작 시 상한(과금 런은 반드시 명시)과 모델 컨텍스트 크기를 받고, 과금 런이면 클린룸 canary를 한 번 돌린다. 실패하면 호출 없이 끝난다.</li>
+  <li><strong>호스트</strong> — 역할 드라이버가 세션에 알림(첫 항목은 <code>SESSION_START</code>)을 넣고 세션 러너를 부른다. 러너는 고정 접두부 뒤에 쌓인 항목을 렌더하고, 새 항목 묶음 안에서 도구 결과보다 앞에 남은 예산 한 줄 <code>{"notice":"BUDGET","run_tokens_left":…}</code>을 넣는다.</li>
+  <li><strong>호스트</strong> — 프롬프트가 컨텍스트에 들어가지 않을 때만, 마지막 응답 뒤의 새 항목을 뺀 나머지를 요약 한 항목으로 바꾼다(요약 재료는 역할마다 다르다, <a href="05-footprint-graph.html">05</a>). 그래도 넘치면 그 세션은 "컨텍스트 초과"로 정직하게 끝난다.</li>
+  <li><strong>호스트</strong> — 호출 전 추정이 남은 예산을 넘으면 런을 멈춘다. 아니면 새로 보낼 도구 결과의 줄을 이 세션의 노출로 기록하고 클린룸에서 부른다. 일시 실패는 한 번 재시도한다.</li>
+  <li><strong>에이전트</strong> — 읽고 싶은 것을 JSON 요청으로 내거나 역할의 최종 응답을 낸다. 예: <code>{"kind":"lookup","requests":[{"id":"a","tool":"grep","args":{"query":"execute(","scope":"."}}]}</code>.</li>
+  <li><strong>호스트</strong> — 요청이면 그 자리에서 스냅샷에 실행해 결과를 <code># TOOL RESULTS</code> 머리 아래 요청마다 한 줄짜리 JSON으로 쌓고 3번으로 돌아간다(저장소 텍스트가 프롬프트 구조를 꾸밀 수 없다). 잘린 목록·검색은 다음 위치 <code>next.after</code>를 싣는다. 최종 응답이면 역할 검사를 부르고, 받아들이면 즉시 돌려준다. 감사가 도구 사용 흔적이나 금지된 도구·맥락을 잡으면 그 응답을 버리고 런을 멈춘다(<a href="07-orchestration.html">07</a>이 한 곳에서 처리).</li>
+</ol>
+<p class="note">도구 계약(반환 행, 노출 키, 크기 한도, 오류 코드)은 <a href="../../design/08-budget-clean-room.md#43-%ED%98%B8%EC%8A%A4%ED%8A%B8-%EC%9D%BD%EA%B8%B0-%EB%8F%84%EA%B5%AC-srcopencheckcoremetered_viewpy">설계 §4.3</a>, 요청·반환 형식과 공유 TOOLS 블록은 <a href="../../design/08-budget-clean-room.md#44-lookup-%EC%9A%94%EC%B2%AD%EA%B3%BC-results-%EB%B0%98%ED%99%98-wire">§4.4</a>, 세션 러너는 <a href="../../design/08-budget-clean-room.md#45-%EC%84%B8%EC%85%98-%EB%9F%AC%EB%84%88-srcopencheckagentssessionpy-%EC%8B%A0%EA%B7%9C">§4.5</a>, 런 상한은 <a href="../../design/08-budget-clean-room.md#46-%EB%9F%B0-%EC%83%81%ED%95%9C-srcopencheckcoreledgerpy">§4.6</a>에 있다.</p>
+
+<h3 id="m08-why">왜 이 구조인가</h3>
+<div class="table-scroll">
+  <table class="matrix">
+    <thead>
+      <tr><th>선택</th><th>근거</th><th>결론</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th>호스트는 최소로</th>
+        <td><a href="../../OpenCheck_OSS_%EB%B6%84%EC%84%9D_%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8_%EA%B2%B0%EC%A0%95%EC%82%AC%ED%95%AD.md#24-%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8%EA%B0%80-%ED%83%90%EC%83%89%ED%8C%90%EB%8B%A8%EC%B2%98%EB%B6%84%EC%9D%84-%EC%A0%95%ED%95%98%EA%B3%A0-%EC%BD%94%EB%93%9C%EB%8A%94-%ED%98%95%EC%8B%9D%EB%A7%8C-%EB%B3%B8%EB%8B%A4-%EC%86%8C%EC%9C%A0%EC%9E%90-%EA%B2%B0%EC%A0%95-2026-11-19">결정사항 §2.4</a> 마지막 항목: 코드는 세션 러너, 도구 다섯 개, 출력 형식·인용 검사, 파이프라인, 클린룸, 런 상한 하나만 갖는다. 신뢰도는 하네스로 올린다.</td>
+        <td>예약·정산 장부, 세션 허용량, 프롬프트 적합성 증명, 알림·거부 바이트 상한을 설계에서 지웠다. 세션은 최종 응답, 호출 실패, 컨텍스트 초과, 런 상한, 경계 사건으로만 끝난다.</td>
+      </tr>
+      <tr>
+        <th>호스트가 창을 고르지 않는다</th>
+        <td>결정사항 §2.4: 검색·읽기는 에이전트가 호스트 도구로 자유롭게 하고, 노출 장부는 도구가 실제로 돌려준 내용으로 기록한다.</td>
+        <td>단계 ③의 씨앗 창·심볼 해소 창·바이트 맞춤을 도구 다섯 개로 바꾼다. 줄 수 한도는 "부분 결과"로 표시할 뿐 읽을 곳을 정하지 않는다.</td>
+      </tr>
+      <tr>
+        <th>요청은 보통 응답의 JSON</th>
+        <td>클린룸은 모델에게 도구를 주지 않는 것이 1차 경계다. 룸 안 도구를 열면 그 경계를 다시 연다.</td>
+        <td>모델은 요청을 글로 내고 호스트가 룸 밖에서 실행한다. <code>strict_room</code>은 한 줄도 바뀌지 않고, 룸 안 도구 호출은 여전히 경계 사건이다.</td>
+      </tr>
+      <tr>
+        <th>실행은 그 자리에서, 노출은 보낼 때</th>
+        <td>독립 리뷰(r2 I02)는 앞선 설계의 "다음 호출에서 잠정 실행 → 예약 → 전달 경계 확정"이 재시도 거부·경계 사건에서 장부와 기억을 어긋나게 둘 수 있음을 짚었다.</td>
+        <td>받아들인 요청은 곧바로 실행해 결과를 쌓고, 줄은 그 결과를 실은 호출을 시작하기 직전에 기록한다. 중간 상태가 없다.</td>
+      </tr>
+      <tr>
+        <th>정의 위치를 스냅샷 줄로 변환</th>
+        <td>독립 리뷰가 단독 CR(줄 끝이 아닌 CR) 파일에서 <code>defs</code>가 한 줄 어긋난 위치를 내는 것을 확인했다. 뷰는 LF로만 줄을 나누는데 Python 파서는 단독 CR도 줄로 센다.</td>
+        <td>디코드한 원문을 파서에 넘기고, 파서 줄 → 스냅샷 줄 대응표(<a href="01-intake-inventory.html">01</a>)로 시작·끝을 따로 바꾼다. 바꿀 수 없으면 위치를 추정하지 않고 "모름"으로 돌려준다.</td>
+      </tr>
+      <tr>
+        <th>마스킹이 아니라 도구 제거</th>
+        <td>세션 로그 감사(<a href="../../../PITFALLS.md">PITFALLS 측정-7</a>): 옛 bwrap 룸은 디렉터리 3개만 가렸고, 모델은 read-only 샌드박스의 셸 도구로 가려지지 않은 홈을 읽을 수 있었다. 분석 호출 2017/2017에 사용자 전역 지시가 주입됐다.</td>
+        <td>룸 안 도구 비활성 + 설정 무시 + 감사를 함께 둔다. 이 룸은 <a href="../../development/experiments/units/EXP-0017-rpb-dev-graph-coverage-killtest.md">EXP-0017</a>의 보안 불변식으로 들어왔다.</td>
+      </tr>
+      <tr>
+        <th>고유 증거 노출로 센다</th>
+        <td>EXP-0017 탐색 하니스(<code>crossfile/budget.py</code>)의 계약: 경로·줄은 어느 도구가 보였든 한 번만 과금. 도구별로 세면 같은 바이트가 여러 번 세진다.</td>
+        <td>같은 키 규칙을 제품 장부로 옮기고, 인용 검사를 위해 세션별 집합을 더한다.</td>
+      </tr>
+      <tr>
+        <th>런 상한 하나, 호출 전 추정</th>
+        <td>무엇에 먼저 쓸지는 Orchestration의 판단이다(결정사항 §2.4). 독립 리뷰(r2 I11)는 추정 기반 상한을 "엄격한 실측 한도"라고 부를 수 없다고 짚었다 — 지금 러너에는 출력 상한이 없다. 클린룸 확인 호출은 호출당 약 7,200 토큰을 썼다.</td>
+        <td>호출 전 추정(호출당 기본 비용 포함)으로 다음 호출을 막고, 실측 초과를 기록한다. 역할별 몫·라운드 예약은 두지 않는다. 사용량을 모르면 0이 아니라 null로 보고한다.</td>
+      </tr>
+      <tr>
+        <th>예방 + 단순 정지, 무거운 사후 감사는 지움</th>
+        <td>소유자 지시: "에이전트가 읽을 수 있는 부분은 하네스로 제한하면 된다". <a href="https://github.com/cloudflare/security-audit-skill">Cloudflare security-audit-skill</a>도 감사하는 에이전트를 가두지 않고 부모 쪽 결과 검증에 기댄다. 코드 리뷰 3~7라운드는 사후 감사의 새 경계 사례를 계속 찾아냈고 <code>strict_room.py</code>는 192줄에서 949줄로 늘었지만, 막는 일은 처음부터 예방이 하고 있었다.</td>
+        <td>예방과 원래의 단순 감사(도구 흔적 → <code>TOOL_USE_DETECTED</code>, 도구 제공·맥락 주입 → <code>SURFACE</code>)만 남기고, 그 응답이 오면 런을 멈춘다.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<p class="note">결정과 버린 대안은 <a href="../../design/08-budget-clean-room.md#12-%EA%B2%B0%EC%A0%95-%EA%B8%B0%EB%A1%9D">설계 문서 12절</a>에 있다.</p>
+
+<h3 id="m08-rejected">버린 대안</h3>
+<div class="card-grid">
+  <article class="card">
+    <h4>무거운 호스트 설계</h4>
+    <p>예약·정산 장부, 라운드 예약, 세션 허용량과 연장, 압축 뒤에도 모든 프롬프트가 들어간다는 런 시작 증명, 알림·거부·단위 절 바이트 상한, 전달 기록. 결정사항 §2.4 "호스트는 최소로 둔다"로 버렸다. 증명은 모든 합법 입력을 묶지 못했고(독립 리뷰), 드문 넘침은 세션이 정직하게 끝나는 편이 작다.</p>
+  </article>
+  <article class="card">
+    <h4>호스트가 창을 골라 주기</h4>
+    <p>단계 ③의 방식. 씨앗 줄 주변 반경, 심볼 해소, 턴당 바이트 맞춤을 호스트가 정했다. "어디를 읽을지"를 코드가 정하는 일이라 결정사항 §2.4와 맞지 않는다.</p>
+  </article>
+  <article class="card">
+    <h4>룸 안 네이티브 도구</h4>
+    <p>모델이 직접 파일을 읽게 하면 편하지만 클린룸의 1차 경계(도구 없음)를 다시 연다.</p>
+  </article>
+  <article class="card">
+    <h4>정규식 검색</h4>
+    <p>대상 저장소 텍스트로 정규식 비용을 만들 수 있다. 첫 버전은 리터럴 검색과 식별자 단위 이름 검색이다.</p>
+  </article>
+  <article class="card">
+    <h4>매 턴 요약만 되넣기</h4>
+    <p>단계 ③의 방식. 에이전트가 이전에 읽은 원문을 잃어, 보이지 않는 줄을 인용하거나 메모를 사실로 착각할 수 있었다(독립 리뷰).</p>
+  </article>
+  <article class="card">
+    <h4>사후 감사를 계속 강화하기</h4>
+    <p>리뷰 한 라운드가 고칠 때마다 다음 라운드가 새 구멍을 찾는 루프였다. 비용이 커지는 동안 1차 경계(도구를 아예 주지 않음)는 그대로였다.</p>
+  </article>
+</div>
+
+<h3 id="m08-status">현재 상태와 다음</h3>
+<ul>
+  <li><span class="status is-implemented">IMPLEMENTED</span> <code>strict_room</code> 클린룸: 격리, 이벤트·rollout 감사, canary. 이 재설계에서 바뀌지 않는다.</li>
+  <li><span class="status is-implemented">IMPLEMENTED</span> 클린룸 경계 신호: 감사가 도구 사용 흔적이나 금지된 도구·맥락을 보면 그 응답을 쓰지 않고 런을 멈춘다. 보고는 쓰고, Stage 2 인계는 아무것도 넘기지 않으며, 명령은 종료 코드 2로 끝난다.</li>
+  <li><span class="status is-implemented">IMPLEMENTED</span> 과금 읽기 뷰(단계 ③): 지금은 호스트가 고른 창과 Critique의 파일 묶음을 렌더하고, 렌더할 때 줄마다 증거 키를 한 번 기록한다. 노출 기록은 런 전체 하나다. 이 렌더 경로는 S1에서 지워진다.</li>
+  <li><span class="status is-specified">SPECIFIED</span> 구현 단위 S1의 두 Task: S1-08a(도구 다섯 개, 요청·반환 형식, <code>defs</code> 좌표 변환, 세션별 노출), S1-08b(세션 러너, 런 상한, 넘칠 때만 압축). 첫 과금 dev 런은 사전등록 실험으로만 돈다.</li>
+</ul>
+<p class="note">작업 단위는 <a href="../../design/08-budget-clean-room.md#10-%EA%B5%AC%ED%98%84-%EB%8B%A8%EA%B3%84">설계 문서 10절</a>, 단계 순서와 리뷰 게이트는 <a href="../../design/README.md">설계 README</a>에 있다. 남은 위험은 사후 감사 쪽에 있다: 시간 초과 호출 안의 도구 시도는 드러나지 않고, 깨진 세션 기록 줄은 건너뛰며, codex의 기록 형식이 바뀌면 감사가 표시를 놓칠 수 있다. 셋 다 예방이 이미 막는 면을 사후에 다시 보는 일의 구멍이다(<a href="../../design/08-budget-clean-room.md#12-%EA%B2%B0%EC%A0%95-%EA%B8%B0%EB%A1%9D">결정 D-08-9</a>).</p>
+<nav class="spec-links" aria-label="상세 설계 링크">
+<h3>상세 설계</h3>
+<ul>
+<li><a class="design-doc" href="../../design/08-budget-clean-room.md">상세 설계 문서 (08-budget-clean-room.md)</a></li>
+
+</ul>
+</nav>
+</section>
+</div>
+</body>
+</html>
